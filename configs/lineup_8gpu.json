@@ -1,0 +1,79 @@
+{
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "hours": 2.8,
+    "max_steps": 40000,
+    "bs": 4,
+    "lr": 1e-4,
+    "warmup": 300,
+    "p_remix": 0.3,
+    "eval_every": 3000,
+    "seed": 0
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "2x_p100_K2048",
+      "rung": "2x",
+      "K": 2048,
+      "init": "inits/vocft_t512.onnx",
+      "desc": "Pure 11.8 kHz band cut of Voc_FT (full widths, L0 48/48/48/48, h0=384)"
+    },
+    {
+      "gpu": 1,
+      "name": "3x_G2_K2048",
+      "rung": "3x",
+      "K": 2048,
+      "init": "inits/r3_G2.ls.onnx",
+      "desc": "G2 11.8 kHz: L0 32/48/48/32, L1 96/96, p70 deep, h0=96 (no 40-wide)"
+    },
+    {
+      "gpu": 2,
+      "name": "4x_G2_K1536",
+      "rung": "4x",
+      "K": 1536,
+      "init": "inits/d_G2_K1536.ls.onnx",
+      "desc": "G2 8.8 kHz: L0 32/48/48/32, L1 96/96, p70 deep, h0=96 (no 40-wide)"
+    },
+    {
+      "gpu": 3,
+      "name": "5x_K1536_e16_noL0TDF",
+      "rung": "5x",
+      "K": 1536,
+      "init": "inits/r5_5x_K1536_e16_x10.ls.onnx",
+      "desc": "8.8 kHz: L0 16/48/32/16, L1 96/96, p70 deep, no L0 TDF"
+    },
+    {
+      "gpu": 4,
+      "name": "3x_G2_K2048_h48",
+      "rung": "3x_alt",
+      "K": 2048,
+      "init": "inits/g1b_e32d48_p70d_h48.ls.onnx",
+      "desc": "G2 11.8 kHz with h0=48 (faster 3x check)"
+    },
+    {
+      "gpu": 5,
+      "name": "4x_G2_K1536_h48",
+      "rung": "4x_alt",
+      "K": 1536,
+      "init": "inits/d_G2_K1536_h48.ls.onnx",
+      "desc": "G2 8.8 kHz with h0=48 (hits ~4.0x cleanly without 40-wide)"
+    },
+    {
+      "gpu": 6,
+      "name": "4x_K2048_d32_noL0TDF",
+      "rung": "4x_band_alt",
+      "K": 2048,
+      "init": "inits/d_K2048_d32_noL0TDF.ls.onnx",
+      "desc": "11.8 kHz: L0 32/48/32/32, L1 96/96, p70 deep, no L0 TDF (high-band ~4x challenger)"
+    },
+    {
+      "gpu": 7,
+      "name": "5x_K1536_d32_noL0L1TDF",
+      "rung": "5x_alt",
+      "K": 1536,
+      "init": "inits/r5_5x_K1536_d32_x11.ls.onnx",
+      "desc": "8.8 kHz: L0 32/48/32/32, L1 96/96, p70 deep, no L0 or L1 TDF (tests L1 TDF removal)"
+    }
+  ]
+}
