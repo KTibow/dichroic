@@ -144,7 +144,8 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
-    torch.backends.cudnn.benchmark = True
+    # Avoid MIOpen exhaustive conv search + SQLite lock contention on ROCm
+    torch.backends.cudnn.benchmark = (torch.version.hip is None)
     dev = "cuda"
     rnd = random.Random(a.seed)
 
