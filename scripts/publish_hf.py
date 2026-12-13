@@ -1,112 +1,44 @@
-"""Package and push all 6 Dichroic Voc_FT Pareto frontier models to Hugging Face."""
+"""Stage the Dichroic model repos from results/models.json and (with --push) upload them to Hugging Face.
+
+    uv run --no-project --with matplotlib python src/plot_frontier.py --cards hf_staging
+    uv run --no-project --with huggingface_hub python scripts/publish_hf.py [--push] [--cards-only]
+
+--cards-only uploads README.md, frontier.png and config.json without re-sending the weights.
+"""
 import json
 import os
 import shutil
 import sys
 
-from huggingface_hub import HfApi
-
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DIST = os.path.join(ROOT, "dist")
 STAGE = os.path.join(ROOT, "hf_staging")
-
-MODELS = [
-    {
-        "repo": "KTibow/Voc_FT_litert",
-        "dist": "Voc_FT_litert",
-        "summary": "UVR-MDX-NET-Voc_FT (1× full band, 17.6 kHz) exported to LiteRT (`ntc` TDF layout for WebGPU/NPU) and compact fp16 ONNX.",
-        "dim_f": 3072,
-        "band_khz": 17.6,
-        "layout": "Full Voc_FT: L0 48/48/48/48, L1 96/96, L2–L5 144/192/240/288, L0 TDF h0=384",
-        "musdb30": 11.221,
-        "cc30": 15.864,
-        "pub": 13.543,
-        "speed_webgpu_htd": "1.32× HTDemucs (5.28× RT, 2248 ms/chunk, 43.55 dB fp16 SNR)",
-        "peak_mb": 990,
-    },
-    {
-        "repo": "KTibow/Voc_FT_2x",
-        "dist": "Voc_FT_2x",
-        "summary": "2× speed Voc_FT vocal separator: pure 11.8 kHz band cut (`K=2048`), full widths, self-distilled toward online Voc_FT for 44k steps.",
-        "dim_f": 2048,
-        "band_khz": 11.8,
-        "layout": "Pure band cut: L0 48/48/48/48, L1 96/96, L2–L5 144/192/240/288, L0 TDF h0=384",
-        "musdb30": 11.080,
-        "cc30": 15.363,
-        "splice30": 11.806,
-        "pub": 13.221,
-        "Q3": 12.750,
-        "speed_webgpu_htd": "1.92× HTDemucs (7.91× RT, 1500 ms/chunk, 46.15 dB fp16 SNR)",
-        "peak_mb": 891,
-    },
-    {
-        "repo": "KTibow/Voc_FT_3x",
-        "dist": "Voc_FT_3x_h48",
-        "summary": "3× speed Voc_FT vocal separator (`G2_K2048_h48`): 11.8 kHz band, 48-wide L0 residual/decoder (no 40-wide layers), `h0=48`, self-distilled for 47.6k steps.",
-        "dim_f": 2048,
-        "band_khz": 11.8,
-        "layout": "G2_K2048_h48: L0 32/48/48/32, L1 96/96, p70 deep (104/96/120/144), L0 TDF h0=48",
-        "musdb30": 10.561,
-        "cc30": 14.839,
-        "splice30": 10.946,
-        "pub": 12.700,
-        "Q3": 12.115,
-        "speed_webgpu_htd": "2.81× HTDemucs (11.45× RT, 1036 ms/chunk, 45.32 dB fp16 SNR)",
-        "peak_mb": 682,
-    },
-    {
-        "repo": "KTibow/Voc_FT_4x",
-        "dist": "Voc_FT_4x",
-        "summary": "4× speed Voc_FT vocal separator (`K2048_d32_noL0TDF`): keeps full 11.8 kHz band while dropping L0 TDF, self-distilled for 50k steps. Beats HTDemucs by +0.94 dB at 3.44× speed.",
-        "dim_f": 2048,
-        "band_khz": 11.8,
-        "layout": "K2048_d32_noL0TDF: L0 32/48/32/32, L1 96/96, p70 deep (104/96/120/144), no L0 TDF",
-        "musdb30": 10.219,
-        "cc30": 14.471,
-        "splice30": 10.630,
-        "pub": 12.345,
-        "Q3": 11.773,
-        "speed_webgpu_htd": "3.44× HTDemucs (13.67× RT, 868 ms/chunk, 45.47 dB fp16 SNR)",
-        "peak_mb": 648,
-    },
-    {
-        "repo": "KTibow/Voc_FT_4x_8k",
-        "dist": "Voc_FT_4x_8k",
-        "summary": "4× speed 8.8 kHz Voc_FT vocal separator (`G2_K1536`): tailored for 16 kHz ASR / lyric alignment (where frequencies >8 kHz are discarded), self-distilled for 50k steps.",
-        "dim_f": 1536,
-        "band_khz": 8.8,
-        "layout": "G2_K1536: L0 32/48/48/32, L1 96/96, p70 deep (104/96/120/144), L0 TDF h0=96",
-        "musdb30": 10.045,
-        "cc30": 13.885,
-        "splice30": 10.608,
-        "pub": 11.965,
-        "Q3": 11.513,
-        "speed_webgpu_htd": "3.63× HTDemucs (14.78× RT, 803 ms/chunk, 45.90 dB fp16 SNR)",
-        "peak_mb": 655,
-    },
-    {
-        "repo": "KTibow/Voc_FT_5x",
-        "dist": "Voc_FT_5x",
-        "summary": "5× speed Voc_FT vocal separator (`K1536_e16_noL0TDF`): 8.8 kHz band, slim L0 (`16/48/32/16`), no L0 TDF, self-distilled for 50k steps. Beats HTDemucs (`11.41 dB`) by +0.20 dB at 5.0× speed (20× realtime) in 16 MB.",
-        "dim_f": 1536,
-        "band_khz": 8.8,
-        "layout": "K1536_e16_noL0TDF: L0 16/48/32/16, L1 96/96, p70 deep (104/96/120/144), no L0 TDF",
-        "musdb30": 9.729,
-        "cc30": 13.486,
-        "splice30": 9.872,
-        "pub": 11.607,
-        "Q3": 11.029,
-        "speed_webgpu_htd": "4.99× HTDemucs (20.01× RT, 593 ms/chunk, 44.52 dB fp16 SNR)",
-        "peak_mb": 653,
-    },
-]
+GITHUB = "https://github.com/KTibow/dichroic"
+WEIGHTS = ("model.tflite", "model_fp16.onnx")
 
 
-def build_readme(m: dict) -> str:
-    sp_row = f"| `splice30` vocal uSDR | {m['splice30']:.3f} dB |\n" if "splice30" in m else ""
-    q3_row = f"| 3-set mean (`Q3`, 150 clips) | **{m['Q3']:.3f} dB** |\n" if "Q3" in m else ""
+def mb(path):
+    return os.path.getsize(path) / 1e6
+
+
+def build_readme(m, htd, out_dir, models):
+    repo, short = m["repo"], m["short"]
+    onnx_mb, tfl_mb = mb(os.path.join(out_dir, "model_fp16.onnx")), mb(os.path.join(out_dir, "model.tflite"))
+    k = m["dim_f"]
+    trained = (f"Pruned from Voc_FT's weights, then distilled toward the full Voc_FT for {m['steps'] // 1000}k steps "
+               f"(about 3 hours on one AMD MI355X).") if m["steps"] else \
+              "Voc_FT's own weights, unchanged; only the file format is new."
+    pts = sorted(models, key=lambda x: x["x_htd"])
+    i = pts.index(m)
+    near = []
+    if i > 0:
+        near.append(f"[{pts[i - 1]['short']}](https://huggingface.co/{pts[i - 1]['repo']}) is cleaner")
+    if i + 1 < len(pts):
+        near.append(f"[{pts[i + 1]['short']}](https://huggingface.co/{pts[i + 1]['repo']}) is faster")
+    neighbors = (" Next to it on the frontier, " + " and ".join(near) + ".") if near else ""
     return f"""---
 license: mit
+pipeline_tag: audio-to-audio
 tags:
   - audio-source-separation
   - vocal-separation
@@ -116,48 +48,65 @@ tags:
   - webgpu
 ---
 
-# {m["repo"]}
+# {short}
 
 {m["summary"]}
 
-Part of the **Dichroic** Voc_FT Pareto frontier ([GitHub: KTibow/dichroic](https://github.com/KTibow/dichroic)): cleanly beating **HTDemucs** (`11.41 dB` public uSDR, `1.00×`) from `1.3×` to `5.0×` speed with zero overlap (`overlap = 1.0`).
+![{short} on the Dichroic frontier, against HTDemucs](https://huggingface.co/{repo}/resolve/main/frontier.png)
 
-## Architecture & Audio Config
-- **Base model:** UVR-MDX-NET-Voc_FT (TFC-TDF U-Net)
-- **Sample rate:** 44,100 Hz (stereo)
-- **STFT:** `n_fft = 7680`, `hop = 1024`, periodic Hann window, `center = True`
-- **Input / output tensor:** `[1, 4, {m["dim_f"]}, 512]` (stereo × real/imag, `{m["band_khz"]} kHz` cutoff, `11.865 s` per chunk)
-- **Recommended overlap:** `1.0` (disable overlap)
-- **Output compensation:** `1.021`
-- **Layout:** `{m["layout"]}` (zero 40-wide layers — Adreno WebGPU & NPU friendly)
+Part of [Dichroic]({GITHUB}), a series of vocal separators built from UVR-MDX-NET Voc_FT. Every model in it is faster and cleaner than HTDemucs.{neighbors}
 
-## Measured Quality & Speed (`overlap = 1.0`)
-| Metric | Value |
-|---|---|
-| `musdb30` vocal uSDR (50 clips) | {m["musdb30"]:.3f} dB |
-| `cc30` vocal uSDR (50 clips) | {m["cc30"]:.3f} dB |
-{sp_row}| Public mean (`musdb30 + cc30`, 100 clips) | **{m["pub"]:.3f} dB** *(HTDemucs: 11.41 dB)* |
-{q3_row}| LiteRT.js WebGPU fp16 speed (minibot Vega 8) | **{m["speed_webgpu_htd"]}** |
-| Peak WebGPU process memory | ~{m["peak_mb"]} MB *(HTDemucs: ~1614 MB)* |
+| | {short} | HTDemucs |
+|---|---:|---:|
+| Speed | **{m["x_rt"]:.1f}× realtime** ({m["x_htd"]:.2f}× HTDemucs) | {htd["x_rt"]:.1f}× realtime |
+| Vocal SDR | **{m["pub"]:.2f} dB** | {htd["pub"]:.2f} dB |
+| Peak memory | {m["peak_mb"]} MB | {htd["peak_mb"]} MB |
+
+Speed is LiteRT.js on WebGPU in fp16, on the Radeon Vega 8 iGPU of a Ryzen 5 3501U, with no overlap. Vocal SDR is the
+average over 50 MUSDB18-HQ excerpts and 50 ccMixter a cappellas mixed over MUSDB18-HQ accompaniments.
 
 ## Files
-- `model.tflite` — LiteRT (TFLite) with `ntc` TDF layout for fast WebGPU (`LiteRT.js`, `precision: "fp16"`) and NPU execution
-- `model_fp16.onnx` — Compact fp16 ONNX (fp32 I/O) for ONNX Runtime / OpenVINO / DirectML / CoreML
-- `config.json` — Machine-readable STFT, chunking, and metric metadata
+
+- `model.tflite` ({tfl_mb:.0f} MB): LiteRT, for LiteRT.js on WebGPU (`precision: "fp16"`) and for NPUs. Input and output `[1, {k}, 512, 4]`.
+- `model_fp16.onnx` ({onnx_mb:.0f} MB): fp16 weights with fp32 inputs and outputs, for ONNX Runtime, OpenVINO, DirectML or CoreML. Input and output `[1, 4, {k}, 512]`.
+- `config.json`: the settings and measurements on this page, machine-readable.
+
+## Running it
+
+The model maps a mixture's spectrogram to the vocals' spectrogram. Around it:
+
+1. Take 44.1 kHz stereo audio in chunks of 523,264 samples (11.9 s). Don't overlap them.
+2. STFT each channel: `n_fft = 7680`, `hop = 1024`, periodic Hann window, `center = True`. Keep the lowest {k} bins ({m["band_khz"]} kHz).
+3. Stack as `[left real, left imag, right real, right imag]` and run the model.
+4. Unstack the output the same way, zero-pad back to 3,841 bins, inverse STFT, and multiply by 1.021.
+
+The instrumental is the mixture minus the vocals. [`src/vocft_core.py`]({GITHUB}/blob/main/src/vocft_core.py) does all of this in PyTorch.
+
+## How it was made
+
+{trained} Layer widths: {m["layout"].split(": ", 1)[-1]}. None are 40 wide, which some mobile GPUs and NPUs handle badly.
 """
 
 
 def main():
     push = "--push" in sys.argv
-    api = HfApi(token=os.environ.get("HF_TOKEN") or None) if push else None
-    os.makedirs(STAGE, exist_ok=True)
+    cards_only = "--cards-only" in sys.argv
+    data = json.load(open(os.path.join(ROOT, "results/models.json")))
+    htd = data["htdemucs"]
+    api = None
+    if push:
+        from huggingface_hub import HfApi
+        api = HfApi()
 
-    for m in MODELS:
-        short = m["repo"].split("/")[-1]
-        out_dir = os.path.join(STAGE, short)
-        if os.path.exists(out_dir):
-            shutil.rmtree(out_dir)
-        os.makedirs(out_dir)
+    for m in data["models"]:
+        out_dir = os.path.join(STAGE, m["short"])
+        os.makedirs(out_dir, exist_ok=True)
+        for fn in WEIGHTS:
+            dst = os.path.join(out_dir, fn)
+            if not os.path.exists(dst):
+                shutil.copy2(os.path.join(DIST, m["dist"], fn), dst)
+        if not os.path.exists(os.path.join(out_dir, "frontier.png")):
+            sys.exit(f"missing {out_dir}/frontier.png: run src/plot_frontier.py --cards {STAGE} first")
 
         cfg = {
             "architecture": "mdx_tfc_tdf_unet",
@@ -174,18 +123,16 @@ def main():
             "compensate": 1.021,
             "recommended_overlap": 1.0,
             "layout": m["layout"],
-            "metrics": {k: m[k] for k in ("musdb30", "cc30", "splice30", "pub", "Q3", "peak_mb") if k in m},
-            "webgpu_speed": m["speed_webgpu_htd"],
+            "metrics": {k: m[k] for k in ("musdb30", "cc30", "splice30", "pub", "peak_mb") if k in m},
+            "webgpu": {"x_htdemucs": m["x_htd"], "x_realtime": m["x_rt"], "ms_per_chunk": m["ms_chunk"],
+                       "fp16_snr_db": m["fp16_snr"]},
         }
-        json.dump(cfg, open(os.path.join(out_dir, "config.json"), "w"), indent=2)
-        open(os.path.join(out_dir, "README.md"), "w").write(build_readme(m))
-
-        src_dir = os.path.join(DIST, m["dist"])
-        for fn in ("model.tflite", "model_fp16.onnx"):
-            shutil.copy2(os.path.join(src_dir, fn), os.path.join(out_dir, fn))
-
-        sizes = {fn: f"{os.path.getsize(os.path.join(out_dir, fn))/1e6:.1f}MB" for fn in ("model.tflite", "model_fp16.onnx")}
-        print(f"[stage] {m['repo']:24s} -> {sizes}", flush=True)
+        with open(os.path.join(out_dir, "config.json"), "w") as f:
+            json.dump(cfg, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        with open(os.path.join(out_dir, "README.md"), "w") as f:
+            f.write(build_readme(m, htd, out_dir, data["models"]))
+        print(f"[stage] {m['repo']}", flush=True)
 
         if push:
             api.create_repo(repo_id=m["repo"], repo_type="model", exist_ok=True)
@@ -193,7 +140,8 @@ def main():
                 folder_path=out_dir,
                 repo_id=m["repo"],
                 repo_type="model",
-                commit_message=f"Upload {short} (LiteRT ntc .tflite + fp16 ONNX + config + benchmarks)",
+                allow_patterns=["README.md", "frontier.png", "config.json"] if cards_only else None,
+                commit_message="Update model card and frontier chart" if cards_only else f"Upload {m['short']}",
             )
             print(f"[pushed] https://huggingface.co/{m['repo']}", flush=True)
 
