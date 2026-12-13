@@ -1,12 +1,14 @@
 """Stage the Dichroic model repos from results/models.json and (with --push) upload them to Hugging Face.
 
     uv run --no-project --with matplotlib python src/plot_frontier.py --cards hf_staging
+    uv run --no-project --with matplotlib python src/plot_anatomy.py --cards hf_staging
     uv run --no-project --with huggingface_hub python scripts/publish_hf.py [--push] [--cards-only]
 
---cards-only uploads README.md, frontier.png and config.json without re-sending the weights.
+--cards-only uploads README.md, the two charts and config.json without re-sending the weights.
 """
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -15,6 +17,71 @@ DIST = os.path.join(ROOT, "dist")
 STAGE = os.path.join(ROOT, "hf_staging")
 GITHUB = "https://github.com/KTibow/dichroic"
 WEIGHTS = ("model.tflite", "model_fp16.onnx")
+CHARTS = {"frontier.png": "plot_frontier.py", "anatomy.png": "plot_anatomy.py"}
+FULL_H0 = 384
+
+UNET = ("Voc_FT is a U-Net. It reads a song as a spectrogram, a picture of the sound with time running across and "
+        "pitch running up, and passes it down through six levels, each seeing the picture at half the detail of the "
+        "one above, then back up to draw the vocals at full detail. Each level is a stack of small filters (its "
+        "channels) that slide over the picture, plus a TDF block that looks across every frequency at once, where a "
+        "filter only sees a small patch. Each level down has a quarter as much picture to look at, so the top two "
+        "levels do about three quarters of the work, and that's where cuts pay off.")
+
+
+def l0_widths(layout):
+    """Top-level channels on the way down and on the way up, from a layout's `L0 a/b/c/d`."""
+    a, _, c, _ = (int(v) for v in re.search(r"L0 (\d+)/(\d+)/(\d+)/(\d+)", layout).groups())
+    return a, c
+
+
+def how_made(m, full, htd):
+    alt = "What the faster Dichroic models cut from Voc_FT" if m["run"] is None else f"What {m['short']} cut from Voc_FT"
+    img = f"![{alt}](https://huggingface.co/{m['repo']}/resolve/main/anatomy.png)"
+    if m["run"] is None:
+        return (f"{img}\n\nThis is Voc_FT itself, with its own weights; only the file format is new. The picture "
+                f"shows what the faster Dichroic models cut from it.\n\n{UNET}\n")
+
+    band, k = m["band_khz"], m["dim_f"]
+    slim = m["layout"].split(": ", 1)[-1].split(", L0 TDF")[0] != full["layout"].split(": ", 1)[-1].split(", L0 TDF")[0]
+    share = {2048: "a third less", 1536: "half as much"}[k]
+    cuts = [f"- **A lower ceiling.** It listens up to {band} kHz instead of Voc_FT's 17.6, so every level has {share} "
+            f"spectrogram to work through. Everything above {band} kHz goes to the instrumental, so the vocals lose "
+            f"the airiest part of breaths and S sounds."
+            + (" Speech recognition and lyric alignment throw away everything above 8 kHz anyway." if k == 1536 else "")
+            + ("" if slim else " Apart from that, it's Voc_FT layer for layer.")]
+    if slim:
+        down, up = l0_widths(m["layout"])
+        top = (f"from 48 to {down} both ways" if down == up else
+               f"from 48 to {down} on the way down" + (f" and {up} on the way up" if up < 48 else ""))
+        cuts.append(f"- **Fewer channels.** The four deepest levels go from 144–288 channels to 96–144, the second "
+                    f"level keeps all 96, and the top level goes {top}.")
+    h0 = re.search(r"h0=(\d+)", m["layout"])
+    if h0 is None:
+        cuts.append("- **No TDF at the top.** The top level's two TDF blocks, the most expensive ones because they "
+                    "work on the full-detail picture, are gone. The five levels below keep theirs.")
+    elif int(h0.group(1)) < FULL_H0:
+        h = int(h0.group(1))
+        cuts.append(f"- **Smaller TDFs at the top.** The top level's two TDF blocks, the most expensive ones because "
+                    f"they work on the full-detail picture, are squeezed to 1/{FULL_H0 // h} the "
+                    f"size: inside, they pass the spectrum through {h} values instead of 384.")
+    if slim:
+        cuts.append("- **Nothing 40 wide.** On the Adreno GPU in Snapdragon X1 Elite laptops, layers exactly 40 "
+                    "channels wide broke WebGPU, so the slimming steps around that number.")
+
+    return f"""{img}
+
+{UNET}
+
+{m["short"]} makes {"these cuts" if len(cuts) > 1 else "one cut"}:
+
+{chr(10).join(cuts)}
+
+Altogether it does {m["gmac"] / full["gmac"]:.0%} of Voc_FT's arithmetic, and on our test GPU it runs \
+{m["x_rt"] / full["x_rt"]:.1f}× as fast. Freshly cut, it started out well behind Voc_FT. It then trained for \
+{m["steps"] // 1000}k steps (about 3 hours on one AMD MI355X) to imitate the full Voc_FT, run on the same clips \
+alongside it, and won most of that back: it ends {full["pub"] - m["pub"]:.1f} dB below Voc_FT and still \
+{m["pub"] - htd["pub"]:.1f} dB above HTDemucs.
+"""
 
 
 def mb(path):
@@ -25,9 +92,7 @@ def build_readme(m, htd, out_dir, models):
     repo, short = m["repo"], m["short"]
     onnx_mb, tfl_mb = mb(os.path.join(out_dir, "model_fp16.onnx")), mb(os.path.join(out_dir, "model.tflite"))
     k = m["dim_f"]
-    trained = (f"Pruned from Voc_FT's weights, then distilled toward the full Voc_FT for {m['steps'] // 1000}k steps "
-               f"(about 3 hours on one AMD MI355X).") if m["steps"] else \
-              "Voc_FT's own weights, unchanged; only the file format is new."
+    full = next(x for x in models if x["run"] is None)
     pts = sorted(models, key=lambda x: x["x_htd"])
     i = pts.index(m)
     near = []
@@ -84,8 +149,7 @@ The instrumental is the mixture minus the vocals. [`src/vocft_core.py`]({GITHUB}
 
 ## How it was made
 
-{trained} Layer widths: {m["layout"].split(": ", 1)[-1]}. None are 40 wide, which breaks WebGPU on Adreno GPUs such as the Snapdragon X1 Elite's.
-"""
+{how_made(m, full, htd)}"""
 
 
 def main():
@@ -105,8 +169,9 @@ def main():
             dst = os.path.join(out_dir, fn)
             if not os.path.exists(dst):
                 shutil.copy2(os.path.join(DIST, m["dist"], fn), dst)
-        if not os.path.exists(os.path.join(out_dir, "frontier.png")):
-            sys.exit(f"missing {out_dir}/frontier.png: run src/plot_frontier.py --cards {STAGE} first")
+        for png, script in CHARTS.items():
+            if not os.path.exists(os.path.join(out_dir, png)):
+                sys.exit(f"missing {out_dir}/{png}: run src/{script} --cards {STAGE} first")
 
         cfg = {
             "architecture": "mdx_tfc_tdf_unet",
@@ -140,8 +205,8 @@ def main():
                 folder_path=out_dir,
                 repo_id=m["repo"],
                 repo_type="model",
-                allow_patterns=["README.md", "frontier.png", "config.json"] if cards_only else None,
-                commit_message="Update model card and frontier chart" if cards_only else f"Upload {m['short']}",
+                allow_patterns=["README.md", "config.json", *CHARTS] if cards_only else None,
+                commit_message="Update model card and charts" if cards_only else f"Upload {m['short']}",
             )
             print(f"[pushed] https://huggingface.co/{m['repo']}", flush=True)
 

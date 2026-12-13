@@ -33,19 +33,40 @@ cards spell out the steps and tensor shapes, and [`src/vocft_core.py`](src/vocft
 
 ## How they were made
 
-Each model starts as Voc_FT with its band cut and its layers narrowed, initialized from Voc_FT's own weights. That costs
-2 to 6 dB. Then it trains to match the full Voc_FT, computed on the fly, on 16,000 song excerpts. They trained side
-by side, one per GPU on a single 8× AMD MI355X node, for about three hours and $77 in all.
+![How each Dichroic model was carved out of Voc_FT](results/anatomy.png)
+
+Voc_FT is a U-Net. It reads a song as a spectrogram, a picture of the sound with time running across and pitch running
+up, and passes it down through six levels, each seeing the picture at half the detail of the one above, then back up to
+draw the vocals at full detail. Each level is a stack of small filters (its channels) that slide over the picture, plus
+a TDF block that looks across every frequency at once, where a filter only sees a small patch. Each level down has a
+quarter as much picture to look at, so the top two levels do about three quarters of the work. That's where cuts pay off.
+
+Each Dichroic model makes some of three cuts:
+
+- **A lower ceiling.** Voc_FT listens up to 17.6 kHz. Cutting that to 11.8 kHz leaves every level a third less
+  spectrogram to work through, and 8.8 kHz halves it. Everything above the ceiling goes to the instrumental, so the
+  vocals lose the airiest part of breaths and S sounds. Voc_FT_2x makes only this cut.
+- **Fewer channels.** The four deepest levels go from 144–288 channels to 96–144, and the top level drops from 48
+  channels to 32, or 16 in Voc_FT_5x, for some of its filters. The second level keeps all 96.
+- **Smaller or missing TDFs at the top.** The top level's two TDF blocks are the most expensive ones, because they work
+  on the full-detail picture. Voc_FT_3x and Voc_FT_4x_8k shrink them to 1/8 and 1/4 the size; Voc_FT_4x and Voc_FT_5x
+  drop them.
+
+Altogether, Voc_FT_5x does 26% of Voc_FT's arithmetic. Freshly cut, a model is 2 to 6 dB worse than Voc_FT, so it
+then trains to imitate the full Voc_FT, run on the same clips alongside it, on 16,000 song excerpts. All five trained at
+once, one per GPU on a single 8× AMD MI355X node next to three variants we didn't keep, for about three hours and $77
+in all.
 
 ![Distillation wins back most of what pruning costs](results/training.png)
 
 A few things we learned on the way:
 
-- **Dropping a block beats cutting band.** Voc_FT_4x keeps the 11.8 kHz band and drops the top-level TDF block instead. It's
-  0.4 dB cleaner than the nearly-as-fast model that cuts to 8.8 kHz, which we kept as Voc_FT_4x_8k because speech recognizers
-  throw away everything above 8 kHz anyway.
-- **The second TDF block isn't optional.** A 5× model without it fell below HTDemucs.
-- **Avoid 40-wide layers.** They broke WebGPU on Adreno GPUs, like the one in Snapdragon X1 Elite laptops, so none of these models has one.
+- **Dropping blocks beats cutting band.** Voc_FT_4x keeps the 11.8 kHz band and drops the top TDFs instead. It's
+  0.4 dB cleaner than the nearly-as-fast model that cuts to 8.8 kHz, which we kept as Voc_FT_4x_8k because speech
+  recognizers throw away everything above 8 kHz anyway.
+- **The second level's TDFs aren't optional.** A 5× model that dropped those too fell below HTDemucs.
+- **No layer is 40 channels wide.** On the Adreno GPU in Snapdragon X1 Elite laptops, 40-wide layers broke WebGPU, so
+  the slimming steps around that number.
 
 ## Repository
 

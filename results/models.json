@@ -1,5 +1,5 @@
 {
-  "_about": "Published Dichroic models and the HTDemucs reference. Speed: LiteRT.js WebGPU fp16 on a Radeon Vega 8 iGPU (Ryzen 5 3501U), overlap 1.0, median of 3 shuffled passes (results/webgpu_bench.json). Quality: global vocal SDR at overlap 1.0; pub = mean of musdb30 and cc30 (50 clips each).",
+  "_about": "Published Dichroic models and the HTDemucs reference. Speed: LiteRT.js WebGPU fp16 on a Radeon Vega 8 iGPU (Ryzen 5 3501U), overlap 1.0, median of 3 shuffled passes (results/webgpu_bench.json). Quality: global vocal SDR at overlap 1.0; pub = mean of musdb30 and cc30 (50 clips each). gmac = billions of multiply-adds per 11.9 s chunk, counted from the ONNX graph.",
   "htdemucs": {
     "x_htd": 1.0,
     "x_rt": 4.04,
@@ -27,6 +27,7 @@
       "cc30": 15.864,
       "pub": 13.543,
       "peak_mb": 990,
+      "gmac": 758.9,
       "steps": null
     },
     {
@@ -48,6 +49,7 @@
       "splice30": 11.806,
       "pub": 13.221,
       "peak_mb": 891,
+      "gmac": 505.9,
       "steps": 44000
     },
     {
@@ -69,6 +71,7 @@
       "splice30": 10.946,
       "pub": 12.7,
       "peak_mb": 682,
+      "gmac": 319.8,
       "steps": 47600
     },
     {
@@ -90,6 +93,7 @@
       "splice30": 10.63,
       "pub": 12.345,
       "peak_mb": 648,
+      "gmac": 287.6,
       "steps": 50000
     },
     {
@@ -111,6 +115,7 @@
       "splice30": 10.608,
       "pub": 11.965,
       "peak_mb": 655,
+      "gmac": 245.9,
       "steps": 50000
     },
     {
@@ -132,6 +137,7 @@
       "splice30": 9.872,
       "pub": 11.607,
       "peak_mb": 653,
+      "gmac": 195.7,
       "steps": 50000
     }
   ]
