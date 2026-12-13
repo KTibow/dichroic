@@ -45,7 +45,7 @@ A few things we learned on the way:
   0.4 dB cleaner than the nearly-as-fast model that cuts to 8.8 kHz, which we kept as Voc_FT_4x_8k because speech recognizers
   throw away everything above 8 kHz anyway.
 - **The second TDF block isn't optional.** A 5× model without it fell below HTDemucs.
-- **Avoid 40-wide layers.** They broke WebGPU on Adreno phones, so none of these models has one.
+- **Avoid 40-wide layers.** They broke WebGPU on Adreno GPUs, like the one in Snapdragon X1 Elite laptops, so none of these models has one.
 
 ## Repository
 

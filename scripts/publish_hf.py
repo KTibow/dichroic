@@ -84,7 +84,7 @@ The instrumental is the mixture minus the vocals. [`src/vocft_core.py`]({GITHUB}
 
 ## How it was made
 
-{trained} Layer widths: {m["layout"].split(": ", 1)[-1]}. None are 40 wide, which some mobile GPUs and NPUs handle badly.
+{trained} Layer widths: {m["layout"].split(": ", 1)[-1]}. None are 40 wide, which breaks WebGPU on Adreno GPUs such as the Snapdragon X1 Elite's.
 """
 
 
