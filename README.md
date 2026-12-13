@@ -1,13 +1,17 @@
 # Dichroic
 
-Vocal separators built from UVR-MDX-NET Voc_FT. In the browser they run at 1.3× to 5× the speed of HTDemucs, and every one
-of them pulls out cleaner vocals.
+Vocal separators built from UVR-MDX-NET Voc_FT. Every one is cleaner than HTDemucs, and every one is faster: the
+quickest, Voc_FT_5x, runs five times as fast and still beats it on quality.
 
 ![Every Dichroic model is faster and cleaner than HTDemucs](results/frontier.png)
 
-The fastest, Voc_FT_5x, separates at 20× realtime on a mini PC's integrated GPU and still beats HTDemucs. The cleanest is
-Voc_FT itself, which turns out to be faster than HTDemucs once it's on LiteRT. All of them need less memory too: about
-650 MB for the fast ones against HTDemucs's 1.6 GB. As far as we know, nothing else at these speeds separates vocals as cleanly.
+Each point is one model. Voc_FT_litert is Voc_FT itself; the others trade a little quality for speed, and all of them
+land above and to the right of HTDemucs. Speed is measured in a browser on a laptop with integrated graphics, where
+HTDemucs runs at 4× realtime and Voc_FT_5x at 20×.
+
+They're small enough to run there, about 650 MB for the fast ones against HTDemucs's 1.6 GB, and they also run in
+PyTorch, ONNX Runtime or LiteRT, on a phone or a server GPU. On a Tesla T4 with `torch.compile`, where HTDemucs gains the
+most, Voc_FT_5x is still 2.4× faster; see [`results/t4.md`](results/t4.md).
 
 ## Models
 
@@ -73,4 +77,4 @@ A few things we learned on the way:
 - `src/`: training (`distill.py`), evaluation, ONNX and LiteRT export, charts
 - `scripts/`: launching on the MI355X node, exporting, benchmarking on WebGPU, publishing to Hugging Face
 - `configs/`: the training lineup
-- `results/`: model metrics (`models.json`), WebGPU benchmarks, full training logs
+- `results/`: model metrics (`models.json`), WebGPU and [Tesla T4](results/t4.md) benchmarks, full training logs
