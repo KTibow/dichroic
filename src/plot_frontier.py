@@ -2,6 +2,7 @@
 
     uv run --no-project --with matplotlib python src/plot_frontier.py               # results/frontier.png
     uv run --no-project --with matplotlib python src/plot_frontier.py --cards DIR   # plus DIR/<short>/frontier.png per model
+    uv run --no-project --with matplotlib python src/plot_frontier.py --og          # og.png, for GitHub's social preview
 
 Needs the Inter font installed (https://rsms.me/inter/); refuses to fall back to DejaVu.
 """
@@ -112,15 +113,96 @@ def draw(data, out, highlight=None):
     print("wrote", out)
 
 
+def tag(ax, x, y, name, stats, dx, dy, name_color, stat_color, stat_alpha=1.0):
+    """A point's name and, after a gap, its numbers, on one line. dx > 0 hangs the pair off the
+    point's right, dx < 0 off its left."""
+    kw = {"xycoords": "data", "textcoords": "offset points", "va": "bottom"}
+    t = ax.annotate(name, (x, y), xytext=(0, 0), ha="left", fontsize=10, fontweight="semibold",
+                    color=name_color, **kw)
+    s = ax.annotate(stats, (x, y), xytext=(0, 0), ha="left", fontsize=8.5, color=stat_color,
+                    alpha=stat_alpha, **kw)
+    pt = 72 / ax.figure.dpi
+    r = ax.figure.canvas.get_renderer()
+    wn, ws = (b.width * pt for b in (t.get_window_extent(r), s.get_window_extent(r)))
+    if dx > 0:
+        t.set_position((dx, dy))
+        s.set_position((dx + wn + 4, dy))
+    else:
+        s.set_ha("right")
+        t.set_ha("right")
+        t.set_position((dx - ws - 4, dy))
+        s.set_position((dx, dy))
+
+
+def draw_og(data, out):
+    """The frontier at 1280×640, GitHub's social-preview size.
+
+    A 2:1 canvas is shorter than the chart's 8.4×5, so each label puts its name and numbers
+    on one line, the last model's tucks under its step, HTDemucs is labelled beside its point
+    rather than under it, and the axis captions lose their benchmark notes.
+    """
+    htd = data["htdemucs"]
+    pts = sorted(data["models"], key=lambda m: m["x_htd"])
+    x0, x1, y0, y1 = 0.7, 5.6, 11.2, 13.85
+
+    fig, ax = plt.subplots(figsize=(6.4, 3.2), dpi=200)
+    fig.subplots_adjust(left=0.118, right=0.97, bottom=0.165, top=0.84)
+
+    sx, sy = [x0 - 1], [pts[0]["pub"]]
+    for i, m in enumerate(pts):
+        sx += [m["x_htd"], m["x_htd"]]
+        sy += [m["pub"], pts[i + 1]["pub"] if i + 1 < len(pts) else y0 - 1]
+    ax.fill_between(sx, sy, y0 - 1, step=None, color=BLUE, alpha=0.15, lw=0, zorder=1)
+    ax.plot(sx, sy, color=BLUE, lw=1.6, alpha=0.9, zorder=2, solid_joinstyle="miter")
+
+    ax.scatter([htd["x_htd"]], [htd["pub"]], s=70, color=RED, zorder=5, edgecolors=BG, linewidths=1.5)
+    tag(ax, htd["x_htd"], htd["pub"], "HTDemucs", f"1× · {htd['pub']:.2f} dB", 9, 3, RED, RED, 0.8)
+
+    for m in pts:
+        x, y = m["x_htd"], m["pub"]
+        ax.scatter([x], [y], s=80, color=BLUE, zorder=6, edgecolors=BG, linewidths=1.5)
+        stats = f"{x:.2f}× · {y:.2f} dB"
+        if m is pts[-1]:
+            # The frame crowds the right of the last point, so its label tucks under its step.
+            tag(ax, x, y, m["short"], stats, -8, -17, TEXT, MUTED)
+        else:
+            tag(ax, x, y, m["short"], stats, 8, 3, TEXT, MUTED)
+
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    ax.set_xticks([1, 2, 3, 4, 5])
+    ax.set_xticklabels(["1×", "2×", "3×", "4×", "5×"])
+    ax.set_xlabel("Speed vs HTDemucs", fontsize=9, labelpad=6)
+    ax.set_ylabel("Vocal SDR (dB)", fontsize=9, labelpad=6)
+    ax.grid(color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(length=0, labelsize=9, pad=5)
+
+    fig.text(0.055, 0.9, "Every Dichroic model is faster and cleaner than HTDemucs",
+             fontsize=14, fontweight="semibold", color=TEXT)
+
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    fig.savefig(out)
+    plt.close(fig)
+    print("wrote", out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=os.path.join(ROOT, "results/models.json"))
-    ap.add_argument("--out", default=os.path.join(ROOT, "results/frontier.png"))
+    ap.add_argument("--out", help="where to write the PNG (default: results/frontier.png, or og.png with --og)")
     ap.add_argument("--cards", help="also write <cards>/<short>/frontier.png with that model highlighted")
+    ap.add_argument("--og", action="store_true",
+                    help="draw the frontier at 1280×640, GitHub's social-preview size")
     a = ap.parse_args()
     use_inter()
     data = json.load(open(a.data))
-    draw(data, a.out)
+    if a.og:
+        draw_og(data, a.out or os.path.join(ROOT, "og.png"))
+        return
+    draw(data, a.out or os.path.join(ROOT, "results/frontier.png"))
     if a.cards:
         for m in data["models"]:
             draw(data, os.path.join(a.cards, m["short"], "frontier.png"), highlight=m["short"])
