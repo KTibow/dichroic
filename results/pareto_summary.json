@@ -1,0 +1,21 @@
+{
+  "refs": {
+    "htdemucs": {"x_htd": 1.00, "x_rt": 4.04, "pub": 11.41},
+    "vocft": {"x_htd": 1.32, "x_rt": 5.28, "pub": 13.543}
+  },
+  "prior": [
+    {"name": "old p100_k2048", "x_htd": 1.97, "pub": 13.166},
+    {"name": "old p70_k2048", "x_htd": 2.61, "pub": 12.793},
+    {"name": "old p70_k1536", "x_htd": 3.48, "pub": 12.122}
+  ],
+  "frontier": [
+    {"label": "Voc_FT_litert (1×)", "x_htd": 1.32, "pub": 13.543, "label_above": true},
+    {"label": "Voc_FT_2x", "x_htd": 1.92, "pub": 13.221, "label_above": true},
+    {"label": "Voc_FT_3x", "x_htd": 2.81, "pub": 12.700, "label_above": true},
+    {"label": "Voc_FT_4x", "x_htd": 3.44, "pub": 12.345, "label_above": true},
+    {"label": "Voc_FT_5x", "x_htd": 4.99, "pub": 11.607, "label_above": true, "dx": -30}
+  ],
+  "extra": [
+    {"label": "Voc_FT_4x_8k", "x_htd": 3.63, "pub": 11.965}
+  ]
+}
