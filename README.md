@@ -86,7 +86,8 @@ run along time. What's left does 11 to 27% of HTDemucs's math. Training took two
 - **Removing a whole block can beat shrinking everything.** Voc_FT_4x lost its top TDFs but kept more treble, and it's
   cleaner than Voc_FT_4x_8k at nearly the same speed.
 - **Some blocks you can't touch.** Removing the second level's TDFs as well cost another 0.4 dB.
-- **The DConvs were probably worth keeping.** An earlier 11 kHz HTDemucs that still had them scored 0.45 dB higher.
+- **The decoder's DConvs probably weren't free.** A pilot run said they were, so we cut them from every HTD model. Our
+  best guess now is that it cost 0.3 to 0.5 dB.
 - **Avoid layers 40 channels wide.** They break WebGPU on Snapdragon X1 Elite laptops.
 
 ## Going even faster
