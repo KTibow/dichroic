@@ -22,9 +22,9 @@ The shapes were picked by Gemini (Antigravity), using a speed model (`speed_orac
 predicted scores from training-free fits. The quality model was too optimistic for the larger models: it predicted
 HTD_16k_HQ would match HTDemucs, and it measures 0.4 dB below HTDemucs on musdb30.
 
-Every model also dropped the decoder's DConv blocks, and that probably wasn't free. The call came from one stage 1
-pair at 16.5 kHz whose final scores landed 0.009 dB apart, after the model without them (in the top two decoder levels)
-had trailed by 0.58 and 0.53 dB at the two earlier checks. At 11 kHz, the stage 1 model that kept them scored 11.80 dB
+Every model also dropped the decoder's DConv blocks, and that probably wasn't free. The call came from two
+stage 1 pairs whose final scores landed within 0.01 dB. One was a weak, heavily slimmed model. In the other, at 16.5 kHz,
+the model without them (in the top two decoder levels) had trailed by 0.58 and 0.53 dB at the two earlier checks. At 11 kHz, the stage 1 model that kept them scored 11.80 dB
 against Voc_FT after 4,400 steps; HTD_11k_HQ, without them, reached 11.04 after 14,000. An earlier 11 kHz model that kept
 them scores 9.11 dB on musdb30 to HTD_11k_HQ's 8.66, but it also trained longer, on different data. Best guess: 0.3 to
 0.5 dB lost, for 6 to 9% more speed on a Vega 8.
