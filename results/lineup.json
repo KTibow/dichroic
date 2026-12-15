@@ -1,0 +1,123 @@
+{
+ "_about": "The published models and how each device's chart is drawn. speed_from: where a Dichroic model's speed comes from (first source that has it; src/collect_results.py keys). htdemucs: the HTDemucs configurations drawn; the first is the one the top axis counts from.",
+ "title": "Dichroic against HTDemucs",
+ "ylim": [
+  6.9,
+  11.6
+ ],
+ "Voc_FT": [
+  "Voc_FT_litert",
+  "Voc_FT_2x",
+  "Voc_FT_3x",
+  "Voc_FT_4x",
+  "Voc_FT_4x_8k",
+  "Voc_FT_5x"
+ ],
+ "HTDemucs": [
+  "HTD_16k_HQ",
+  "HTD_11k_HQ",
+  "HTD_11k_Fast",
+  "HTD_8k_Fast",
+  "HTD_8k_d1"
+ ],
+ "devices": {
+  "igpu": {
+   "title": "Every Dichroic model is faster than HTDemucs on WebGPU",
+   "axis": "× realtime, one chunk through the model  ·  LiteRT.js WebGPU fp16, Radeon Vega 8 iGPU, no overlap",
+   "speed_from": [
+    [
+     "igpu",
+     "model"
+    ]
+   ],
+   "file": "frontier.png",
+   "htdemucs": [
+    {
+     "src": [
+      "igpu",
+      "model"
+     ],
+     "label": "LiteRT.js"
+    },
+    {
+     "src": [
+      "igpu",
+      "composer"
+     ],
+     "label": "in Composer (ONNX Runtime Web,\nwhole song, 25% overlap)"
+    }
+   ],
+   "top_axis": "× HTDemucs in LiteRT.js",
+   "left_room": 4.5,
+   "label_below": [
+    "Voc_FT_2x",
+    "Voc_FT_4x_8k",
+    "HTD_11k_HQ",
+    "HTD_8k_Fast"
+   ]
+  },
+  "cpu": {
+   "title": "On a laptop CPU, in the browser",
+   "axis": "× realtime, whole song  ·  Ryzen 5 3501U, 1 thread, as Better Lyrics Composer runs it",
+   "speed_from": [
+    [
+     "cpu",
+     "song"
+    ],
+    [
+     "cpu",
+     "composer"
+    ]
+   ],
+   "file": "frontier_cpu.png",
+   "htdemucs": [
+    {
+     "src": [
+      "cpu",
+      "composer"
+     ],
+     "label": "ONNX Runtime Web, 25% overlap"
+    }
+   ],
+   "label_below": [
+    "Voc_FT_2x",
+    "Voc_FT_4x_8k",
+    "HTD_11k_HQ",
+    "HTD_8k_Fast"
+   ]
+  },
+  "t4": {
+   "title": "On a server GPU (Tesla T4)",
+   "axis": "× realtime, per chunk  ·  Tesla T4, PyTorch, torch.compile fp16",
+   "speed_from": [
+    [
+     "t4",
+     "compiled"
+    ]
+   ],
+   "file": "frontier_t4.png",
+   "htdemucs": [
+    {
+     "src": [
+      "t4",
+      "eager_fp32"
+     ],
+     "label": "Demucs default (fp32)"
+    },
+    {
+     "src": [
+      "t4",
+      "compiled"
+     ],
+     "label": "torch.compile fp16"
+    }
+   ],
+   "label_below": [
+    "Voc_FT_2x",
+    "Voc_FT_4x_8k",
+    "HTD_11k_HQ",
+    "HTD_8k_Fast"
+   ]
+  }
+ }
+}

@@ -1,0 +1,268 @@
+# 2026-12-14T18:50:58-08:00 load 1.27 1.52 2.72
+[
+  {
+    "url": "/results/s2_runs/runs/HTD_16k_HQ/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 90,
+    "F": 1536,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 866,
+    "gpuMiB": 243,
+    "flops": 91.66,
+    "nKernels": 74,
+    "msAll": [
+      194,
+      189.9,
+      191.6,
+      190.3,
+      190
+    ],
+    "msMedian": 190.3,
+    "msMin": 189.9,
+    "xrt": 40.88,
+    "snr": {
+      "snr": 55.49,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_16k_Fast/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 76,
+    "F": 1536,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 621,
+    "gpuMiB": 216.2,
+    "flops": 73.9,
+    "nKernels": 74,
+    "msAll": [
+      153.2,
+      148.1,
+      148.2,
+      147.4,
+      148.6
+    ],
+    "msMedian": 148.2,
+    "msMin": 147.4,
+    "xrt": 52.49,
+    "snr": {
+      "snr": 55.18,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_11k_HQ/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 77,
+    "F": 1024,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 1268,
+    "gpuMiB": 220.8,
+    "flops": 59.72,
+    "nKernels": 76,
+    "msAll": [
+      129,
+      130.4,
+      127.7,
+      128.8,
+      128.9
+    ],
+    "msMedian": 128.9,
+    "msMin": 127.7,
+    "xrt": 60.35,
+    "snr": {
+      "snr": 55.59,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_11k_Fast/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 65,
+    "F": 1024,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 628,
+    "gpuMiB": 198.9,
+    "flops": 48.92,
+    "nKernels": 76,
+    "msAll": [
+      103.7,
+      99.7,
+      99.1,
+      100.1,
+      102.4
+    ],
+    "msMedian": 100.1,
+    "msMin": 99.1,
+    "xrt": 77.71,
+    "snr": {
+      "snr": 54.78,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_11k_Compact/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 44,
+    "F": 1024,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      256
+    ],
+    "createMs": 431,
+    "gpuMiB": 170.4,
+    "flops": 41.03,
+    "nKernels": 76,
+    "msAll": [
+      89.9,
+      96,
+      93.2,
+      92.6,
+      92.2
+    ],
+    "msMedian": 92.6,
+    "msMin": 89.9,
+    "xrt": 84,
+    "snr": {
+      "snr": 54.25,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_8k_Fast/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 66,
+    "F": 768,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 704,
+    "gpuMiB": 165.2,
+    "flops": 36.56,
+    "nKernels": 76,
+    "msAll": [
+      84.8,
+      84.1,
+      84,
+      85,
+      84.7
+    ],
+    "msMedian": 84.7,
+    "msMin": 84,
+    "xrt": 91.84,
+    "snr": {
+      "snr": 55.2,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_8k_d1/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 63,
+    "F": 768,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 474,
+    "gpuMiB": 158.6,
+    "flops": 35.81,
+    "nKernels": 64,
+    "msAll": [
+      82.8,
+      80,
+      77.9,
+      77.4,
+      80.1
+    ],
+    "msMedian": 80,
+    "msMin": 77.4,
+    "xrt": 97.23,
+    "snr": {
+      "snr": 56.16,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_8k_Compact/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 36,
+    "F": 768,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      256
+    ],
+    "createMs": 364,
+    "gpuMiB": 122.2,
+    "flops": 28.91,
+    "nKernels": 64,
+    "msAll": [
+      70,
+      74.8,
+      73.1,
+      66.7,
+      76.7
+    ],
+    "msMedian": 73.1,
+    "msMin": 66.7,
+    "xrt": 106.41,
+    "snr": {
+      "snr": 54.64,
+      "bad": 0
+    }
+  }
+]
+# 2026-12-14T18:51:15-08:00 load 2.01 1.68 2.74

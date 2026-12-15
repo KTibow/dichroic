@@ -1,0 +1,29 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@litertjs/core':
+        specifier: 2.6.0
+        version: 2.6.0
+
+packages:
+
+  '@litertjs/core@2.6.0':
+    resolution: {integrity: sha512-TH6/5zLq57YzyZH6q+vO8be1SvTH76uDFe+CiL0wWtRNTUDhc2GAWm2YCohhnyt4fPvefSNztg5PKFZGAYL0cw==}
+
+  '@litertjs/wasm-utils@2.6.0':
+    resolution: {integrity: sha512-rxARtl8owf+aPV2TsMiAClYDBaEDemML3PjrzBxIpGCvv6POswR7068Kt0sIkrK5XvKkY2Z+JLcm3a9CHmvuUg==}
+
+snapshots:
+
+  '@litertjs/core@2.6.0':
+    dependencies:
+      '@litertjs/wasm-utils': 2.6.0
+
+  '@litertjs/wasm-utils@2.6.0': {}

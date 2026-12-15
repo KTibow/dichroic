@@ -1,0 +1,487 @@
+{
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "bs": 6,
+    "lr": 0.0003,
+    "warmup": 800,
+    "p_remix": 0.35,
+    "eval_every": 2000,
+    "seed": 42,
+    "hours": 2.0,
+    "max_steps": 15000
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "HTD_16k_HQ",
+      "desc": "K=1536, 48-96-192-384, enc=full, dec=none, 3L tp2 FFN4x",
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_16k_HQ.ls.pt",
+      "params_m": 15.6,
+      "fp16_mb": 31.2,
+      "cpu_ort_ms": 1090.9,
+      "cpu_ort_xrt": 7.13,
+      "pub_post_mu": 11.41,
+      "pub_post_sd": 0.14,
+      "gpu_core_ms": 193.68,
+      "gpu_core_xrt": 40.2,
+      "gpu_e2e_xrt": 35.1,
+      "gpu_x_htd": 8.7,
+      "flops": 91.66,
+      "snr_struct": 1.857
+    },
+    {
+      "gpu": 1,
+      "name": "HTD_16k_Fast",
+      "desc": "K=1536, 48-96-192-384, enc=full, dec=none, 3L tp4 FFN2x",
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_16k_Fast.ls.pt",
+      "params_m": 12.46,
+      "fp16_mb": 24.9,
+      "cpu_ort_ms": 987.9,
+      "cpu_ort_xrt": 7.87,
+      "pub_post_mu": 11.23,
+      "pub_post_sd": 0.18,
+      "gpu_core_ms": 148.36,
+      "gpu_core_xrt": 52.4,
+      "gpu_e2e_xrt": 44.1,
+      "gpu_x_htd": 10.9,
+      "flops": 73.9,
+      "snr_struct": 0.289
+    },
+    {
+      "gpu": 2,
+      "name": "HTD_11k_HQ",
+      "desc": "K=1024, 48-96-192-384, enc=full, dec=none, 3L tp2 FFN4x",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_11k_HQ.ls.pt",
+      "params_m": 15.6,
+      "fp16_mb": 31.2,
+      "cpu_ort_ms": 700.6,
+      "cpu_ort_xrt": 11.1,
+      "pub_post_mu": 11.06,
+      "pub_post_sd": 0.09,
+      "gpu_core_ms": 129.15,
+      "gpu_core_xrt": 60.2,
+      "gpu_e2e_xrt": 49.5,
+      "gpu_x_htd": 12.3,
+      "flops": 59.72,
+      "snr_struct": -0.355
+    },
+    {
+      "gpu": 3,
+      "name": "HTD_11k_Fast",
+      "desc": "K=1024, 48-96-192-384, enc=full, dec=none, 3L tp4 FFN2x",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_11k_Fast.ls.pt",
+      "params_m": 12.45,
+      "fp16_mb": 24.9,
+      "cpu_ort_ms": 613.2,
+      "cpu_ort_xrt": 12.69,
+      "pub_post_mu": 10.88,
+      "pub_post_sd": 0.15,
+      "gpu_core_ms": 103.73,
+      "gpu_core_xrt": 75.0,
+      "gpu_e2e_xrt": 59.1,
+      "gpu_x_htd": 14.6,
+      "flops": 48.92,
+      "snr_struct": -3.704
+    },
+    {
+      "gpu": 4,
+      "name": "HTD_11k_Compact",
+      "desc": "K=1024, 48-96-192-256, enc=full, dec=none, 3L tp4 D384 FFN2x",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          256
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 384,
+        "t_hidden_scale": 2.0,
+        "t_heads": 6
+      },
+      "init": "inits/HTD_11k_Compact.ls.pt",
+      "params_m": 7.36,
+      "fp16_mb": 14.7,
+      "cpu_ort_ms": 558.0,
+      "cpu_ort_xrt": 13.94,
+      "pub_post_mu": 10.45,
+      "pub_post_sd": 0.27,
+      "gpu_core_ms": 90.19,
+      "gpu_core_xrt": 86.2,
+      "gpu_e2e_xrt": 65.8,
+      "gpu_x_htd": 16.3,
+      "flops": 41.03,
+      "snr_struct": -0.774
+    },
+    {
+      "gpu": 5,
+      "name": "HTD_8k_Fast",
+      "desc": "K=768, 48-96-192-384, enc=full, dec=none, 3L tp4 FFN2x",
+      "cfg": {
+        "dim_f": 768,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_8k_Fast.ls.pt",
+      "params_m": 12.45,
+      "fp16_mb": 24.9,
+      "cpu_ort_ms": 451.5,
+      "cpu_ort_xrt": 17.23,
+      "pub_post_mu": 10.63,
+      "pub_post_sd": 0.21,
+      "gpu_core_ms": 83.07,
+      "gpu_core_xrt": 93.6,
+      "gpu_e2e_xrt": 70.0,
+      "gpu_x_htd": 17.3,
+      "flops": 36.56,
+      "snr_struct": -3.332
+    },
+    {
+      "gpu": 6,
+      "name": "HTD_8k_d1",
+      "desc": "K=768, 48-96-192-384, enc=d1, dec=none, 3L tp4 FFN2x",
+      "cfg": {
+        "dim_f": 768,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "d1",
+          "d1",
+          "d1",
+          "d1"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_8k_d1.ls.pt",
+      "params_m": 12.32,
+      "fp16_mb": 24.6,
+      "cpu_ort_ms": 382.8,
+      "cpu_ort_xrt": 20.32,
+      "pub_post_mu": 10.35,
+      "pub_post_sd": 0.25,
+      "gpu_core_ms": 72.35,
+      "gpu_core_xrt": 107.5,
+      "gpu_e2e_xrt": 77.5,
+      "gpu_x_htd": 19.2,
+      "flops": 35.81,
+      "snr_struct": -3.459
+    },
+    {
+      "gpu": 7,
+      "name": "HTD_8k_Compact",
+      "desc": "K=768, 48-96-192-256, enc=d1, dec=none, 3L tp4 D256 FFN2x",
+      "cfg": {
+        "dim_f": 768,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          256
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "d1",
+          "d1",
+          "d1",
+          "d1"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 256,
+        "t_hidden_scale": 2.0,
+        "t_heads": 4
+      },
+      "init": "inits/HTD_8k_Compact.ls.pt",
+      "params_m": 5.24,
+      "fp16_mb": 10.5,
+      "cpu_ort_ms": 339.7,
+      "cpu_ort_xrt": 22.9,
+      "pub_post_mu": 9.82,
+      "pub_post_sd": 0.35,
+      "gpu_core_ms": 64.74,
+      "gpu_core_xrt": 120.2,
+      "gpu_e2e_xrt": 83.9,
+      "gpu_x_htd": 20.8,
+      "flops": 28.91,
+      "snr_struct": -1.078
+    }
+  ]
+}

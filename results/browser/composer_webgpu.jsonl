@@ -1,0 +1,20 @@
+# 2026-12-14T18:24:02-08:00 load 3.78 5.42 7.58
+{"variant":"fp16","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3966,"processMs":113697,"sdr":null,"xRT":1.85}
+{"variant":"fp16","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3495,"processMs":110177,"sdr":null,"xRT":1.91}
+{"variant":"fp16","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":4115,"processMs":111925,"sdr":null,"xRT":1.88}
+{"variant":"dichroic-5x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2504,"processMs":11851,"sdr":null,"xRT":17.72}
+{"variant":"dichroic-5x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2600,"processMs":11752,"sdr":null,"xRT":17.87}
+{"variant":"dichroic-5x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2939,"processMs":11694,"sdr":null,"xRT":17.96}
+{"variant":"dichroic-4x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3087,"processMs":16548,"sdr":null,"xRT":12.69}
+{"variant":"dichroic-4x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2639,"processMs":16581,"sdr":null,"xRT":12.67}
+{"variant":"dichroic-4x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3048,"processMs":16357,"sdr":null,"xRT":12.84}
+{"variant":"dichroic-3x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3343,"processMs":19267,"sdr":null,"xRT":10.9}
+{"variant":"dichroic-3x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2664,"processMs":19435,"sdr":null,"xRT":10.81}
+{"variant":"dichroic-3x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2347,"processMs":19514,"sdr":null,"xRT":10.76}
+{"variant":"dichroic-2x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":5354,"processMs":27867,"sdr":null,"xRT":7.54}
+{"variant":"dichroic-2x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":9895,"processMs":27846,"sdr":null,"xRT":7.54}
+{"variant":"dichroic-2x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":13215,"processMs":28196,"sdr":null,"xRT":7.45}
+{"variant":"voc-ft","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":5706,"processMs":43072,"sdr":null,"xRT":4.88}
+{"variant":"voc-ft","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":18627,"processMs":42279,"sdr":null,"xRT":4.97}
+{"variant":"voc-ft","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":36662,"processMs":42770,"sdr":null,"xRT":4.91}
+# 2026-12-14T18:38:05-08:00 load 0.78 1.56 4.11

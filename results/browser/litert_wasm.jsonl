@@ -1,0 +1,10 @@
+# 2026-12-14T18:46:11-08:00 load 1.84 1.93 3.25
+{"name":"HTD_11k_HQ","accel":"wasm","pass":0,"load":1.84,"xRT":2.99,"msMedian":2601.7,"msMin":2415.8,"ms":[2415.8,2601.7],"compileMs":432,"snr":96.81,"nonFinite":0,"ishape":{"0":1,"1":1024,"2":336,"3":4},"oshape":{"0":1,"1":4,"2":1024,"3":336}}
+{"name":"HTD_16k_HQ","accel":"wasm","pass":0,"load":1.79,"xRT":2.04,"msMedian":3808.7,"msMin":3651.3,"ms":[3651.3,3808.7],"compileMs":402,"snr":90.05,"nonFinite":0,"ishape":{"0":1,"1":1536,"2":336,"3":4},"oshape":{"0":1,"1":4,"2":1536,"3":336}}
+{"name":"Voc_FT_5x","accel":"wasm","pass":0,"load":1.67,"xRT":1.01,"msMedian":11773,"msMin":11623.2,"ms":[11623.2,11773],"compileMs":194,"snr":119.99,"nonFinite":0,"ishape":{"0":1,"1":1536,"2":512,"3":4},"oshape":{"0":1,"1":1536,"2":512,"3":4}}
+{"name":"Voc_FT_litert","accel":"wasm","pass":0,"load":1.44,"xRT":0.25,"msMedian":47755.6,"msMin":46065.8,"ms":[46065.8,47755.6],"compileMs":432,"snr":113.79,"nonFinite":0,"ishape":{"0":1,"1":3072,"2":512,"3":4},"oshape":{"0":1,"1":3072,"2":512,"3":4}}
+{"name":"HTD_11k_Fast","accel":"wasm","pass":0,"load":1.11,"xRT":3.34,"msMedian":2330.3,"msMin":2128.6,"ms":[2128.6,2330.3],"compileMs":338,"snr":96.01,"nonFinite":0,"ishape":{"0":1,"1":1024,"2":336,"3":4},"oshape":{"0":1,"1":4,"2":1024,"3":336}}
+{"name":"HTD_8k_d1","accel":"wasm","pass":0,"load":1.1,"xRT":4.03,"msMedian":1931.7,"msMin":1791.4,"ms":[1791.4,1931.7],"compileMs":344,"snr":97.94,"nonFinite":0,"ishape":{"0":1,"1":768,"2":336,"3":4},"oshape":{"0":1,"1":4,"2":768,"3":336}}
+{"name":"Voc_FT_3x","accel":"wasm","pass":0,"load":1.23,"xRT":0.6,"msMedian":19656.9,"msMin":19481.8,"ms":[19481.8,19656.9],"compileMs":203,"snr":120.55,"nonFinite":0,"ishape":{"0":1,"1":2048,"2":512,"3":4},"oshape":{"0":1,"1":2048,"2":512,"3":4}}
+{"name":"HTD_8k_Fast","accel":"wasm","pass":0,"load":1.29,"xRT":4.94,"msMedian":1575.2,"msMin":1507.2,"ms":[1507.2,1575.2],"compileMs":370,"snr":97.19,"nonFinite":0,"ishape":{"0":1,"1":768,"2":336,"3":4},"oshape":{"0":1,"1":4,"2":768,"3":336}}
+# 2026-12-14T18:50:58-08:00 load 1.27 1.52 2.72

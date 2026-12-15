@@ -3,10 +3,13 @@
 # Run on minibot BEFORE clicking "Request a node" on National Compute.
 set -euo pipefail
 
-ROOT=/home/kendell/Code/dichroic
-VF_STUDENTS=/home/kendell/Code/lyrics-frontier/vocal-frontier/work/claude/oracle/students
-TEACHER=/home/kendell/Code/lyrics-frontier/vocal-frontier/work/tmp/vocft_src/vocft_t512.onnx
-EVAL_SETS=/home/kendell/Code/vocal-separation-bench/data/sets
+# Inputs (the ones used for the published models lived in vocal-frontier's work/ folder, since deleted):
+#   TEACHER      Voc_FT with dim_t 512, fp32 ONNX (vocft_t512.onnx)
+#   VF_STUDENTS  folder with the pruned, least-squares-refit student inits listed below
+#   EVAL_SETS    folder with musdb30 / cc30 (eval/make_sets.py)
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+: "${TEACHER:?set TEACHER to vocft_t512.onnx}" "${VF_STUDENTS:?set VF_STUDENTS to the folder of student inits}"
+EVAL_SETS=${EVAL_SETS:-$ROOT/data/sets}
 
 STAGE="$ROOT/staging/mi355x"
 rm -rf "$STAGE"
@@ -37,8 +40,8 @@ do
   cp "$VF_STUDENTS/$f" "$STAGE/inits/$f"
 done
 
-echo "== Copying eval sets (musdb30, cc30, splice30) =="
-for s in musdb30 cc30 splice30; do
+echo "== Copying eval sets (musdb30, cc30) =="
+for s in musdb30 cc30; do
   cp -r "$EVAL_SETS/$s" "$STAGE/data/sets/$s"
 done
 

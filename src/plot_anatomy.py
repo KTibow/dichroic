@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-from plot_frontier import BG, BLUE, MUTED, ROOT, TEXT, use_inter
+from chart_style import BG, BLUE, MUTED, ROOT, TEXT, use_inter
 
 FULL_BAND = 17.6
 FULL_H0 = 384
@@ -132,7 +132,7 @@ def finish(fig, out, title, sub):
     print("wrote", out)
 
 
-def draw_lineup(data, out, title="How each Dichroic model was carved out of Voc_FT"):
+def draw_lineup(data, out, title="How each Voc_FT-family model was carved out of Voc_FT"):
     models = data["models"]
     full = next(m for m in models if m["run"] is None)
     fig, axes = plt.subplots(2, 3, figsize=(11.6, 6.6), dpi=200)
@@ -159,6 +159,7 @@ def main():
     a = ap.parse_args()
     use_inter()
     data = json.load(open(a.data))
+    data["models"] = [m for m in data["models"] if m.get("family", "Voc_FT") == "Voc_FT"]  # anatomy of the Voc_FT family
     draw_lineup(data, a.out)
     if a.cards:
         for m in data["models"]:

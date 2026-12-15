@@ -1,0 +1,5 @@
+# 2026-12-14T18:54:39-08:00 load 1.11 1.50 2.47
+{"variant":"fp32","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":3996,"processMs":178200,"sdr":null,"xRT":0.34}
+{"variant":"dichroic-5x","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":3655,"processMs":73904,"sdr":null,"xRT":0.81}
+{"variant":"dichroic-3x","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":2217,"processMs":127122,"sdr":null,"xRT":0.47}
+{"variant":"voc-ft","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":15747,"processMs":283517,"sdr":null,"xRT":0.21}

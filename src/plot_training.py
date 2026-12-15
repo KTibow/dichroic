@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from plot_frontier import BG, BLUE, GRID, MUTED, ROOT, TEXT, use_inter
+from chart_style import BG, BLUE, GRID, MUTED, ROOT, TEXT, use_inter
 
 TEACHER_PUB10 = 13.774
 # Light to deep indigo, one per published model, slowest first.
@@ -20,7 +20,7 @@ SHADES = ["#c3c6ff", "#9fa4ff", "#7e84ff", "#6268f0", "#4b4fd0"]
 def main():
     use_inter()
     data = json.load(open(os.path.join(ROOT, "results/models.json")))
-    runs = [m for m in data["models"] if m["run"]]
+    runs = [m for m in data["models"] if m["run"] and m.get("family", "Voc_FT") == "Voc_FT"]
 
     fig, ax = plt.subplots(figsize=(8.4, 4.6), dpi=200)
     fig.subplots_adjust(left=0.085, right=0.83, top=0.86, bottom=0.14)

@@ -19,6 +19,8 @@
 *.tar
 *.tar.gz
 *.tar.zst
+*.f32
+*.bin
 
 data/
 runs/
@@ -32,5 +34,6 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+.venv-*/
 .DS_Store
 *.log

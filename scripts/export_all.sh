@@ -3,10 +3,10 @@
 # Runs sequentially under nice/ionice to stay well within minibot's 7 GB RAM.
 set -euo pipefail
 
-ROOT=/home/kendell/Code/dichroic
-TEACHER=/home/kendell/Code/lyrics-frontier/vocal-frontier/work/tmp/vocft_src/vocft_t512.onnx
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+# Voc_FT itself with dim_t 512, fp32: the source of Voc_FT_litert and the teacher for the rest
+: "${TEACHER:?set TEACHER to vocft_t512.onnx}"
 UV="uv run --no-project"
-CAP=/home/kendell/Code/lyrics-frontier/vocal-frontier/work/engine-forms/tools/capped.sh
 
 export_one() {
   local name=$1
@@ -15,14 +15,14 @@ export_one() {
   mkdir -p "$out"
   echo "=== Exporting $name ==="
   # 1. Static simplified fp32 ONNX + fp16 ONNX
-  nice -n 19 ionice -c3 "$CAP" 2500M $UV \
+  nice -n 19 ionice -c3 $UV \
     --with onnx --with onnxsim --with onnxconverter-common --with numpy \
     python "$ROOT/src/export_litert.py" --onnx "$src" --out_dir "$out" --skip_tflite --skip_parity
 
   # 2. LiteRT .tflite via onnx2tf 2.6.9 + tfltdf.py ntc
   local td="$out/_tfl_tmp"
   rm -rf "$td"
-  nice -n 19 ionice -c3 "$CAP" 2500M timeout 600 $UV \
+  nice -n 19 ionice -c3 timeout 600 $UV \
     --with onnx2tf==2.6.9 --with onnx --with numpy \
     onnx2tf -i "$out/model.onnx" -o "$td" > "$out/onnx2tf.log" 2>&1
   $UV --with flatbuffers --with numpy \

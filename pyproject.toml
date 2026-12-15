@@ -1,0 +1,35 @@
+[project]
+name = "dichroic"
+version = "0.2.0"
+description = "Fast vocal separators distilled from UVR-MDX-NET Voc_FT, in two families: Voc_FT and HTDemucs"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "numpy>=2",
+    "torch>=2.6",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "soundfile",
+]
+
+[project.optional-dependencies]
+# eval/: building the sets (eval/fetch_musdb.py reads MUSDB18-HQ out of its Zenodo zip)
+eval = ["remotezip"]
+# src/*export*.py: static ONNX, fp16 ONNX and LiteRT files
+export = ["onnxsim", "onnxconverter-common", "onnx2tf==2.6.9", "flatbuffers", "ai-edge-litert"]
+# src/distill.py: training on a GPU node
+train = ["onnx2torch", "huggingface_hub", "scipy"]
+# src/plot_*.py
+plot = ["matplotlib"]
+
+[tool.uv]
+package = false
+
+# CPU wheels by default (eval, export, plots). On a GPU node, use the machine's own CUDA torch.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

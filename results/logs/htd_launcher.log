@@ -1,0 +1,34 @@
+== Hardware check ==
+0, NVIDIA GeForce RTX 3090, 24576 MiB
+1, NVIDIA GeForce RTX 3090, 24576 MiB
+2, NVIDIA GeForce RTX 3090, 24576 MiB
+3, NVIDIA GeForce RTX 3090, 24576 MiB
+4, NVIDIA GeForce RTX 3090, 24576 MiB
+5, NVIDIA GeForce RTX 3090, 24576 MiB
+6, NVIDIA GeForce RTX 3090, 24576 MiB
+7, NVIDIA GeForce RTX 3090, 24576 MiB
+torch: 2.12.0+cu130 cuda: True gpus: 8
+== Installing lightweight deps if missing ==
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+== Starting streaming corpus fetcher (3600 songs, 24 workers) ==
+Corpus fetcher PID: 1499
+== Launching 8-GPU HTDemucs frontier distillation (HOURS=2.0, MAX_STEPS=15000) ==
+[GPU 0] launched HTD_16k_HQ (PID 1501) -> /root/work/runs/HTD_16k_HQ/train.log
+[GPU 1] launched HTD_16k_Fast (PID 1502) -> /root/work/runs/HTD_16k_Fast/train.log
+[GPU 2] launched HTD_11k_HQ (PID 1503) -> /root/work/runs/HTD_11k_HQ/train.log
+[GPU 3] launched HTD_11k_Fast (PID 1521) -> /root/work/runs/HTD_11k_Fast/train.log
+[GPU 4] launched HTD_11k_Compact (PID 1568) -> /root/work/runs/HTD_11k_Compact/train.log
+[GPU 5] launched HTD_8k_Fast (PID 1569) -> /root/work/runs/HTD_8k_Fast/train.log
+[GPU 6] launched HTD_8k_d1 (PID 1570) -> /root/work/runs/HTD_8k_d1/train.log
+[GPU 7] launched HTD_8k_Compact (PID 1571) -> /root/work/runs/HTD_8k_Compact/train.log
+[GPU 0] HTD_16k_HQ exited with code 0
+[GPU 1] HTD_16k_Fast exited with code 0
+[GPU 2] HTD_11k_HQ exited with code 0
+[GPU 3] HTD_11k_Fast exited with code 0
+[GPU 4] HTD_11k_Compact exited with code 0
+[GPU 5] HTD_8k_Fast exited with code 0
+[GPU 6] HTD_8k_d1 exited with code 0
+[GPU 7] HTD_8k_Compact exited with code 0
+ALL_8_DONE: {"HTD_16k_HQ": 0, "HTD_16k_Fast": 0, "HTD_11k_HQ": 0, "HTD_11k_Fast": 0, "HTD_11k_Compact": 0, "HTD_8k_Fast": 0, "HTD_8k_d1": 0, "HTD_8k_Compact": 0}
+== ALL 8 HTDEMUCS RUNS COMPLETE ==

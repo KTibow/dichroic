@@ -1,0 +1,1651 @@
+{
+ "about": "Vocal takes for the cc30 eval set (bench/make_sets.py cc). Source: ccMixter (ccmixter.org) uploads tagged acappella, queried 2026-10-30 via http://ccmixter.org/api/query?tags=acappella&f=json, sorted newest first. Kept: CC BY / BY-NC / CC0 only; no AI-generated, spoken-word/poetry, choir, loop or rough-mix tags; 44.1/48 kHz files of 40 s-7 min; one take (the newest) per uploader, the 120 newest uploaders downloaded. start/end: the <= 60 s span with the most audio above -40 dB re its loudest 100 ms, silence trimmed. Screen: < 0.12 of the energy below 100 Hz, and kimv2 (one 5.9 s chunk, overlap 1) keeps >= 0.95 of the energy both of the span's loudest and of its quietest mostly active 5.9 s (the rest would be instruments). sha1 is ccMixter's base32 SHA-1 of the file.",
+ "takes": [
+  {
+   "id": 56886,
+   "file": "56886.mp3",
+   "url": "https://ccmixter.org/content/lisadb/lisadb_-_Angels_We_Have_Heard.mp3",
+   "sha1": "M5Q66LRDYM2D4DIYLYHXY5YTM5AQHZG6",
+   "page": "https://ccmixter.org/files/lisadb/56886",
+   "title": "Angels We Have Heard",
+   "artist": "DeBenedictis",
+   "user": "lisadb",
+   "featuring": "",
+   "uploaded": "2017-11-20",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 0.0,
+   "end": 60.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Angels We Have Heard\" by DeBenedictis (ccMixter: lisadb), https://ccmixter.org/files/lisadb/56886, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 56966,
+   "file": "56966.mp3",
+   "url": "https://ccmixter.org/content/controlk/controlk_-_Vonnegut_s_Blues_(acappella).mp3",
+   "sha1": "VH2U7E7PFEZ5HNELRFMLWJ7Q35TST7IF",
+   "page": "https://ccmixter.org/files/controlk/56966",
+   "title": "Vonnegut's Blues (acappella)",
+   "artist": "Control K",
+   "user": "controlk",
+   "featuring": "",
+   "uploaded": "2017-12-04",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "male",
+   "start": 192.8,
+   "end": 252.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0002
+   },
+   "attribution": "\"Vonnegut's Blues (acappella)\" by Control K (ccMixter: controlk), https://ccmixter.org/files/controlk/56966, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 57038,
+   "file": "57038.mp3",
+   "url": "https://ccmixter.org/content/Anomaly_Jonez/Anomaly_Jonez_-_Free_Birds_vocal_5.mp3",
+   "sha1": "3NEBPG53DD3ARXRYB3EGWMT6RWSMZCXF",
+   "page": "https://ccmixter.org/files/Anomaly_Jonez/57038",
+   "title": "Free Birds_vocal 1",
+   "artist": "Anomaly_Jonez",
+   "user": "Anomaly_Jonez",
+   "featuring": "",
+   "uploaded": "2017-12-20",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 7.8,
+   "end": 67.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Free Birds_vocal 1\" by Anomaly_Jonez, https://ccmixter.org/files/Anomaly_Jonez/57038, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 57462,
+   "file": "57462.mp3",
+   "url": "https://ccmixter.org/content/luckyka/luckyka_-_It_is_pretty_to_think.mp3",
+   "sha1": "AQAUWMKMJNWQBB6JJYEWFOYISCMORNJK",
+   "page": "https://ccmixter.org/files/luckyka/57462",
+   "title": "It is pretty to think",
+   "artist": "luckyka",
+   "user": "luckyka",
+   "featuring": "",
+   "uploaded": "2018-04-01",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 0.1,
+   "end": 60.1,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9997,
+    "kimv2_vocal_frac_quiet": 0.9985,
+    "below_100hz": 0.0051
+   },
+   "attribution": "\"It is pretty to think\" by luckyka, https://ccmixter.org/files/luckyka/57462, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 58526,
+   "file": "58526.mp3",
+   "url": "https://ccmixter.org/content/Briareus/Briareus_-_Drones_In_My_Head.mp3",
+   "sha1": "4RZCATP43ZNSWDBDG66KGAWH5WSKZATP",
+   "page": "https://ccmixter.org/files/Briareus/58526",
+   "title": "Drones In My Head",
+   "artist": "Briareus",
+   "user": "Briareus",
+   "featuring": "Raven Bishop",
+   "uploaded": "2018-10-22",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 85.4,
+   "end": 145.4,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9989,
+    "kimv2_vocal_frac_quiet": 0.989,
+    "below_100hz": 0.0008
+   },
+   "attribution": "\"Drones In My Head\" by Briareus, feat. Raven Bishop, https://ccmixter.org/files/Briareus/58526, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 58627,
+   "file": "58627.mp3",
+   "url": "https://ccmixter.org/content/Hannah_da_masta/Hannah_da_masta_-_Do_You_Ever_.mp3",
+   "sha1": "Q3HR4QGS534C7ZA2GQBFC53HRC2YNTVK",
+   "page": "https://ccmixter.org/files/Hannah_da_masta/58627",
+   "title": "Do You Ever?",
+   "artist": "iluffchinchillas",
+   "user": "Hannah_da_masta",
+   "featuring": "",
+   "uploaded": "2018-11-05",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 83.5,
+   "end": 143.2,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9996,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Do You Ever?\" by iluffchinchillas (ccMixter: Hannah_da_masta), https://ccmixter.org/files/Hannah_da_masta/58627, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 58914,
+   "file": "58914.mp3",
+   "url": "https://ccmixter.org/content/luka/luka_-_Wende_dein_Gesicht_der_Sonne_zu.mp3",
+   "sha1": "Z3DKFRMUP6W3GD55XHDEMB4I5IFRWAM7",
+   "page": "https://ccmixter.org/files/luka/58914",
+   "title": "Wende dein Gesicht der Sonne zu",
+   "artist": "musicbrain",
+   "user": "luka",
+   "featuring": "",
+   "uploaded": "2018-12-16",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 0.3,
+   "end": 52.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9993,
+    "below_100hz": 0.0007
+   },
+   "attribution": "\"Wende dein Gesicht der Sonne zu\" by musicbrain (ccMixter: luka), https://ccmixter.org/files/luka/58914, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 59248,
+   "file": "59248.mp3",
+   "url": "https://ccmixter.org/content/EmKay13D2/EmKay13D2_-_Em_Kay.mp3",
+   "sha1": "44A7LLVVKNXG3STT3LJLADBCOHQHJY3X",
+   "page": "https://ccmixter.org/files/EmKay13D2/59248",
+   "title": "Em Kay",
+   "artist": "EmKay13D2",
+   "user": "EmKay13D2",
+   "featuring": "",
+   "uploaded": "2019-02-02",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 6.5,
+   "end": 65.1,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0001
+   },
+   "attribution": "\"Em Kay\" by EmKay13D2, https://ccmixter.org/files/EmKay13D2/59248, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 59301,
+   "file": "59301.mp3",
+   "url": "https://ccmixter.org/content/copperhead/copperhead_-_Room_14_84_BPM.mp3",
+   "sha1": "SQAXH6LJLFH7VKFVYYHOJVKTHJ4DYQJF",
+   "page": "https://ccmixter.org/files/copperhead/59301",
+   "title": "Room 14   84 BPM",
+   "artist": "copperhead",
+   "user": "copperhead",
+   "featuring": "",
+   "uploaded": "2019-02-08",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "",
+   "start": 136.6,
+   "end": 196.6,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9986,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0007
+   },
+   "attribution": "\"Room 14   84 BPM\" by copperhead, https://ccmixter.org/files/copperhead/59301, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 59446,
+   "file": "59446.mp3",
+   "url": "https://ccmixter.org/content/aliteralmind/aliteralmind_-_I_Am_The_Very_Model_Of_A_MMT_-_9_-_Year_-_Old_Squeaky_remix.mp3",
+   "sha1": "YC7R32IKY34SG7J3LYKV3O3GZ22BSOT3",
+   "page": "https://ccmixter.org/files/aliteralmind/59446",
+   "title": "I Am The Very Model Of A MMT - 9 - Year - Old Squeaky remix",
+   "artist": "aliteralmind",
+   "user": "aliteralmind",
+   "featuring": "",
+   "uploaded": "2019-03-09",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 0.0,
+   "end": 44.1,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0002
+   },
+   "attribution": "\"I Am The Very Model Of A MMT - 9 - Year - Old Squeaky remix\" by aliteralmind, https://ccmixter.org/files/aliteralmind/59446, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 59573,
+   "file": "59573.mp3",
+   "url": "https://ccmixter.org/content/lynndresel/lynndresel_-_Oh_Love.mp3",
+   "sha1": "5GEOUGHA2OLNNLHYINMN7BIO7CYSIM5I",
+   "page": "https://ccmixter.org/files/lynndresel/59573",
+   "title": "Oh Love",
+   "artist": "lynndresel",
+   "user": "lynndresel",
+   "featuring": "",
+   "uploaded": "2019-04-07",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 2.0,
+   "end": 62.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9997,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Oh Love\" by lynndresel, https://ccmixter.org/files/lynndresel/59573, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 59609,
+   "file": "59609.mp3",
+   "url": "https://ccmixter.org/content/djlang59/djlang59_-_40_Day_40_Nights.mp3",
+   "sha1": "MBL46Z77EPCOKLREJGN3HVOCMNP7XS45",
+   "page": "https://ccmixter.org/files/djlang59/59609",
+   "title": "40 Day & 40 Nights",
+   "artist": "J.Lang",
+   "user": "djlang59",
+   "featuring": "Mikey D",
+   "uploaded": "2019-04-14",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 137.0,
+   "end": 197.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0017
+   },
+   "attribution": "\"40 Day & 40 Nights\" by J.Lang (ccMixter: djlang59), feat. Mikey D, https://ccmixter.org/files/djlang59/59609, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 59662,
+   "file": "59662.mp3",
+   "url": "https://ccmixter.org/content/Diaphane/Diaphane_-_Grey-_blue_eyes.mp3",
+   "sha1": "VJOPLNBPN4JQE3664NB4RERQGY32QQ3C",
+   "page": "https://ccmixter.org/files/Diaphane/59662",
+   "title": "Grey- blue eyes",
+   "artist": "diaphane",
+   "user": "Diaphane",
+   "featuring": "",
+   "uploaded": "2019-04-28",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 0.5,
+   "end": 60.4,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0018
+   },
+   "attribution": "\"Grey- blue eyes\" by diaphane, https://ccmixter.org/files/Diaphane/59662, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 59896,
+   "file": "59896.mp3",
+   "url": "https://ccmixter.org/content/singerevita/singerevita_-_Your_Own_LIfe.mp3",
+   "sha1": "6DWFEYLCEDHKHZXL7IKJBJFJ7LODHR63",
+   "page": "https://ccmixter.org/files/singerevita/59896",
+   "title": "Your Own LIfe",
+   "artist": "singerevita",
+   "user": "singerevita",
+   "featuring": "",
+   "uploaded": "2019-06-17",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 70.0,
+   "end": 130.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9973,
+    "kimv2_vocal_frac_quiet": 0.9958,
+    "below_100hz": 0.0038
+   },
+   "attribution": "\"Your Own LIfe\" by singerevita, https://ccmixter.org/files/singerevita/59896, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 60132,
+   "file": "60132.mp3",
+   "url": "https://ccmixter.org/content/coffeeeurope/coffeeeurope_-_By_Sexual_Affairs_(Acapella).mp3",
+   "sha1": "JYAREL6752JNOMWLS3AJYW7DJZPSVF3Q",
+   "page": "https://ccmixter.org/files/coffeeeurope/60132",
+   "title": "By Sexual Affairs (Acapella)",
+   "artist": "HEKTOR THILLET (coffeeeurope)",
+   "user": "coffeeeurope",
+   "featuring": "",
+   "uploaded": "2019-08-07",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 114.0,
+   "end": 173.6,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9979,
+    "kimv2_vocal_frac_quiet": 0.9896,
+    "below_100hz": 0.005
+   },
+   "attribution": "\"By Sexual Affairs (Acapella)\" by HEKTOR THILLET (coffeeeurope) (ccMixter: coffeeeurope), https://ccmixter.org/files/coffeeeurope/60132, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 60349,
+   "file": "60349.mp3",
+   "url": "https://ccmixter.org/content/robwalkerpoet/robwalkerpoet_-_gold.mp3",
+   "sha1": "K2ZZAAMU75JUBDRAA3AIUUB6RQ5YLJI2",
+   "page": "https://ccmixter.org/files/robwalkerpoet/60349",
+   "title": "gold",
+   "artist": "robwalkerpoet",
+   "user": "robwalkerpoet",
+   "featuring": "",
+   "uploaded": "2019-09-21",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "",
+   "start": 17.4,
+   "end": 77.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9996,
+    "kimv2_vocal_frac_quiet": 0.9983,
+    "below_100hz": 0.0028
+   },
+   "attribution": "\"gold\" by robwalkerpoet, https://ccmixter.org/files/robwalkerpoet/60349, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 60621,
+   "file": "60621.mp3",
+   "url": "https://ccmixter.org/content/panumoon/panumoon_-_the_march_of_man.mp3",
+   "sha1": "SJAZRHI56GQASA7QPZVDF57SIHVZ7PH7",
+   "page": "https://ccmixter.org/files/panumoon/60621",
+   "title": "the march of man",
+   "artist": "panu",
+   "user": "panumoon",
+   "featuring": "",
+   "uploaded": "2019-11-11",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 8.1,
+   "end": 67.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0001
+   },
+   "attribution": "\"the march of man\" by panu (ccMixter: panumoon), https://ccmixter.org/files/panumoon/60621, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 61552,
+   "file": "61552.mp3",
+   "url": "https://ccmixter.org/content/DEJUANLUCIAN/DEJUANLUCIAN_-_DeJuan_Lucian_-_I_Don_t_Know_Why_1.mp3",
+   "sha1": "UCS3KZU7EHERUJEN6UIDH4YYHMVK33OO",
+   "page": "https://ccmixter.org/files/DEJUANLUCIAN/61552",
+   "title": "DeJuan Lucian - I Don't Know Why",
+   "artist": "DeJuan Lucian",
+   "user": "DEJUANLUCIAN",
+   "featuring": "",
+   "uploaded": "2020-05-06",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "",
+   "start": 2.0,
+   "end": 41.5,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0001
+   },
+   "attribution": "\"DeJuan Lucian - I Don't Know Why\" by DeJuan Lucian (ccMixter: DEJUANLUCIAN), https://ccmixter.org/files/DEJUANLUCIAN/61552, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 61610,
+   "file": "61610.mp3",
+   "url": "https://ccmixter.org/content/libraryowl/libraryowl_-_The_Lone_Wild_Bird.mp3",
+   "sha1": "24LCQQYN6PRWCF27DLELJAYFWYI6MOGO",
+   "page": "https://ccmixter.org/files/libraryowl/61610",
+   "title": "The Lone Wild Bird",
+   "artist": "libraryowl",
+   "user": "libraryowl",
+   "featuring": "",
+   "uploaded": "2020-05-13",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "female",
+   "start": 1.5,
+   "end": 61.5,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9997,
+    "kimv2_vocal_frac_quiet": 0.9993,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"The Lone Wild Bird\" by libraryowl, https://ccmixter.org/files/libraryowl/61610, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 61686,
+   "file": "61686.mp3",
+   "url": "https://ccmixter.org/content/GadManDubs/GadManDubs_-_Change_Vox_74bpm_._by_GadManDubs.mp3",
+   "sha1": "HR2OXOMXYOLC5ZSK5Y65W4PT6NEZ47RM",
+   "page": "https://ccmixter.org/files/GadManDubs/61686",
+   "title": "Change Vox 74bpm . by GadManDubs",
+   "artist": "GadManDubs",
+   "user": "GadManDubs",
+   "featuring": "",
+   "uploaded": "2020-05-27",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 74.3,
+   "end": 134.3,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0141
+   },
+   "attribution": "\"Change Vox 74bpm . by GadManDubs\" by GadManDubs, https://ccmixter.org/files/GadManDubs/61686, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 61821,
+   "file": "61821.mp3",
+   "url": "https://ccmixter.org/content/Victoriashope5356/Victoriashope5356_-_Ballad_of_Emma_Virginia_Alderman_1.mp3",
+   "sha1": "PHC7EIRZJ7BZSVUTL4QWTGL2OLMVWZQG",
+   "page": "https://ccmixter.org/files/Victoriashope5356/61821",
+   "title": "Ballad of Emma Virginia Alderman",
+   "artist": "Victoria Melfi",
+   "user": "Victoriashope5356",
+   "featuring": "",
+   "uploaded": "2020-06-18",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 82.8,
+   "end": 142.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9993,
+    "below_100hz": 0.0004
+   },
+   "attribution": "\"Ballad of Emma Virginia Alderman\" by Victoria Melfi (ccMixter: Victoriashope5356), https://ccmixter.org/files/Victoriashope5356/61821, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 62096,
+   "file": "62096.mp3",
+   "url": "https://ccmixter.org/content/ascension/ascension_-_Rhiannon_Holding_Tighter_Acapella.mp3",
+   "sha1": "RP6OHSR54HU7KBHPLBINGAQA4AWTJ4GV",
+   "page": "https://ccmixter.org/files/ascension/62096",
+   "title": "[Rhiannon] Holding Tighter Acapella",
+   "artist": "Ascension",
+   "user": "ascension",
+   "featuring": "",
+   "uploaded": "2020-08-15",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "female",
+   "start": 0.0,
+   "end": 43.1,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9997,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0005
+   },
+   "attribution": "\"[Rhiannon] Holding Tighter Acapella\" by Ascension, https://ccmixter.org/files/ascension/62096, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 62391,
+   "file": "62391.mp3",
+   "url": "https://ccmixter.org/content/solos/solos_-_crash_and_burn.mp3",
+   "sha1": "JFPOGHCLKXZ5RT4TLPAT6RL2RKOHB725",
+   "page": "https://ccmixter.org/files/solos/62391",
+   "title": "crash and burn",
+   "artist": "soLos",
+   "user": "solos",
+   "featuring": "KiTSY",
+   "uploaded": "2020-10-12",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 29.5,
+   "end": 89.5,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9995,
+    "kimv2_vocal_frac_quiet": 0.9996,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"crash and burn\" by soLos, feat. KiTSY, https://ccmixter.org/files/solos/62391, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 62431,
+   "file": "62431.mp3",
+   "url": "https://ccmixter.org/content/JoeBone/JoeBone_-_Everybody_s_Searching.mp3",
+   "sha1": "RYAUHRHOR6RV2XMBEU5QAATTB5BXUHFJ",
+   "page": "https://ccmixter.org/files/JoeBone/62431",
+   "title": "Everybody's Searching",
+   "artist": "JoeBone",
+   "user": "JoeBone",
+   "featuring": "",
+   "uploaded": "2020-10-19",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 1.6,
+   "end": 56.7,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9888,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0603
+   },
+   "attribution": "\"Everybody's Searching\" by JoeBone, https://ccmixter.org/files/JoeBone/62431, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 62580,
+   "file": "62580.mp3",
+   "url": "https://ccmixter.org/content/ejc/ejc_-_It_s_Ready.mp3",
+   "sha1": "FPZCI3HMI47ZQETBZTKUIG43W4YYJOFS",
+   "page": "https://ccmixter.org/files/ejc/62580",
+   "title": "It's Ready",
+   "artist": "ejc",
+   "user": "ejc",
+   "featuring": "",
+   "uploaded": "2020-11-15",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "female",
+   "start": 63.4,
+   "end": 123.4,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0007
+   },
+   "attribution": "\"It's Ready\" by ejc, https://ccmixter.org/files/ejc/62580, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 62699,
+   "file": "62699.mp3",
+   "url": "https://ccmixter.org/content/CiggiBurns/CiggiBurns_-_Under_The_Christmas_Tree.mp3",
+   "sha1": "M3WONUQT2D2QNL6XWVHIB6J4PN2TTIIC",
+   "page": "https://ccmixter.org/files/CiggiBurns/62699",
+   "title": "Under The Christmas Tree",
+   "artist": "CiggiBurns",
+   "user": "CiggiBurns",
+   "featuring": "Siobhan Dakay",
+   "uploaded": "2020-12-09",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "",
+   "start": 96.8,
+   "end": 156.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0001
+   },
+   "attribution": "\"Under The Christmas Tree\" by CiggiBurns, feat. Siobhan Dakay, https://ccmixter.org/files/CiggiBurns/62699, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 62875,
+   "file": "62875.flac",
+   "url": "https://ccmixter.org/content/cwbfoley/cwbfoley_-_Good_Morning_Goodnight_3.flac",
+   "sha1": "4S3FYHLXQ6QR7M4T4VKTFD4EKWUDNJJC",
+   "page": "https://ccmixter.org/files/cwbfoley/62875",
+   "title": "Good Morning, Goodnight",
+   "artist": "cwbfoley",
+   "user": "cwbfoley",
+   "featuring": "Emma Calle, Souheyla Benfrid, Charles Lim, Joshua Yee",
+   "uploaded": "2020-12-30",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "",
+   "start": 85.3,
+   "end": 145.2,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9997,
+    "kimv2_vocal_frac_quiet": 0.9996,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Good Morning, Goodnight\" by cwbfoley, feat. Emma Calle, Souheyla Benfrid, Charles Lim, Joshua Yee, https://ccmixter.org/files/cwbfoley/62875, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 63208,
+   "file": "63208.mp3",
+   "url": "https://ccmixter.org/content/getatmic/getatmic_-_Michael_Burnz.mp3",
+   "sha1": "QZHQND6UTQNPJYMNQY2TZOKSJQWBARQK",
+   "page": "https://ccmixter.org/files/getatmic/63208",
+   "title": "Michael Burnz",
+   "artist": "Michael Burnz",
+   "user": "getatmic",
+   "featuring": "",
+   "uploaded": "2021-02-16",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 0.7,
+   "end": 60.7,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0002
+   },
+   "attribution": "\"Michael Burnz\" by Michael Burnz (ccMixter: getatmic), https://ccmixter.org/files/getatmic/63208, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 63210,
+   "file": "63210.mp3",
+   "url": "https://ccmixter.org/content/nuddlle/nuddlle_-_All_Human.mp3",
+   "sha1": "7JS4OAWSEW77W2KYHHB4GQRUMTGVHMW5",
+   "page": "https://ccmixter.org/files/nuddlle/63210",
+   "title": "All Human",
+   "artist": "A.G.A. Charlie",
+   "user": "nuddlle",
+   "featuring": "",
+   "uploaded": "2021-02-16",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 41.9,
+   "end": 101.9,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9997,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0004
+   },
+   "attribution": "\"All Human\" by A.G.A. Charlie (ccMixter: nuddlle), https://ccmixter.org/files/nuddlle/63210, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 64134,
+   "file": "64134.mp3",
+   "url": "https://ccmixter.org/content/NEWSHOES/NEWSHOES_-_NEW_HOES_-_2alk_Vocals_74bpm_Am.mp3",
+   "sha1": "ENVCXEH5NJLQWEIBLEMVSRLX7OOC6AQK",
+   "page": "https://ccmixter.org/files/NEWSHOES/64134",
+   "title": "NEW$HOES - 2alk Vocals 74bpm Am",
+   "artist": "NEWSHOES",
+   "user": "NEWSHOES",
+   "featuring": "",
+   "uploaded": "2021-09-13",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 1.9,
+   "end": 61.9,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"NEW$HOES - 2alk Vocals 74bpm Am\" by NEWSHOES, https://ccmixter.org/files/NEWSHOES/64134, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 64190,
+   "file": "64190.mp3",
+   "url": "https://ccmixter.org/content/Ansa/Ansa_-_This_is_God_1.mp3",
+   "sha1": "TID7RB7HB5BCJYX3TX7SBQ5F6D4N3W4U",
+   "page": "https://ccmixter.org/files/Ansa/64190",
+   "title": "This is God",
+   "artist": "Anacrusis Ansa",
+   "user": "Ansa",
+   "featuring": "",
+   "uploaded": "2021-09-26",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "female",
+   "start": 13.7,
+   "end": 73.7,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9996,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"This is God\" by Anacrusis Ansa (ccMixter: Ansa), https://ccmixter.org/files/Ansa/64190, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 64438,
+   "file": "64438.mp3",
+   "url": "https://ccmixter.org/content/DustyZonda/DustyZonda_-_Ashes_and_Dreams_-_I_Believe_(main_vocal).mp3",
+   "sha1": "VPE26LHQQIQNUYRXNVJOLNPVN3DGWIXD",
+   "page": "https://ccmixter.org/files/DustyZonda/64438",
+   "title": "Ashes and Dreams - I Believe (main vocal)",
+   "artist": "DustyZonda",
+   "user": "DustyZonda",
+   "featuring": "",
+   "uploaded": "2021-12-03",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "female",
+   "start": 82.1,
+   "end": 142.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0004
+   },
+   "attribution": "\"Ashes and Dreams - I Believe (main vocal)\" by DustyZonda, https://ccmixter.org/files/DustyZonda/64438, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 64694,
+   "file": "64694.mp3",
+   "url": "https://ccmixter.org/content/RobertWarrington/RobertWarrington_-_Untrained_Eye_vocal_1.mp3",
+   "sha1": "ZOC32V7NZMWCBFY6GFRFPRBR6HCWI6H4",
+   "page": "https://ccmixter.org/files/RobertWarrington/64694",
+   "title": "Untrained Eye vocal",
+   "artist": "Robert Warrington",
+   "user": "RobertWarrington",
+   "featuring": "",
+   "uploaded": "2022-02-11",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 77.5,
+   "end": 137.5,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9991,
+    "kimv2_vocal_frac_quiet": 0.9958,
+    "below_100hz": 0.0071
+   },
+   "attribution": "\"Untrained Eye vocal\" by Robert Warrington (ccMixter: RobertWarrington), https://ccmixter.org/files/RobertWarrington/64694, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 64963,
+   "file": "64963.mp3",
+   "url": "https://ccmixter.org/content/Lemoneight/Lemoneight_-_The_More_and_More_to_tell_You.mp3",
+   "sha1": "DPXXETGECK7A3XUHBDBNN3KTK6HOLMMI",
+   "page": "https://ccmixter.org/files/Lemoneight/64963",
+   "title": "The More and More to tell You",
+   "artist": "Calyman",
+   "user": "Lemoneight",
+   "featuring": "",
+   "uploaded": "2022-04-20",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "",
+   "start": 16.2,
+   "end": 76.2,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9993,
+    "kimv2_vocal_frac_quiet": 0.9977,
+    "below_100hz": 0.0022
+   },
+   "attribution": "\"The More and More to tell You\" by Calyman (ccMixter: Lemoneight), https://ccmixter.org/files/Lemoneight/64963, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 64995,
+   "file": "64995.mp3",
+   "url": "https://ccmixter.org/content/Patronski/Patronski_-_Yellow_and_Blue_(pell_sung_by_Snowflake).mp3",
+   "sha1": "VX35MMI5SHTMVDECUUKU4QJWCW2O53BB",
+   "page": "https://ccmixter.org/files/Patronski/64995",
+   "title": "Yellow and Blue (pell sung by Snowflake)",
+   "artist": "Patronski",
+   "user": "Patronski",
+   "featuring": "Snowflake",
+   "uploaded": "2022-05-02",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 69.0,
+   "end": 129.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Yellow and Blue (pell sung by Snowflake)\" by Patronski, feat. Snowflake, https://ccmixter.org/files/Patronski/64995, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 65232,
+   "file": "65232.mp3",
+   "url": "https://ccmixter.org/content/Leza2unes/Leza2unes_-_Hearts.mp3",
+   "sha1": "KCJWXJLGK4PQFCAH2XOXTPDUEQDIKYKP",
+   "page": "https://ccmixter.org/files/Leza2unes/65232",
+   "title": "Hearts",
+   "artist": "Leza Boyland",
+   "user": "Leza2unes",
+   "featuring": "",
+   "uploaded": "2022-07-08",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "female",
+   "start": 50.2,
+   "end": 110.2,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0004
+   },
+   "attribution": "\"Hearts\" by Leza Boyland (ccMixter: Leza2unes), https://ccmixter.org/files/Leza2unes/65232, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 65508,
+   "file": "65508.mp3",
+   "url": "https://ccmixter.org/content/queeniemusic/queeniemusic_-_Lost_Pella_1.mp3",
+   "sha1": "LEMMQVAFWJGJ3DUYHN24IERON2DPXVDN",
+   "page": "https://ccmixter.org/files/queeniemusic/65508",
+   "title": "Lost_Pella",
+   "artist": "queeniemusic",
+   "user": "queeniemusic",
+   "featuring": "",
+   "uploaded": "2022-09-17",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "female",
+   "start": 163.9,
+   "end": 223.6,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0001
+   },
+   "attribution": "\"Lost_Pella\" by queeniemusic, https://ccmixter.org/files/queeniemusic/65508, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 65767,
+   "file": "65767.mp3",
+   "url": "https://ccmixter.org/content/kerembora/kerembora_-_Trump_lovers_-_A_Capella.mp3",
+   "sha1": "SKJUSHOPXAOKQLTXWHIES4ERQN3ERTPU",
+   "page": "https://ccmixter.org/files/kerembora/65767",
+   "title": "Trump lovers - A Capella",
+   "artist": "kerembora",
+   "user": "kerembora",
+   "featuring": "",
+   "uploaded": "2022-12-06",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "",
+   "start": 20.8,
+   "end": 80.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9997,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0015
+   },
+   "attribution": "\"Trump lovers - A Capella\" by kerembora, https://ccmixter.org/files/kerembora/65767, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 65859,
+   "file": "65859.mp3",
+   "url": "https://ccmixter.org/content/Riobravo/Riobravo_-_Slip_Away_In_Time.mp3",
+   "sha1": "Z7VFHKPMCN62N5RA264LHGDKUQXCT7I2",
+   "page": "https://ccmixter.org/files/Riobravo/65859",
+   "title": "Slip Away In Time",
+   "artist": "Riobravo",
+   "user": "Riobravo",
+   "featuring": "",
+   "uploaded": "2022-12-22",
+   "license": "CC BY-NC 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+   "voice_tag": "male",
+   "start": 27.0,
+   "end": 87.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Slip Away In Time\" by Riobravo, https://ccmixter.org/files/Riobravo/65859, licensed CC BY-NC 3.0 (http://creativecommons.org/licenses/by-nc/3.0/)"
+  },
+  {
+   "id": 66151,
+   "file": "66151.mp3",
+   "url": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Goodbar_Good_night.mp3",
+   "sha1": "2AGFOVL26PCLAC3LPR4VMZFVS6YBFPSJ",
+   "page": "https://ccmixter.org/files/Thespinwires/66151",
+   "title": "Goodbar Good night",
+   "artist": "Thespinwires",
+   "user": "Thespinwires",
+   "featuring": "",
+   "uploaded": "2023-03-08",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "male",
+   "start": 133.6,
+   "end": 191.1,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0001
+   },
+   "attribution": "\"Goodbar Good night\" by Thespinwires, https://ccmixter.org/files/Thespinwires/66151, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 66174,
+   "file": "66174.mp3",
+   "url": "https://ccmixter.org/content/Poorlegacyproductions/Poorlegacyproductions_-_World_Issues_(Acappella)_1.mp3",
+   "sha1": "OGYFOST2BSSNFME66HDBB5AVHAVHADLN",
+   "page": "https://ccmixter.org/files/Poorlegacyproductions/66174",
+   "title": "World Issues (Acappella)",
+   "artist": "Poor Legacy",
+   "user": "Poorlegacyproductions",
+   "featuring": "",
+   "uploaded": "2023-03-15",
+   "license": "CC BY 3.0",
+   "license_url": "http://creativecommons.org/licenses/by/3.0/",
+   "voice_tag": "male",
+   "start": 105.9,
+   "end": 165.9,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9979,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0033
+   },
+   "attribution": "\"World Issues (Acappella)\" by Poor Legacy (ccMixter: Poorlegacyproductions), https://ccmixter.org/files/Poorlegacyproductions/66174, licensed CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+  },
+  {
+   "id": 66773,
+   "file": "66773.mp3",
+   "url": "https://ccmixter.org/content/PorchCat/PorchCat_-_Unfed_(Don_t_Make_Me).mp3",
+   "sha1": "2RBLGTNKXYUFMI6K5QOGUC6WD7S6Z33D",
+   "page": "https://ccmixter.org/files/PorchCat/66773",
+   "title": "Unfed (Don't Make Me)",
+   "artist": "PorchCat",
+   "user": "PorchCat",
+   "featuring": "",
+   "uploaded": "2023-07-17",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "voice_tag": "male",
+   "start": 53.1,
+   "end": 113.1,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9927,
+    "kimv2_vocal_frac_quiet": 0.9732,
+    "below_100hz": 0.0075
+   },
+   "attribution": "\"Unfed (Don't Make Me)\" by PorchCat, https://ccmixter.org/files/PorchCat/66773, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+   "id": 66799,
+   "file": "66799.mp3",
+   "url": "https://ccmixter.org/content/anchormejans/anchormejans_-_Nine_1.mp3",
+   "sha1": "V2JXVK62JXD2LRVAVBDJH2J5EIMPHP4P",
+   "page": "https://ccmixter.org/files/anchormejans/66799",
+   "title": "Nine",
+   "artist": "Anchor",
+   "user": "anchormejans",
+   "featuring": "",
+   "uploaded": "2023-07-30",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "male",
+   "start": 61.6,
+   "end": 121.2,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9988,
+    "below_100hz": 0.0066
+   },
+   "attribution": "\"Nine\" by Anchor (ccMixter: anchormejans), https://ccmixter.org/files/anchormejans/66799, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 66874,
+   "file": "66874.mp3",
+   "url": "https://ccmixter.org/content/i_rebel/i_rebel_-_WHAT_A_WORLD_accap_175_bpm.mp3",
+   "sha1": "6FQIPYWLCIJ3I3SORTEQGP6ABKBZSRMX",
+   "page": "https://ccmixter.org/files/i_rebel/66874",
+   "title": "WHAT A WORLD accap 175 bpm",
+   "artist": "i_rebel",
+   "user": "i_rebel",
+   "featuring": "",
+   "uploaded": "2023-08-17",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "voice_tag": "male",
+   "start": 134.7,
+   "end": 194.7,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"WHAT A WORLD accap 175 bpm\" by i_rebel, https://ccmixter.org/files/i_rebel/66874, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+   "id": 67388,
+   "file": "67388.mp3",
+   "url": "https://ccmixter.org/content/narva9/narva9_-_Rainbow_Road.mp3",
+   "sha1": "GEQQHK7PTRYWZZMYTURJ5XR4MYCEC2HD",
+   "page": "https://ccmixter.org/files/narva9/67388",
+   "title": "Rainbow Road",
+   "artist": "narva9",
+   "user": "narva9",
+   "featuring": "",
+   "uploaded": "2023-11-06",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "female",
+   "start": 19.0,
+   "end": 79.0,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0002
+   },
+   "attribution": "\"Rainbow Road\" by narva9, https://ccmixter.org/files/narva9/67388, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 67869,
+   "file": "67869.mp3",
+   "url": "https://ccmixter.org/content/AmonRowleyInstitute/AmonRowleyInstitute_-_Emma_Virginia_Alderman_(excerpt).mp3",
+   "sha1": "F575BFMNJYYEIPKQLRNIRTZZ6HLN4TUM",
+   "page": "https://ccmixter.org/files/AmonRowleyInstitute/67869",
+   "title": "Emma Virginia Alderman (excerpt)",
+   "artist": "AmonRowleyInstitute",
+   "user": "AmonRowleyInstitute",
+   "featuring": "Victoria Melfi",
+   "uploaded": "2024-02-24",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "female",
+   "start": 82.8,
+   "end": 142.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9995,
+    "below_100hz": 0.0004
+   },
+   "attribution": "\"Emma Virginia Alderman (excerpt)\" by AmonRowleyInstitute, feat. Victoria Melfi, https://ccmixter.org/files/AmonRowleyInstitute/67869, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 69725,
+   "file": "69725.mp3",
+   "url": "https://ccmixter.org/content/BOCrew/BOCrew_-_La_Ceinture_d_Orion.mp3",
+   "sha1": "NSVYCTVC6INWONMGJHGXRYWGDYRSGSRE",
+   "page": "https://ccmixter.org/files/BOCrew/69725",
+   "title": "La Ceinture d Orion",
+   "artist": "Bocrew",
+   "user": "BOCrew",
+   "featuring": "Mc Shooz, Bocrew",
+   "uploaded": "2025-05-06",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "",
+   "start": 2.3,
+   "end": 62.3,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0021
+   },
+   "attribution": "\"La Ceinture d Orion\" by Bocrew, feat. Mc Shooz, Bocrew, https://ccmixter.org/files/BOCrew/69725, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 70077,
+   "file": "70077.mp3",
+   "url": "https://ccmixter.org/content/SackJo22/SackJo22_-_Nigredo_Alchemical_Vocals.mp3",
+   "sha1": "FWVQBXE5VR77EEWEAR76ROTHQW2FNIGD",
+   "page": "https://ccmixter.org/files/SackJo22/70077",
+   "title": "Nigredo Alchemical Vocals",
+   "artist": "SackJo22",
+   "user": "SackJo22",
+   "featuring": "",
+   "uploaded": "2025-09-20",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "female",
+   "start": 106.7,
+   "end": 166.2,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9997,
+    "kimv2_vocal_frac_quiet": 0.9926,
+    "below_100hz": 0.0032
+   },
+   "attribution": "\"Nigredo Alchemical Vocals\" by SackJo22, https://ccmixter.org/files/SackJo22/70077, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 70107,
+   "file": "70107.mp3",
+   "url": "https://ccmixter.org/content/debbizo/debbizo_-_Orbital.mp3",
+   "sha1": "DON37DM6VZQET6Q657IPAZCOIDXYHO3Y",
+   "page": "https://ccmixter.org/files/debbizo/70107",
+   "title": "Orbital",
+   "artist": "debbizo",
+   "user": "debbizo",
+   "featuring": "",
+   "uploaded": "2025-10-05",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "female",
+   "start": 135.7,
+   "end": 195.7,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0004
+   },
+   "attribution": "\"Orbital\" by debbizo, https://ccmixter.org/files/debbizo/70107, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 70212,
+   "file": "70212.mp3",
+   "url": "https://ccmixter.org/content/Dreamingdragon/Dreamingdragon_-_Maskenball.mp3",
+   "sha1": "LVQ4BOGBHXR6WKOUZGI4LRO3JWQ62VNH",
+   "page": "https://ccmixter.org/files/Dreamingdragon/70212",
+   "title": "Maskenball",
+   "artist": "Weltenquell",
+   "user": "Dreamingdragon",
+   "featuring": "",
+   "uploaded": "2025-11-01",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "male",
+   "start": 131.2,
+   "end": 191.2,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0001
+   },
+   "attribution": "\"Maskenball\" by Weltenquell (ccMixter: Dreamingdragon), https://ccmixter.org/files/Dreamingdragon/70212, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 70658,
+   "file": "70658.mp3",
+   "url": "https://ccmixter.org/content/Mr_Yesterday/Mr_Yesterday_-_Sixty_Years_(and_Change)_V2_in_A.mp3",
+   "sha1": "OPUUA47PXCTOHONR3F43ZWLWCSF4NHAC",
+   "page": "https://ccmixter.org/files/Mr_Yesterday/70658",
+   "title": "Sixty Years (and Change) V2 in A",
+   "artist": "Mr_Yesterday",
+   "user": "Mr_Yesterday",
+   "featuring": "",
+   "uploaded": "2026-03-01",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "voice_tag": "male",
+   "start": 66.3,
+   "end": 126.3,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0811
+   },
+   "attribution": "\"Sixty Years (and Change) V2 in A\" by Mr_Yesterday, https://ccmixter.org/files/Mr_Yesterday/70658, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+   "id": 70703,
+   "file": "70703.mp3",
+   "url": "https://ccmixter.org/content/Coruscate/Coruscate_-_Leave_Iran_Alone_(Vocals).mp3",
+   "sha1": "TKKXCURQ2CDJY2WNRPTNC6PI7IKFFCVO",
+   "page": "https://ccmixter.org/files/Coruscate/70703",
+   "title": "Leave Iran Alone (Vocals)",
+   "artist": "coruscate",
+   "user": "Coruscate",
+   "featuring": "",
+   "uploaded": "2026-03-23",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "voice_tag": "male",
+   "start": 21.9,
+   "end": 81.9,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9987,
+    "below_100hz": 0.0082
+   },
+   "attribution": "\"Leave Iran Alone (Vocals)\" by coruscate, https://ccmixter.org/files/Coruscate/70703, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+   "id": 70952,
+   "file": "70952.mp3",
+   "url": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Baby_Pop_Blues_Vocals_(_songboy_3_)_2.mp3",
+   "sha1": "Y6RDVVT6QQR4XEN55AHAZL2TNQ2JJSN5",
+   "page": "https://ccmixter.org/files/Loveshadow/70952",
+   "title": "Baby Pop Blues Vocals ( songboy 3 )",
+   "artist": "loveshadow",
+   "user": "Loveshadow",
+   "featuring": "Songboy 3",
+   "uploaded": "2026-06-14",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "male",
+   "start": 15.4,
+   "end": 75.4,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0013
+   },
+   "attribution": "\"Baby Pop Blues Vocals ( songboy 3 )\" by loveshadow, feat. Songboy 3, https://ccmixter.org/files/Loveshadow/70952, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 71104,
+   "file": "71104.mp3",
+   "url": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_There_s_Only_One_Love.mp3",
+   "sha1": "QLY6KUZUHHOZMGRR7S4RU2K7HWPXCKVC",
+   "page": "https://ccmixter.org/files/mykleanthony/71104",
+   "title": "There's Only One Love",
+   "artist": "mykleanthony",
+   "user": "mykleanthony",
+   "featuring": "",
+   "uploaded": "2026-08-20",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "",
+   "start": 78.5,
+   "end": 138.5,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0003
+   },
+   "attribution": "\"There's Only One Love\" by mykleanthony, https://ccmixter.org/files/mykleanthony/71104, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 71146,
+   "file": "71146.mp3",
+   "url": "https://ccmixter.org/content/snowflake/snowflake_-_Infinity_Evolving_1.mp3",
+   "sha1": "L3UP7GGLGV2XZUZ46NSO7YAMWYAYYGH4",
+   "page": "https://ccmixter.org/files/snowflake/71146",
+   "title": "Infinity Evolving",
+   "artist": "Madam Snowflake",
+   "user": "snowflake",
+   "featuring": "spinningmerkaba",
+   "uploaded": "2026-09-03",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "female",
+   "start": 9.5,
+   "end": 69.5,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9998,
+    "kimv2_vocal_frac_quiet": 0.9999,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Infinity Evolving\" by Madam Snowflake (ccMixter: snowflake), feat. spinningmerkaba, https://ccmixter.org/files/snowflake/71146, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 71179,
+   "file": "71179.mp3",
+   "url": "https://ccmixter.org/content/milkdaddy/milkdaddy_-_Start_Now_Ask_Questions_Later.mp3",
+   "sha1": "RSH4EGMDJT7TBZEJV5JZUEBFKLYAZ5I6",
+   "page": "https://ccmixter.org/files/milkdaddy/71179",
+   "title": "Start Now, Ask Questions Later",
+   "artist": "milkdaddy",
+   "user": "milkdaddy",
+   "featuring": "",
+   "uploaded": "2026-09-14",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "male",
+   "start": 18.8,
+   "end": 78.8,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9998,
+    "below_100hz": 0.0004
+   },
+   "attribution": "\"Start Now, Ask Questions Later\" by milkdaddy, https://ccmixter.org/files/milkdaddy/71179, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  },
+  {
+   "id": 71198,
+   "file": "71198.flac",
+   "url": "https://ccmixter.org/content/bernuy/bernuy_-_Poor_Dog_-_Indigo_Wolf_s_remix_-_Bernuy_s_vocals.flac",
+   "sha1": "KWH2H6GURNID2ARPYN7W7XOVEVUXZPNX",
+   "page": "https://ccmixter.org/files/bernuy/71198",
+   "title": "Poor Dog - Indigo Wolf's remix - Bernuy's vocals",
+   "artist": "Miguel Lazaro Bernuy",
+   "user": "bernuy",
+   "featuring": "",
+   "uploaded": "2026-09-24",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "voice_tag": "male",
+   "start": 76.3,
+   "end": 136.3,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9995,
+    "below_100hz": 0.0003
+   },
+   "attribution": "\"Poor Dog - Indigo Wolf's remix - Bernuy's vocals\" by Miguel Lazaro Bernuy (ccMixter: bernuy), https://ccmixter.org/files/bernuy/71198, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  {
+   "id": 71240,
+   "file": "71240.mp3",
+   "url": "https://ccmixter.org/content/scomber/scomber_-_Outrun_this_Blur_Vocal.mp3",
+   "sha1": "36WMIOLOND2US6GQF2WNKRLQSBYL6VLK",
+   "page": "https://ccmixter.org/files/scomber/71240",
+   "title": "Outrun this Blur Vocal",
+   "artist": "ScOmBer",
+   "user": "scomber",
+   "featuring": "Scomberella",
+   "uploaded": "2026-10-04",
+   "license": "CC BY-NC 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "voice_tag": "female",
+   "start": 146.7,
+   "end": 206.7,
+   "screen": {
+    "kimv2_vocal_frac_loud": 0.9999,
+    "kimv2_vocal_frac_quiet": 0.9997,
+    "below_100hz": 0.0
+   },
+   "attribution": "\"Outrun this Blur Vocal\" by ScOmBer, feat. Scomberella, https://ccmixter.org/files/scomber/71240, licensed CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)"
+  }
+ ],
+ "rejected": [
+  {
+   "id": 56806,
+   "url": "https://ccmixter.org/files/Dan_Mantau/56806",
+   "reason": "energy below 100 Hz 0.31 (bass/kick)"
+  },
+  {
+   "id": 57187,
+   "url": "https://ccmixter.org/files/zep_hurme/57187",
+   "reason": "energy below 100 Hz 0.45 (bass/kick)"
+  },
+  {
+   "id": 57675,
+   "url": "https://ccmixter.org/files/Mr_Pepino/57675",
+   "reason": "energy below 100 Hz 0.67 (bass/kick)"
+  },
+  {
+   "id": 58353,
+   "url": "https://ccmixter.org/files/samfeminomusic/58353",
+   "reason": "energy below 100 Hz 0.14 (bass/kick)"
+  },
+  {
+   "id": 58451,
+   "url": "https://ccmixter.org/files/doxent/58451",
+   "reason": "kimv2 keeps 0.15 of the loudest 5.9 s"
+  },
+  {
+   "id": 59259,
+   "url": "https://ccmixter.org/files/howtolisten22nd/59259",
+   "reason": "energy below 100 Hz 0.39 (bass/kick)"
+  },
+  {
+   "id": 59351,
+   "url": "https://ccmixter.org/files/bangcorrupt/59351",
+   "reason": "energy below 100 Hz 0.42 (bass/kick)"
+  },
+  {
+   "id": 59952,
+   "url": "https://ccmixter.org/files/Bluemillenium/59952",
+   "reason": "energy below 100 Hz 0.42 (bass/kick)"
+  },
+  {
+   "id": 60472,
+   "url": "https://ccmixter.org/files/moonofmagick/60472",
+   "reason": "energy below 100 Hz 0.44 (bass/kick)"
+  },
+  {
+   "id": 60650,
+   "url": "https://ccmixter.org/files/Ruslan_777/60650",
+   "reason": "kimv2 keeps 0.58 of the loudest 5.9 s"
+  },
+  {
+   "id": 60859,
+   "url": "https://ccmixter.org/files/fourtrack/60859",
+   "reason": "energy below 100 Hz 0.32 (bass/kick)"
+  },
+  {
+   "id": 60964,
+   "url": "https://ccmixter.org/files/taylor_clark/60964",
+   "reason": "energy below 100 Hz 0.52 (bass/kick)"
+  },
+  {
+   "id": 60977,
+   "url": "https://ccmixter.org/files/fluffy/60977",
+   "reason": "energy below 100 Hz 0.46 (bass/kick)"
+  },
+  {
+   "id": 61224,
+   "url": "https://ccmixter.org/files/millaze/61224",
+   "reason": "kimv2 keeps 0.62 of the loudest 5.9 s"
+  },
+  {
+   "id": 61621,
+   "url": "https://ccmixter.org/files/ColeMorrall/61621",
+   "reason": "kimv2 keeps 0.88 of the loudest 5.9 s"
+  },
+  {
+   "id": 61649,
+   "url": "https://ccmixter.org/files/Karstenholymoly/61649",
+   "reason": "energy below 100 Hz 0.44 (bass/kick)"
+  },
+  {
+   "id": 61705,
+   "url": "https://ccmixter.org/files/AxelFuss/61705",
+   "reason": "kimv2 keeps 0.08 of the loudest 5.9 s"
+  },
+  {
+   "id": 61913,
+   "url": "https://ccmixter.org/files/chandubaba/61913",
+   "reason": "energy below 100 Hz 0.34 (bass/kick)"
+  },
+  {
+   "id": 62014,
+   "url": "https://ccmixter.org/files/Giuseppe111_/62014",
+   "reason": "kimv2 keeps 0.91 of the loudest 5.9 s"
+  },
+  {
+   "id": 62166,
+   "url": "https://ccmixter.org/files/LankaOil/62166",
+   "reason": "kimv2 keeps 0.74 of the loudest 5.9 s"
+  },
+  {
+   "id": 62271,
+   "url": "https://ccmixter.org/files/GemSystem/62271",
+   "reason": "kimv2 keeps 0.92 of the quietest active 5.9 s"
+  },
+  {
+   "id": 62725,
+   "url": "https://ccmixter.org/files/cuajitoben/62725",
+   "reason": "kimv2 keeps 0.92 of the loudest 5.9 s"
+  },
+  {
+   "id": 62754,
+   "url": "https://ccmixter.org/files/softmartin/62754",
+   "reason": "energy below 100 Hz 0.26 (bass/kick)"
+  },
+  {
+   "id": 62832,
+   "url": "https://ccmixter.org/files/Carosone/62832",
+   "reason": "kimv2 keeps 0.59 of the loudest 5.9 s"
+  },
+  {
+   "id": 63037,
+   "url": "https://ccmixter.org/files/AirS/63037",
+   "reason": "energy below 100 Hz 0.39 (bass/kick)"
+  },
+  {
+   "id": 63056,
+   "url": "https://ccmixter.org/files/ramblinglibrarian/63056",
+   "reason": "energy below 100 Hz 0.19 (bass/kick)"
+  },
+  {
+   "id": 63373,
+   "url": "https://ccmixter.org/files/Rhonin/63373",
+   "reason": "manual: constant-pitch partials across phrases in its quietest window (instrument or tonal noise)"
+  },
+  {
+   "id": 63462,
+   "url": "https://ccmixter.org/files/acrylicbathhouse/63462",
+   "reason": "kimv2 keeps 0.04 of the loudest 5.9 s"
+  },
+  {
+   "id": 63680,
+   "url": "https://ccmixter.org/files/SiobhanD/63680",
+   "reason": "energy below 100 Hz 0.24 (bass/kick)"
+  },
+  {
+   "id": 63953,
+   "url": "https://ccmixter.org/files/Nexus16_84/63953",
+   "reason": "kimv2 keeps 0.80 of the loudest 5.9 s"
+  },
+  {
+   "id": 64060,
+   "url": "https://ccmixter.org/files/texasradiofish/64060",
+   "reason": "kimv2 keeps 0.01 of the loudest 5.9 s"
+  },
+  {
+   "id": 64192,
+   "url": "https://ccmixter.org/files/Kevin_Milner_music/64192",
+   "reason": "kimv2 keeps 0.61 of the loudest 5.9 s"
+  },
+  {
+   "id": 64290,
+   "url": "https://ccmixter.org/files/deleve/64290",
+   "reason": "kimv2 keeps 0.94 of the quietest active 5.9 s"
+  },
+  {
+   "id": 64700,
+   "url": "https://ccmixter.org/files/MalreDeszik/64700",
+   "reason": "energy below 100 Hz 0.61 (bass/kick)"
+  },
+  {
+   "id": 64806,
+   "url": "https://ccmixter.org/files/Javolenus/64806",
+   "reason": "energy below 100 Hz 0.21 (bass/kick)"
+  },
+  {
+   "id": 64921,
+   "url": "https://ccmixter.org/files/Radioontheshelf/64921",
+   "reason": "kimv2 keeps 0.75 of the loudest 5.9 s"
+  },
+  {
+   "id": 64950,
+   "url": "https://ccmixter.org/files/Zenboy1955/64950",
+   "reason": "kimv2 keeps 0.55 of the loudest 5.9 s"
+  },
+  {
+   "id": 65310,
+   "url": "https://ccmixter.org/files/7OOP3D/65310",
+   "reason": "energy below 100 Hz 0.65 (bass/kick)"
+  },
+  {
+   "id": 65390,
+   "url": "https://ccmixter.org/files/Mo71/65390",
+   "reason": "energy below 100 Hz 0.16 (bass/kick)"
+  },
+  {
+   "id": 65838,
+   "url": "https://ccmixter.org/files/ProudElectrics/65838",
+   "reason": "energy below 100 Hz 0.62 (bass/kick)"
+  },
+  {
+   "id": 66287,
+   "url": "https://ccmixter.org/files/THE_CONCEPT_OF_ENERGY/66287",
+   "reason": "energy below 100 Hz 0.64 (bass/kick)"
+  },
+  {
+   "id": 66747,
+   "url": "https://ccmixter.org/files/Thelo/66747",
+   "reason": "kimv2 keeps 0.17 of the loudest 5.9 s"
+  },
+  {
+   "id": 66783,
+   "url": "https://ccmixter.org/files/Hieron/66783",
+   "reason": "kimv2 keeps 0.18 of the loudest 5.9 s"
+  },
+  {
+   "id": 66807,
+   "url": "https://ccmixter.org/files/Wiseman/66807",
+   "reason": "energy below 100 Hz 0.51 (bass/kick)"
+  },
+  {
+   "id": 68790,
+   "url": "https://ccmixter.org/files/jlbrock44/68790",
+   "reason": "kimv2 keeps 0.91 of the loudest 5.9 s"
+  },
+  {
+   "id": 68970,
+   "url": "https://ccmixter.org/files/Michelle_Noel/68970",
+   "reason": "kimv2 keeps 0.52 of the loudest 5.9 s"
+  },
+  {
+   "id": 69026,
+   "url": "https://ccmixter.org/files/commonsplice/69026",
+   "reason": "kimv2 keeps 0.31 of the loudest 5.9 s"
+  },
+  {
+   "id": 69051,
+   "url": "https://ccmixter.org/files/QuianaNadine/69051",
+   "reason": "energy below 100 Hz 0.23 (bass/kick)"
+  },
+  {
+   "id": 69270,
+   "url": "https://ccmixter.org/files/Tanzmob2000/69270",
+   "reason": "energy below 100 Hz 0.66 (bass/kick)"
+  },
+  {
+   "id": 69351,
+   "url": "https://ccmixter.org/files/speck/69351",
+   "reason": "energy below 100 Hz 0.73 (bass/kick)"
+  },
+  {
+   "id": 69464,
+   "url": "https://ccmixter.org/files/Apoxode/69464",
+   "reason": "energy below 100 Hz 0.78 (bass/kick)"
+  },
+  {
+   "id": 69499,
+   "url": "https://ccmixter.org/files/JeffSpeed68/69499",
+   "reason": "energy below 100 Hz 0.20 (bass/kick)"
+  },
+  {
+   "id": 69821,
+   "url": "https://ccmixter.org/files/KungFuFrijters/69821",
+   "reason": "energy below 100 Hz 0.35 (bass/kick)"
+  },
+  {
+   "id": 69837,
+   "url": "https://ccmixter.org/files/mindmapthat/69837",
+   "reason": "kimv2 keeps 0.63 of the loudest 5.9 s"
+  },
+  {
+   "id": 69872,
+   "url": "https://ccmixter.org/files/Whitewolf225/69872",
+   "reason": "kimv2 keeps 0.39 of the loudest 5.9 s"
+  },
+  {
+   "id": 70320,
+   "url": "https://ccmixter.org/files/bblohowiak/70320",
+   "reason": "energy below 100 Hz 0.42 (bass/kick)"
+  },
+  {
+   "id": 70538,
+   "url": "https://ccmixter.org/files/demon_pussy_collective/70538",
+   "reason": "kimv2 keeps 0.86 of the quietest active 5.9 s"
+  },
+  {
+   "id": 71014,
+   "url": "https://ccmixter.org/files/thatcrazylittleasian/71014",
+   "reason": "energy below 100 Hz 0.64 (bass/kick)"
+  },
+  {
+   "id": 71130,
+   "url": "https://ccmixter.org/files/admiralbob77/71130",
+   "reason": "kimv2 keeps 0.88 of the loudest 5.9 s"
+  },
+  {
+   "id": 71174,
+   "url": "https://ccmixter.org/files/mwic/71174",
+   "reason": "energy below 100 Hz 0.38 (bass/kick)"
+  },
+  {
+   "id": 71188,
+   "url": "https://ccmixter.org/files/widomin_/71188",
+   "reason": "energy below 100 Hz 0.57 (bass/kick)"
+  },
+  {
+   "id": 71296,
+   "url": "https://ccmixter.org/files/gabriel_shelligton/71296",
+   "reason": "energy below 100 Hz 0.78 (bass/kick)"
+  }
+ ]
+}

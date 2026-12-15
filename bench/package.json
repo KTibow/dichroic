@@ -1,0 +1,9 @@
+{
+  "name": "dichroic-bench",
+  "private": true,
+  "type": "module",
+  "description": "Browser speed benchmarks: LiteRT.js on WebGPU / WASM, and Better Lyrics Composer's own separation path",
+  "dependencies": {
+    "@litertjs/core": "2.6.0"
+  }
+}

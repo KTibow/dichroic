@@ -1,0 +1,20 @@
+# Gemini's working folder: search caches, intermediate models, staging bundles, eval audio (~8 GB). Only the code that
+# made and runs the shipped HTDemucs-family models is tracked.
+*
+!.gitignore
+!README.md
+!arch.py
+!distill_htd.py
+!prep_s2.py
+!quality_oracle.py
+!speed_oracle.py
+!configs/
+!configs/lineup_htd_s2.json
+!scripts/
+!scripts/launch_htd_8gpu.sh
+!engine/
+!engine/*.js
+!bench/
+!bench/bench_gpu.mjs
+!bench/bench.js
+!bench/bench.html

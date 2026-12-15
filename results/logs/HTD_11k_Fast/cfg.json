@@ -1,0 +1,41 @@
+{
+  "dim_f": 1024,
+  "dim_t": 336,
+  "chs": [
+    48,
+    96,
+    192,
+    384
+  ],
+  "chs_enc": null,
+  "chs_dec": null,
+  "dconv_enc": [
+    "full",
+    "full",
+    "full",
+    "full"
+  ],
+  "dconv_dec": [
+    "none",
+    "none",
+    "none",
+    "none"
+  ],
+  "dec_rw_k": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "dconv_act": "gelu",
+  "dconv_comp": 8,
+  "tpool": 4,
+  "keep_layers": [
+    0,
+    2,
+    4
+  ],
+  "bot_dim": 512,
+  "t_hidden_scale": 2.0,
+  "t_heads": 8
+}

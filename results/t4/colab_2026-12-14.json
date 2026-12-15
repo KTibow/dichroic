@@ -1,0 +1,24 @@
+{
+  "_about": "Tesla T4 (Google Colab, 15 GB, driver 580.82.07), PyTorch 2.14.1+cu130, ONNX Runtime 1.32.0, Demucs 4.1.0, 2x Xeon @ 2.00 GHz. Batch 1, NCHW, end to end on the GPU (waveform in -> vocals out, STFT and iSTFT included), cudnn.benchmark on, median of 25 runs after warmup. compiled = torch.compile(mode='reduce-overhead') under fp16 autocast, STFT/iSTFT kept eager. ort_fp16 = ONNX Runtime CUDA, fp16-converted core plus torch GPU STFT/iSTFT. HTDemucs-family timings used random weights (same architecture; GPU time doesn't depend on weight values). Chunk seconds: HTDemucs 7.80, HTDemucs family 7.78, Voc_FT family 11.87. Prompt: results/t4/colab_prompt.md.",
+  "models": {
+    "HTDemucs":        {"chunk_s": 7.80,  "eager_fp32_ms": 202.54, "eager_fp16_ms": 143.88, "compiled_ms": 53.47},
+    "Voc_FT_litert":   {"chunk_s": 11.87, "eager_fp32_ms": 420.40, "eager_fp16_ms": 226.52, "compiled_ms": 160.78, "ort_fp16_ms": 255.87},
+    "Voc_FT_2x":       {"chunk_s": 11.87, "eager_fp32_ms": 285.38, "eager_fp16_ms": 157.99, "compiled_ms": 101.53, "ort_fp16_ms": 172.33},
+    "Voc_FT_3x":       {"chunk_s": 11.87, "eager_fp32_ms": 202.71, "eager_fp16_ms": 120.02, "compiled_ms": 74.80,  "ort_fp16_ms": 129.92},
+    "Voc_FT_4x":       {"chunk_s": 11.87, "eager_fp32_ms": 175.83, "eager_fp16_ms": 102.88, "compiled_ms": 62.47,  "ort_fp16_ms": 111.53},
+    "Voc_FT_4x_8k":    {"chunk_s": 11.87, "eager_fp32_ms": 161.66, "eager_fp16_ms": 92.84,  "compiled_ms": 57.36,  "ort_fp16_ms": 100.34},
+    "Voc_FT_5x":       {"chunk_s": 11.87, "eager_fp32_ms": 125.98, "eager_fp16_ms": 73.25,  "compiled_ms": 41.66,  "ort_fp16_ms": 77.51},
+    "HTD_16k_HQ":      {"chunk_s": 7.78,  "eager_fp32_ms": 44.07,  "eager_fp16_ms": 27.80,  "compiled_ms": 13.59,  "ort_fp16_ms": 29.26},
+    "HTD_16k_Fast":    {"chunk_s": 7.78,  "eager_fp32_ms": 37.43,  "eager_fp16_ms": 25.64,  "compiled_ms": 12.51,  "ort_fp16_ms": 26.85},
+    "HTD_11k_HQ":      {"chunk_s": 7.78,  "eager_fp32_ms": 30.55,  "eager_fp16_ms": 19.47,  "compiled_ms": 9.75,   "ort_fp16_ms": 19.69},
+    "HTD_11k_Fast":    {"chunk_s": 7.78,  "eager_fp32_ms": 26.15,  "eager_fp16_ms": 18.13,  "compiled_ms": 9.00,   "ort_fp16_ms": 18.22},
+    "HTD_11k_Compact": {"chunk_s": 7.78,  "eager_fp32_ms": 23.62,  "eager_fp16_ms": 17.14,  "compiled_ms": 8.50,   "ort_fp16_ms": 17.52},
+    "HTD_8k_Fast":     {"chunk_s": 7.78,  "eager_fp32_ms": 20.55,  "eager_fp16_ms": 14.34,  "compiled_ms": 7.29,   "ort_fp16_ms": 14.29},
+    "HTD_8k_d1":       {"chunk_s": 7.78,  "eager_fp32_ms": 17.56,  "eager_fp16_ms": 11.12,  "compiled_ms": 6.38,   "ort_fp16_ms": 11.52},
+    "HTD_8k_Compact":  {"chunk_s": 7.78,  "eager_fp32_ms": 15.05,  "eager_fp16_ms": 13.65,  "compiled_ms": 7.79,   "ort_fp16_ms": 10.88}
+  },
+  "notes": [
+    "The HTDemucs-family ONNX Runtime fp16 timings came from Colab's own fp16 conversion of the old export, which produced NaN on large inputs (normalization statistics overflowing fp16). Fixed in src/htd_export.py; the timings themselves stand.",
+    "Colab's FP16 SNR column was measured on random weights and is not reported."
+  ]
+}
