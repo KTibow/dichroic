@@ -13,7 +13,7 @@
 # 2. song_*.jsonl       Every Dichroic model on a whole song with Composer's host code (STFT, iSTFT, chunk loop;
 #                       bench/composer_host.mjs), LiteRT.js fp16 WebGPU / 1-thread WASM as Composer runs it.
 # 3. litert_*.jsonl     The same models alone, per chunk (no STFT), with each output checked against ONNX Runtime fp32.
-# 4. htd_engine.json    The HTDemucs family in vocal-frontier's WebGPU engine (htd/engine), per chunk: the fastest
+# 4. htd_engine.json    The HTDemucs family in their custom WebGPU engine (htd/engine), per chunk: the fastest
 #                       engine known for it.
 set -euo pipefail
 cd "$(dirname "$0")/.."

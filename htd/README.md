@@ -33,8 +33,9 @@ The scripts are kept as they were run; their paths are the build machine's.
 
 ## The fastest engine for them
 
-`engine/` is vocal-frontier's WebGPU engine for spectral HTDemucs graphs: hand-written WGSL kernels, fp16 storage
-with every statistic in fp32. It runs these models 1.6–2.0× faster than LiteRT.js on the same GPU.
+`engine/` is a WebGPU engine just for these models: hand-written WGSL kernels, fp16 storage with every statistic in fp32.
+It started in vocal-frontier, and Gemini made it another 17% faster here (171 to 142 ms on an uncut-width 11 kHz model).
+It runs the published models 1.6–2.0× faster than LiteRT.js on the same GPU.
 `bench/bench_gpu.mjs` times it in headless Chromium:
 
     node htd/bench/bench_gpu.mjs jobs.json   # [{"url": "/results/s2_runs/runs/HTD_11k_Fast/core.onnx", ...}]
