@@ -1,5 +1,7 @@
 # How the HTDemucs family was made
 
+![What each HTD model cut from HTDemucs](../results/anatomy_htd.png)
+
 Each `HTD_*` model is HTDemucs's frequency branch alone, vocals only, cut down and then trained to imitate Voc_FT.
 The reference definition for using them is [`src/htd_student.py`](../src/htd_student.py); this folder holds the code
 that made them.

@@ -9,27 +9,27 @@ import os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 R = lambda *p: os.path.join(ROOT, "results", *p)
 
-HTD = {  # name: (dim_f, band kHz, layout, summary, use)
-    "HTD_16k_HQ": (1536, 16.5, "16.5 kHz band, channels 48/96/192/384, 2-layer DConv in the encoder, 3 transformer layers "
-                   "at 2× time pooling, feed-forward 2048",
-                   "The cleanest of the HTDemucs family: HTDemucs's frequency branch at a 16.5 kHz band, retrained "
-                   "toward Voc_FT.", "The cleanest of the HTDemucs family; full 16.5 kHz band."),
-    "HTD_11k_HQ": (1024, 11.0, "11.0 kHz band, channels 48/96/192/384, 2-layer DConv in the encoder, 3 transformer layers "
-                   "at 2× time pooling, feed-forward 2048",
-                   "HTDemucs's frequency branch at an 11 kHz band, retrained toward Voc_FT.",
-                   "0.15 dB under HTD_16k_HQ at 1.5× its speed."),
-    "HTD_11k_Fast": (1024, 11.0, "11.0 kHz band, channels 48/96/192/384, 2-layer DConv in the encoder, 3 transformer "
-                     "layers at 4× time pooling, feed-forward 1024",
-                     "HTD_11k_HQ with a lighter transformer.", "A lighter transformer than HTD_11k_HQ."),
-    "HTD_8k_Fast": (768, 8.3, "8.3 kHz band, channels 48/96/192/384, 2-layer DConv in the encoder, 3 transformer layers "
-                    "at 4× time pooling, feed-forward 1024",
-                    "HTDemucs's frequency branch at an 8.3 kHz band, for speech recognition and lyric alignment.",
-                    "Lyric alignment and speech recognition, fast (8.3 kHz band)."),
-    "HTD_8k_d1": (768, 8.3, "8.3 kHz band, channels 48/96/192/384, 1-layer DConv in the encoder, 3 transformer layers "
-                  "at 4× time pooling, feed-forward 1024",
-                  "The fastest Dichroic model: HTDemucs's frequency branch at an 8.3 kHz band with one DConv layer per "
-                  "level.", "The fastest."),
+# What each HTDemucs-family model kept. tpool: the transformer's time steps are this many times coarser; ffn: its
+# feed-forward width (HTDemucs: 2048); dconv: DConv layers per encoder level (HTDemucs: 2); gmac: src/count_macs.py.
+HTD = {
+    "HTD_16k_HQ": dict(dim_f=1536, band_khz=16.5, tpool=2, ffn=2048, dconv=2, gmac=45.8,
+                       summary="Close to HTDemucs quality at over five times the speed.",
+                       use="close to HTDemucs quality, much faster"),
+    "HTD_11k_HQ": dict(dim_f=1024, band_khz=11.0, tpool=2, ffn=2048, dconv=2, gmac=29.9,
+                       summary="Eight times HTDemucs's speed, and barely worse than HTD_16k_HQ.",
+                       use="barely worse, another 1.5× faster"),
+    "HTD_11k_Fast": dict(dim_f=1024, band_khz=11.0, tpool=4, ffn=1024, dconv=2, gmac=24.5,
+                         summary="Nine times HTDemucs's speed: HTD_11k_HQ with a lighter transformer.",
+                         use="a bit faster still"),
+    "HTD_8k_Fast": dict(dim_f=768, band_khz=8.3, tpool=4, ffn=1024, dconv=2, gmac=18.3,
+                        summary="Twelve times HTDemucs's speed, for transcribing a lot of music. Speech recognizers "
+                                "ignore everything above 8 kHz, so this does too.",
+                        use="transcribing huge libraries (8.3 kHz band)"),
+    "HTD_8k_d1": dict(dim_f=768, band_khz=8.3, tpool=4, ffn=1024, dconv=1, gmac=17.9,
+                      summary="The fastest Dichroic model: 14 times HTDemucs's speed, and over 1,000× realtime on a T4.",
+                      use="as fast as it gets"),
 }
+HTDEMUCS_GMAC = 167.5
 
 
 def main():
@@ -54,9 +54,12 @@ def main():
     for m in cat["models"]:
         m.setdefault("family", "Voc_FT")
     by = {m["short"]: m for m in cat["models"]}
-    for name, (k, band, layout, summary, use) in HTD.items():
-        by.setdefault(name, {"repo": f"KTibow/{name}", "short": name, "dist": name, "run": f"htd/{name}", "family": "HTDemucs"})
-        by[name].update(family="HTDemucs", dim_f=k, band_khz=band, layout=layout, summary=summary, use=use, steps=None)
+    h["gmac"] = HTDEMUCS_GMAC
+    for name, spec in HTD.items():
+        m = by.setdefault(name, {"repo": f"KTibow/{name}", "short": name, "dist": name, "run": f"htd/{name}"})
+        m.pop("layout", None)
+        m.pop("steps", None)
+        m.update(family="HTDemucs", **spec)
     for name, m in by.items():
         m["musdb30"] = q[name]["musdb30"]
         x = g["model"][name]

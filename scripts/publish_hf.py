@@ -1,7 +1,8 @@
 """Stage the Dichroic model repos from results/models.json and (with --push) upload them to Hugging Face.
 
     uv run --no-project --with matplotlib python src/plot_devices.py --cards hf_staging
-    uv run --no-project --with matplotlib python src/plot_anatomy.py --cards hf_staging     # Voc_FT family only
+    uv run --no-project --with matplotlib python src/plot_anatomy.py --cards hf_staging
+    uv run --no-project --with matplotlib python src/plot_anatomy_htd.py --cards hf_staging
     uv run --no-project --with huggingface_hub python scripts/publish_hf.py [--push] [--cards-only]
 
 --cards-only uploads README.md, the two charts and config.json without re-sending the weights.
@@ -88,14 +89,20 @@ def mb(path):
     return os.path.getsize(path) / 1e6
 
 
-def how_made_htd(m):
-    return f"""It's HTDemucs's frequency branch on its own: the half of HTDemucs that reads a spectrogram, like Voc_FT does.
-The time branch is gone, three of the five transformer layers are left, and the band is cut to {m["band_khz"]} kHz. In
-full: {m["layout"]}. Every model in this family also drops the decoder's DConv blocks.
+def how_made_htd(m, htd):
+    dconv = (" and half of the encoder's" if m["dconv"] == 1 else "")
+    return f"""![What {m["short"]} cut from HTDemucs](https://huggingface.co/{m["repo"]}/resolve/main/anatomy.png)
 
-The weights start from HTDemucs's (`htdemucs_ft`, vocals), with each cut layer refit by least squares. Then it trained
-for about 14,000 steps to imitate Voc_FT on the same clips, alongside seven other shapes on an 8× RTX 3090 node, for two
-hours. [`htd/`]({GITHUB}/tree/main/htd) has the details.
+HTDemucs is really two networks. One looks at the song's spectrogram, the other listens to the raw waveform, and a
+transformer compares notes between them. {m["short"]} makes these cuts:
+
+- **No waveform half.** The whole second network is gone, along with the two transformer layers that compared the halves.
+- **Less treble.** It stops at {m["band_khz"]:g} kHz instead of 22. Anything higher stays in the instrumental.
+- **A lighter transformer.** Its time steps are {m["tpool"]}× coarser{", and its layers are half as wide inside" if m["ffn"] < 2048 else ""}.
+- **Fewer DConvs.** These small filters run along time. All of the decoder's are gone{dconv}.
+
+What's left does {m["gmac"] / htd["gmac"]:.0%} of HTDemucs's math. It then trained for two hours on an RTX 3090 to copy UVR-MDX-NET Voc_FT,
+a cleaner model than HTDemucs. [Training code and details]({GITHUB}/tree/main/htd).
 """
 
 
@@ -111,9 +118,7 @@ def build_readme(m, htd, out_dir, models):
         near.append(f"[{pts[i - 1]['short']}](https://huggingface.co/{pts[i - 1]['repo']}) is cleaner")
     if i + 1 < len(pts):
         near.append(f"[{pts[i + 1]['short']}](https://huggingface.co/{pts[i + 1]['repo']}) is faster")
-    neighbors = (" Next to it on the frontier, " + " and ".join(near) + ".") if near else ""
-    vs = "cleaner" if m["musdb30"] > htd["musdb30"] else "less clean"
-    cc = f" ({m['cc30']:.2f} dB on ccMixter a cappellas)" if m.get("cc30") else ""
+    neighbors = (" " + " and ".join(near) + ".") if near else ""
     if fam == "Voc_FT":
         nfft, frames, chunk, gain = 7680, 512, "523,264 samples (11.9 s)", "and multiply by 1.021"
         tfl_shape = f"Input and output `[1, {k}, 512, 4]`"
@@ -125,7 +130,7 @@ def build_readme(m, htd, out_dir, models):
         tfl_shape = f"Input `[1, {k}, 336, 4]`, output `[1, 4, {k}, 336]`"
         ref = (f"[`src/htd_student.py`]({GITHUB}/blob/main/src/htd_student.py) has the model in PyTorch, with the STFT "
                "and iSTFT, and loads this repo's ONNX file.")
-        made = how_made_htd(m)
+        made = how_made_htd(m, htd)
         tags = "  - htdemucs\n"
     return f"""---
 license: mit
@@ -142,38 +147,34 @@ tags:
 
 {m["summary"]}
 
-![{short} on the Dichroic frontier, against HTDemucs](https://huggingface.co/{repo}/resolve/main/frontier.png)
-
-Part of [Dichroic]({GITHUB}), vocal separators for the browser trained to imitate UVR-MDX-NET Voc_FT. On WebGPU, every
-model in it is faster than HTDemucs; this one is also {vs}.{neighbors}
+![{short} against HTDemucs and the other Dichroic models](https://huggingface.co/{repo}/resolve/main/frontier.png)
 
 | | {short} | HTDemucs |
 |---|---:|---:|
-| Speed on WebGPU | **{m["x_rt"]:.1f}× realtime** ({m["x_htd"]:.2f}× HTDemucs) | {htd["x_rt"]:.1f}× realtime |
-| A whole song, as Better Lyrics Composer runs it | {m["composer_x_rt"]:.1f}× realtime | {htd["composer_x_rt"]:.1f}× realtime |
-| Vocal SDR | **{m["musdb30"]:.2f} dB**{cc} | {htd["musdb30"]:.2f} dB |
+| Speed* | **{m["x_htd"]:.1f}×** | 1× |
+| Vocal SDR | **{m["musdb30"]:.2f} dB** | {htd["musdb30"]:.2f} dB |
+| A 3.5-minute song* | **{210 / m["composer_x_rt"]:.0f} seconds** | {210 / htd["composer_x_rt"]:.0f} seconds |
 
-Speed is LiteRT.js on WebGPU in fp16, on the Radeon Vega 8 iGPU of a Ryzen 5 3501U: one chunk through the model, and a
-whole 3.5-minute song through Composer's STFT and chunking (Composer runs HTDemucs in ONNX Runtime Web with 25%
-overlap). Vocal SDR is the mean over 50 thirty-second excerpts of the MUSDB18-HQ test set
-([eval]({GITHUB}/tree/main/eval)).
+\\* On a Vega 8 iGPU with WebGPU. [How we measured]({GITHUB}/tree/main/bench).
+
+Part of [Dichroic]({GITHUB}).{neighbors}
 
 ## Files
 
 - `model.tflite` ({tfl_mb:.0f} MB): LiteRT, for LiteRT.js on WebGPU (`precision: "fp16"`) and for NPUs. {tfl_shape}.
 - `model_fp16.onnx` ({onnx_mb:.0f} MB): fp16 weights with fp32 inputs and outputs, for ONNX Runtime, OpenVINO, DirectML or CoreML. Input and output `[1, 4, {k}, {frames}]`.
-- `config.json`: the settings and measurements on this page, machine-readable.
+- `config.json`: the settings on this page, for code.
 
 ## Running it
 
-The model maps a mixture's spectrogram to the vocals' spectrogram. Around it:
+Spectrogram of the mix in, spectrogram of the vocals out. Around that:
 
 1. Take 44.1 kHz stereo audio in chunks of {chunk}. Don't overlap them.
 2. STFT each channel: `n_fft = {nfft}`, `hop = 1024`, periodic Hann window, `center = True`. Keep the lowest {k} bins ({m["band_khz"]} kHz).
 3. Stack as `[left real, left imag, right real, right imag]` and run the model.
 4. Unstack the output the same way, zero-pad back to {nfft // 2 + 1:,} bins, and inverse STFT {gain}.
 
-The instrumental is the mixture minus the vocals. {ref}
+For the instrumental, subtract the vocals from the mix. {ref}
 
 ## How it was made
 
@@ -198,8 +199,6 @@ def main():
             if not os.path.exists(dst):
                 shutil.copy2(os.path.join(DIST, m["dist"], fn), dst)
         for png, script in CHARTS.items():
-            if png == "anatomy.png" and m["family"] != "Voc_FT":
-                continue
             if not os.path.exists(os.path.join(out_dir, png)):
                 sys.exit(f"missing {out_dir}/{png}: run src/{script} --cards {STAGE} first")
 
@@ -219,7 +218,7 @@ def main():
             "band_khz": m["band_khz"],
             "compensate": 1.021 if vft else 1.0,
             "recommended_overlap": 1.0,
-            "layout": m["layout"],
+            **({"layout": m["layout"]} if vft else {k: m[k] for k in ("tpool", "ffn", "dconv")}),
             "metrics": {k: m[k] for k in ("musdb30", "cc30", "pub") if m.get(k) is not None},
             "webgpu": {"x_htdemucs": m["x_htd"], "x_realtime": m["x_rt"], "ms_per_chunk": m["ms_chunk"],
                        "composer_song_x_realtime": m["composer_x_rt"]},
@@ -238,7 +237,6 @@ def main():
                 repo_id=m["repo"],
                 repo_type="model",
                 allow_patterns=["README.md", "config.json", *CHARTS] if cards_only else None,
-                ignore_patterns=None if cards_only or m["family"] == "Voc_FT" else ["anatomy.png"],
                 commit_message="Update model card and charts" if cards_only else f"Upload {m['short']}",
             )
             print(f"[pushed] https://huggingface.co/{m['repo']}", flush=True)

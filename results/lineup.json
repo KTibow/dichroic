@@ -1,10 +1,5 @@
 {
- "_about": "The published models and how each device's chart is drawn. speed_from: where a Dichroic model's speed comes from (first source that has it; src/collect_results.py keys). htdemucs: the HTDemucs configurations drawn; the first is the one the top axis counts from.",
- "title": "Dichroic against HTDemucs",
- "ylim": [
-  6.9,
-  11.6
- ],
+ "_about": "The published models and how each device's chart is drawn. speed_from: where a Dichroic model's speed comes from (first source that has it; src/collect_results.py keys). htdemucs: the HTDemucs configurations drawn; the top axis counts from the first. How it was all measured: bench/README.md.",
  "Voc_FT": [
   "Voc_FT_litert",
   "Voc_FT_2x",
@@ -22,8 +17,8 @@
  ],
  "devices": {
   "igpu": {
-   "title": "Every Dichroic model is faster than HTDemucs on WebGPU",
-   "axis": "× realtime, one chunk through the model  ·  LiteRT.js WebGPU fp16, Radeon Vega 8 iGPU, no overlap",
+   "title": "HTDemucs is nowhere near the frontier",
+   "axis": "Speed, × realtime  ·  WebGPU on a Vega 8 iGPU",
    "speed_from": [
     [
      "igpu",
@@ -44,11 +39,10 @@
       "igpu",
       "composer"
      ],
-     "label": "in Composer (ONNX Runtime Web,\nwhole song, 25% overlap)"
+     "label": "Better Lyrics Composer"
     }
    ],
-   "top_axis": "× HTDemucs in LiteRT.js",
-   "left_room": 4.5,
+   "top_axis": "vs HTDemucs",
    "label_below": [
     "Voc_FT_2x",
     "Voc_FT_4x_8k",
@@ -57,8 +51,8 @@
    ]
   },
   "cpu": {
-   "title": "On a laptop CPU, in the browser",
-   "axis": "× realtime, whole song  ·  Ryzen 5 3501U, 1 thread, as Better Lyrics Composer runs it",
+   "title": "CPU",
+   "axis": "Speed, × realtime  ·  one thread of a Ryzen 5 3501U, in the browser",
    "speed_from": [
     [
      "cpu",
@@ -76,7 +70,7 @@
       "cpu",
       "composer"
      ],
-     "label": "ONNX Runtime Web, 25% overlap"
+     "label": "Better Lyrics Composer"
     }
    ],
    "label_below": [
@@ -87,8 +81,8 @@
    ]
   },
   "t4": {
-   "title": "On a server GPU (Tesla T4)",
-   "axis": "× realtime, per chunk  ·  Tesla T4, PyTorch, torch.compile fp16",
+   "title": "T4 GPU",
+   "axis": "Speed, × realtime  ·  PyTorch, compiled fp16",
    "speed_from": [
     [
      "t4",
@@ -102,14 +96,14 @@
       "t4",
       "eager_fp32"
      ],
-     "label": "Demucs default (fp32)"
+     "label": "Demucs default"
     },
     {
      "src": [
       "t4",
       "compiled"
      ],
-     "label": "torch.compile fp16"
+     "label": "compiled fp16"
     }
    ],
    "label_below": [

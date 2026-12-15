@@ -9,7 +9,8 @@
   "peak_mb": 1614,
   "composer_x_rt": 1.88,
   "cpu_x_rt": 0.34,
-  "composer_note": "ONNX Runtime Web, fp16 on WebGPU / fp32 on the CPU, 25% overlap, as Composer runs it"
+  "composer_note": "ONNX Runtime Web, fp16 on WebGPU / fp32 on the CPU, 25% overlap, as Composer runs it",
+  "gmac": 167.5
  },
  "models": [
   {
@@ -169,17 +170,19 @@
    "family": "HTDemucs",
    "dim_f": 1536,
    "band_khz": 16.5,
-   "layout": "16.5 kHz band, channels 48/96/192/384, 2-layer DConv in the encoder, 3 transformer layers at 2× time pooling, feed-forward 2048",
-   "summary": "The cleanest of the HTDemucs family: HTDemucs's frequency branch at a 16.5 kHz band, retrained toward Voc_FT.",
-   "use": "The cleanest of the HTDemucs family; full 16.5 kHz band.",
-   "steps": null,
+   "summary": "Close to HTDemucs quality at over five times the speed.",
+   "use": "close to HTDemucs quality, much faster",
    "musdb30": 8.814,
    "x_rt": 24.42,
    "x_htd": 5.63,
    "ms_chunk": 318.5,
    "composer_x_rt": 19.69,
    "cpu_x_rt": 1.82,
-   "engine_x_rt": 40.88
+   "engine_x_rt": 40.88,
+   "tpool": 2,
+   "ffn": 2048,
+   "dconv": 2,
+   "gmac": 45.8
   },
   {
    "repo": "KTibow/HTD_11k_HQ",
@@ -189,17 +192,19 @@
    "family": "HTDemucs",
    "dim_f": 1024,
    "band_khz": 11.0,
-   "layout": "11.0 kHz band, channels 48/96/192/384, 2-layer DConv in the encoder, 3 transformer layers at 2× time pooling, feed-forward 2048",
-   "summary": "HTDemucs's frequency branch at an 11 kHz band, retrained toward Voc_FT.",
-   "use": "0.15 dB under HTD_16k_HQ at 1.5× its speed.",
-   "steps": null,
+   "summary": "Eight times HTDemucs's speed, and barely worse than HTD_16k_HQ.",
+   "use": "barely worse, another 1.5× faster",
    "musdb30": 8.656,
    "x_rt": 36.32,
    "x_htd": 8.37,
    "ms_chunk": 214.2,
    "composer_x_rt": 27.23,
    "cpu_x_rt": 2.66,
-   "engine_x_rt": 60.35
+   "engine_x_rt": 60.35,
+   "tpool": 2,
+   "ffn": 2048,
+   "dconv": 2,
+   "gmac": 29.9
   },
   {
    "repo": "KTibow/HTD_11k_Fast",
@@ -209,17 +214,19 @@
    "family": "HTDemucs",
    "dim_f": 1024,
    "band_khz": 11.0,
-   "layout": "11.0 kHz band, channels 48/96/192/384, 2-layer DConv in the encoder, 3 transformer layers at 4× time pooling, feed-forward 1024",
-   "summary": "HTD_11k_HQ with a lighter transformer.",
-   "use": "A lighter transformer than HTD_11k_HQ.",
-   "steps": null,
+   "summary": "Nine times HTDemucs's speed: HTD_11k_HQ with a lighter transformer.",
+   "use": "a bit faster still",
    "musdb30": 8.481,
    "x_rt": 39.79,
    "x_htd": 9.17,
    "ms_chunk": 195.5,
    "composer_x_rt": 29.39,
    "cpu_x_rt": 3.42,
-   "engine_x_rt": 77.71
+   "engine_x_rt": 77.71,
+   "tpool": 4,
+   "ffn": 1024,
+   "dconv": 2,
+   "gmac": 24.5
   },
   {
    "repo": "KTibow/HTD_8k_Fast",
@@ -229,17 +236,19 @@
    "family": "HTDemucs",
    "dim_f": 768,
    "band_khz": 8.3,
-   "layout": "8.3 kHz band, channels 48/96/192/384, 2-layer DConv in the encoder, 3 transformer layers at 4× time pooling, feed-forward 1024",
-   "summary": "HTDemucs's frequency branch at an 8.3 kHz band, for speech recognition and lyric alignment.",
-   "use": "Lyric alignment and speech recognition, fast (8.3 kHz band).",
-   "steps": null,
+   "summary": "Twelve times HTDemucs's speed, for transcribing a lot of music. Speech recognizers ignore everything above 8 kHz, so this does too.",
+   "use": "transcribing huge libraries (8.3 kHz band)",
    "musdb30": 8.208,
    "x_rt": 52.07,
    "x_htd": 12.0,
    "ms_chunk": 149.4,
    "composer_x_rt": 37.95,
    "cpu_x_rt": 4.56,
-   "engine_x_rt": 91.84
+   "engine_x_rt": 91.84,
+   "tpool": 4,
+   "ffn": 1024,
+   "dconv": 2,
+   "gmac": 18.3
   },
   {
    "repo": "KTibow/HTD_8k_d1",
@@ -249,17 +258,19 @@
    "family": "HTDemucs",
    "dim_f": 768,
    "band_khz": 8.3,
-   "layout": "8.3 kHz band, channels 48/96/192/384, 1-layer DConv in the encoder, 3 transformer layers at 4× time pooling, feed-forward 1024",
-   "summary": "The fastest Dichroic model: HTDemucs's frequency branch at an 8.3 kHz band with one DConv layer per level.",
-   "use": "The fastest.",
-   "steps": null,
+   "summary": "The fastest Dichroic model: 14 times HTDemucs's speed, and over 1,000× realtime on a T4.",
+   "use": "as fast as it gets",
    "musdb30": 7.96,
    "x_rt": 61.64,
    "x_htd": 14.2,
    "ms_chunk": 126.2,
    "composer_x_rt": 41.43,
    "cpu_x_rt": 4.76,
-   "engine_x_rt": 97.23
+   "engine_x_rt": 97.23,
+   "tpool": 4,
+   "ffn": 1024,
+   "dconv": 1,
+   "gmac": 17.9
   }
  ]
 }

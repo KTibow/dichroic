@@ -39,15 +39,19 @@ def frontier(pts):
     return best[::-1]
 
 
-def panel(ax, data, lineup, spec, ylim, highlight=None):
+def num(x):
+    return f"{int(x + 0.5):,}×" if x >= 20 else f"{x:.2g}×"
+
+
+def panel(ax, data, lineup, spec, highlight=None):
     q = data["quality"]
     pts = [(n, speed(data, spec, n), q[n]["musdb30"], fam) for fam in ("Voc_FT", "HTDemucs") for n in lineup[fam]]
     pts = [p for p in pts if p[1]]
     hy = q["HTDemucs"]["musdb30"]
     hds = [(lookup(data, h["src"], "HTDemucs"), h["label"]) for h in spec["htdemucs"]]
     xs = [p[1] for p in pts] + [h[0] for h in hds]
-    x0, x1 = min(xs) / spec.get("left_room", 2.2), max(xs) * 2.4
-    y0, y1 = ylim
+    x0, x1 = min(xs) / 1.3, max(xs) * 2.1
+    y0, y1 = min(p[2] for p in pts) - 0.16, max(p[2] for p in pts) + 0.32
 
     best = frontier([(p[1], p[2]) for p in pts])
     sx, sy = [x0], [best[0][1]]
@@ -57,20 +61,15 @@ def panel(ax, data, lineup, spec, ylim, highlight=None):
     ax.fill_between(sx, sy, y0 - 1, color=BLUE, alpha=0.13, lw=0, zorder=1)
     ax.plot(sx, sy, color=BLUE, lw=1.4, alpha=0.75, zorder=2, solid_joinstyle="miter")
 
-    # HTDemucs, as each configuration runs it. The first is the reference the top axis counts from. Slowest config's
-    # label hangs off its left, the others' off their right; the name sits above the line joining them.
+    # HTDemucs, as each configuration runs it, joined by a dotted line
     hxs = [h[0] for h in hds]
-    if len(hds) > 1:
-        ax.plot([min(hxs), max(hxs)], [hy, hy], color=RED, lw=0.8, alpha=0.4, ls=(0, (2, 2)), zorder=3)
-    mid = (min(hxs) * max(hxs)) ** 0.5
-    ax.annotate("HTDemucs", (mid, hy), xytext=(0, 7), textcoords="offset points", ha="center", va="bottom",
-                fontsize=8.8, fontweight="semibold", color=RED)
-    slowest = min(range(len(hds)), key=lambda i: hds[i][0])
-    for i, (hx, label) in enumerate(hds):
+    ax.plot([min(hxs), max(hxs)], [hy, hy], color=RED, lw=0.8, alpha=0.4, ls=(0, (2, 2)), zorder=3)
+    ax.annotate("HTDemucs", (min(hxs), hy), xytext=(-4, 8), textcoords="offset points", ha="left", va="bottom",
+                fontsize=10, fontweight="semibold", color=RED)
+    for hx, label in hds:
         ax.scatter([hx], [hy], s=62, color=RED, zorder=6, edgecolors=BG, linewidths=1.4)
-        left = i == slowest and len(hds) > 1
-        ax.annotate(f"{label}\n{hx:.3g}×", (hx, hy), xytext=(-4 if left else 4, -9), textcoords="offset points",
-                    ha="right" if left else "left", va="top", fontsize=7.4, color=RED, alpha=0.85, linespacing=1.3)
+        ax.annotate(f"{label}\n{num(hx)}", (hx, hy), xytext=(-4, -9), textcoords="offset points", ha="left", va="top",
+                    fontsize=8, color=RED, alpha=0.9, linespacing=1.35)
     if spec.get("top_axis"):
         ref = hds[0][0]
         top = ax.twiny()
@@ -83,7 +82,7 @@ def panel(ax, data, lineup, spec, ylim, highlight=None):
         top.tick_params(length=0, labelsize=8.4, pad=4, colors=MUTED)
         for sp in top.spines.values():
             sp.set_visible(False)
-        top.set_xlabel(spec["top_axis"], fontsize=7.9, labelpad=6, color=MUTED)
+        top.set_xlabel(spec["top_axis"], fontsize=8.8, labelpad=6, color=MUTED)
 
     on = set(best)
     for n, x, y, fam in pts:
@@ -93,7 +92,9 @@ def panel(ax, data, lineup, spec, ylim, highlight=None):
         ax.scatter([x], [y], s=60 if highlight == n else 44 if front else 24, marker="o" if fam == "Voc_FT" else "D",
                    zorder=7, color=BLUE if front else MUTED, edgecolors=BG, linewidths=1.1)
         below = n in spec.get("label_below", ())
-        ax.annotate(n, (x, y), xytext=(-6, -4) if below else (6, 4), textcoords="offset points", fontsize=7.6,
+        # Each family's fastest model (or the highlighted one) also gets its speed
+        top_speed = n == highlight or (highlight is None and n == lineup[fam][-1])
+        ax.annotate(f"{n}  {num(x)}" if top_speed else n, (x, y), xytext=(-6, -4) if below else (6, 4), textcoords="offset points", fontsize=8,
                     ha="right" if below else "left", va="top" if below else "bottom", color=TEXT if front else MUTED, fontweight="medium")
 
     ax.set_xscale("log")
@@ -103,13 +104,27 @@ def panel(ax, data, lineup, spec, ylim, highlight=None):
     ax.set_xticks(ticks)
     ax.set_xticklabels([f"{t:g}×" for t in ticks])
     ax.minorticks_off()
-    ax.set_xlabel(spec["axis"], fontsize=7.9, labelpad=7)
-    ax.set_title(spec["title"], fontsize=11.5, fontweight="semibold", color=TEXT, loc="left", pad=9)
+    ax.set_xlabel(spec["axis"], fontsize=8.8, labelpad=7)
     ax.grid(color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.tick_params(length=0, labelsize=8.4, pad=5)
+
+
+def draw(data, lineup, spec, out, title=None, highlight=None, size=(8.6, 4.9), dpi=200):
+    fig, ax = plt.subplots(figsize=size, dpi=dpi)
+    w, h = size
+    fig.subplots_adjust(left=0.56 / w, right=1 - 0.12 / w, top=1 - (0.98 if spec.get("top_axis") else 0.6) / h, bottom=0.52 / h)
+    panel(ax, data, lineup, spec, highlight)
+    ax.set_ylabel("Vocal SDR, dB  ·  MUSDB18-HQ", fontsize=8.8, labelpad=5)
+    y = 1 - 0.34 / h
+    fig.text(0.56 / w, y, title or spec["title"], fontsize=14, fontweight="semibold", color=TEXT)
+    fig.text(1 - 0.12 / w, y, "●  Voc_FT family     ◆  HTDemucs family", fontsize=8.8, color=MUTED, ha="right")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    fig.savefig(out)
+    plt.close(fig)
+    print("wrote", out)
 
 
 def main():
@@ -121,48 +136,17 @@ def main():
     use_inter()
     data = json.load(open(os.path.join(ROOT, "results", "frontier.json")))
     lineup = json.load(open(os.path.join(ROOT, "results", "lineup.json")))
-    for dev, spec in lineup["devices"].items():
-        fig, ax = plt.subplots(figsize=(8.6, 5.4), dpi=200)
-        fig.subplots_adjust(left=0.085, right=0.975, top=0.77 if spec.get("top_axis") else 0.83, bottom=0.12)
-        panel(ax, data, lineup, spec, spec.get("ylim", lineup["ylim"]))
-        ax.set_title("", loc="left")
-        ax.set_ylabel("Vocal SDR (dB)  ·  MUSDB18-HQ test, 50 × 30 s clips", fontsize=8.6, labelpad=8)
-        fig.text(0.085, 0.925, spec["title"], fontsize=14, fontweight="semibold", color=TEXT)
-        fig.text(0.085, 0.882, "●  Voc_FT family     ◆  HTDemucs family     shaded: beaten on both speed and quality",
-                 fontsize=8.4, color=MUTED)
-        out = os.path.join(a.out_dir, spec["file"])
-        fig.savefig(out)
-        plt.close(fig)
-        print("wrote", out)
-        if a.og and dev == "igpu":
-            fig, ax = plt.subplots(figsize=(8, 4), dpi=160)
-            fig.subplots_adjust(left=0.075, right=0.985, top=0.75, bottom=0.13)
-            panel(ax, data, lineup, dict(spec, axis="× realtime  ·  LiteRT.js on WebGPU, laptop iGPU"), spec.get("ylim", lineup["ylim"]))
-            ax.set_title("", loc="left")
-            ax.set_ylabel("Vocal SDR (dB)", fontsize=8.6, labelpad=6)
-            fig.text(0.075, 0.915, spec["title"], fontsize=14, fontweight="semibold", color=TEXT)
-            fig.savefig(a.og)
-            plt.close(fig)
-            print("wrote", a.og)
-        if a.cards and dev == "igpu":
-            hx = lookup(data, spec["htdemucs"][0]["src"], "HTDemucs")
-            for n in lineup["Voc_FT"] + lineup["HTDemucs"]:
-                x, y = speed(data, spec, n), data["quality"][n]["musdb30"]
-                fig, ax = plt.subplots(figsize=(8.6, 5.4), dpi=200)
-                fig.subplots_adjust(left=0.085, right=0.975, top=0.77, bottom=0.12)
-                panel(ax, data, lineup, spec, spec.get("ylim", lineup["ylim"]), highlight=n)
-                ax.set_title("", loc="left")
-                ax.set_ylabel("Vocal SDR (dB)  ·  MUSDB18-HQ test, 50 × 30 s clips", fontsize=8.6, labelpad=8)
-                d = y - data["quality"]["HTDemucs"]["musdb30"]
-                fig.text(0.085, 0.925, f"{n}: {x / hx:.1f}× HTDemucs's speed on WebGPU, {d:+.1f} dB".replace("-", "−"), fontsize=14,
-                         fontweight="semibold", color=TEXT)
-                fig.text(0.085, 0.882, "●  Voc_FT family     ◆  HTDemucs family     shaded: beaten on both speed and "
-                         "quality", fontsize=8.4, color=MUTED)
-                out = os.path.join(a.cards, n, "frontier.png")
-                os.makedirs(os.path.dirname(out), exist_ok=True)
-                fig.savefig(out)
-                plt.close(fig)
-                print("wrote", out)
+    for spec in lineup["devices"].values():
+        draw(data, lineup, spec, os.path.join(a.out_dir, spec["file"]))
+    web = lineup["devices"]["igpu"]
+    if a.og:
+        draw(data, lineup, web, a.og, size=(8, 4), dpi=160)
+    if a.cards:
+        hx, hy = lookup(data, web["htdemucs"][0]["src"], "HTDemucs"), data["quality"]["HTDemucs"]["musdb30"]
+        for n in lineup["Voc_FT"] + lineup["HTDemucs"]:
+            d = f"{data['quality'][n]['musdb30'] - hy:+.1f} dB".replace("-", "−")
+            draw(data, lineup, web, os.path.join(a.cards, n, "frontier.png"), highlight=n,
+                 title=f"{n}: {speed(data, web, n) / hx:.1f}× HTDemucs speed, {d}")
 
 
 if __name__ == "__main__":
