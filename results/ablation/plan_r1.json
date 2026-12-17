@@ -1,0 +1,419 @@
+{
+  "round": 1,
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "bs": 6,
+    "lr": 0.0003,
+    "p_remix": 0.35
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "r1_ctrl_s42",
+      "arch": "r1_ctrl",
+      "seed": 42,
+      "kind": "control",
+      "desc": "Control (11k, 48-96-192-384, full DConv, 3L 0/2/4, tp2, FFN4x) seed 42",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "params_m": 15.854
+    },
+    {
+      "gpu": 1,
+      "name": "r1_ctrl_s43",
+      "arch": "r1_ctrl",
+      "seed": 43,
+      "kind": "control",
+      "desc": "Control seed 43 (seed-noise replicate)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "params_m": 15.854
+    },
+    {
+      "gpu": 2,
+      "name": "r1_fullband_2048",
+      "arch": "r1_fullband_2048",
+      "seed": 42,
+      "kind": "putback",
+      "desc": "Put back full band: dim_f=2048 (22.0 kHz)",
+      "cfg": {
+        "dim_f": 2048,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "params_m": 15.866
+    },
+    {
+      "gpu": 3,
+      "name": "r1_tpool1",
+      "arch": "r1_tpool1",
+      "seed": 42,
+      "kind": "putback",
+      "desc": "Put back tpool=1 (no temporal pooling before transformer)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 1,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "params_m": 15.854
+    },
+    {
+      "gpu": 4,
+      "name": "r1_dec_none",
+      "arch": "r1_dec_none",
+      "seed": 42,
+      "kind": "cut",
+      "desc": "Cut all 4 decoder DConvs: dconv_dec=(none,none,none,none)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "params_m": 15.598
+    },
+    {
+      "gpu": 5,
+      "name": "r1_dec_no_top2",
+      "arch": "r1_dec_no_top2",
+      "seed": 42,
+      "kind": "cut",
+      "desc": "Cut top 2 decoder DConvs (L0,L1): dconv_dec=(none,none,full,full)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "params_m": 15.837
+    },
+    {
+      "gpu": 6,
+      "name": "r1_enc_d1",
+      "arch": "r1_enc_d1",
+      "seed": 42,
+      "kind": "cut",
+      "desc": "Cut encoder DConv to 1 sub-block: dconv_enc=(d1,d1,d1,d1)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "d1",
+          "d1",
+          "d1",
+          "d1"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "params_m": 15.726
+    },
+    {
+      "gpu": 7,
+      "name": "r1_tpool4",
+      "arch": "r1_tpool4",
+      "seed": 42,
+      "kind": "cut",
+      "desc": "Cut temporal pooling to tpool=4",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "params_m": 15.854
+    }
+  ]
+}

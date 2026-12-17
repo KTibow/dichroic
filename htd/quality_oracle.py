@@ -837,6 +837,12 @@ if __name__ == "__main__":
     ap.add_argument("--prep", action="store_true")
     ap.add_argument("--calib", action="store_true")
     ap.add_argument("--parts", action="store_true")
+    ap.add_argument("--refit_ablation", action="store_true", help="Refit on ablation musdb30 measurements (requires --analysis, --plan, --stage)")
+    ap.add_argument("--analysis", default="")
+    ap.add_argument("--plan", default="")
+    ap.add_argument("--stage", default="")
+    ap.add_argument("--preds_out", default="")
+    ap.add_argument("--fit_out", default="")
     a = ap.parse_args()
     if a.prep:
         prepare_teacher()
@@ -844,3 +850,14 @@ if __name__ == "__main__":
         run_calib()
     if a.parts:
         run_parts_sweep()
+    if a.refit_ablation:
+        from htd.ablation_oracle import main as _refit_main
+        sys.argv = [
+            sys.argv[0],
+            "--analysis", a.analysis,
+            "--plan", a.plan,
+            "--stage", a.stage,
+            *(["--preds_out", a.preds_out] if a.preds_out else []),
+            *(["--fit_out", a.fit_out] if a.fit_out else []),
+        ]
+        _refit_main()

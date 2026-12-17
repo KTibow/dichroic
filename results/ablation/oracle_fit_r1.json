@@ -1,0 +1,39 @@
+{
+  "stage": "refit_r1_for_r2",
+  "teacher": "r1_ctrl_s42 (trained 8.769 dB) + r1_fullband_2048 (trained 8.923 dB)",
+  "c_band": 2.93144,
+  "p_band": 0.5,
+  "eb_ctrl": 0.004786,
+  "c_struct": 1.81065,
+  "p_struct": 0.5383,
+  "train_rms": 0.0506,
+  "loo_rms": 0.0969,
+  "sigma_res": 0.0969,
+  "sd_seed_r1": 0.06887,
+  "r1_cut_fit": [
+    {
+      "arm_key": "dec_none",
+      "snr_struct_ctrl": 14.393,
+      "actual": -0.3664,
+      "pred": -0.3041
+    },
+    {
+      "arm_key": "dec_no_top2",
+      "snr_struct_ctrl": 16.947,
+      "actual": -0.2461,
+      "pred": -0.2216
+    },
+    {
+      "arm_key": "enc_d1",
+      "snr_struct_ctrl": 14.385,
+      "actual": -0.2301,
+      "pred": -0.3044
+    },
+    {
+      "arm_key": "tpool4",
+      "snr_struct_ctrl": 22.477,
+      "actual": -0.0961,
+      "pred": -0.1117
+    }
+  ]
+}

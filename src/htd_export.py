@@ -65,13 +65,16 @@ class DConvBlock2d(nn.Module):
         self.conv2 = nn.Conv2d(c2.in_channels, c2.out_channels, 1)
         self.conv2.weight.data = c2.weight.data.unsqueeze(2).clone()
         self.conv2.bias.data = c2.bias.data.clone()
-        # GroupNorm(1) over (C, T) of each frequency row of [B, C, F, T]
-        self.norm1 = Norm((1, 3), b.norm1.weight, b.norm1.bias, (1, -1, 1, 1))
-        self.norm2 = Norm((1, 3), b.norm2.weight, b.norm2.bias, (1, -1, 1, 1))
+        # GroupNorm(1) over (C, T) of each frequency row of [B, C, F, T]; None if FixedGroupNorm1 was folded
+        self.norm1 = Norm((1, 3), b.norm1.weight, b.norm1.bias, (1, -1, 1, 1)) if b.norm1 is not None else nn.Identity()
+        self.norm2 = Norm((1, 3), b.norm2.weight, b.norm2.bias, (1, -1, 1, 1)) if b.norm2 is not None else nn.Identity()
+        self.act_name = getattr(b, "act_name", "gelu")
         self.scale = nn.Parameter(b.scale.detach().clone().reshape(1, -1, 1, 1))
 
     def forward(self, x):
-        h = self.norm2(self.conv2(F.gelu(self.norm1(self.conv1(x)))))
+        h1 = self.norm1(self.conv1(x))
+        h1 = F.relu(h1) if self.act_name == "relu" else F.gelu(h1)
+        h = self.norm2(self.conv2(h1))
         a, g = h.chunk(2, 1)
         return x + self.scale * (a * torch.sigmoid(g))
 
@@ -94,10 +97,15 @@ class Dec(nn.Module):
     def __init__(self, d):
         super().__init__()
         self.rewrite, self.conv_tr, self.last = d.rewrite, d.conv_tr, d.last
+        dc = getattr(d, "dconv", None)
+        self.dconv = nn.ModuleList([DConvBlock2d(b) for b in dc.layers]) if dc is not None else nn.ModuleList()
 
     def forward(self, x, skip):
         a, g = self.rewrite(x + skip).chunk(2, 1)
-        z = self.conv_tr(a * torch.sigmoid(g))
+        y = a * torch.sigmoid(g)
+        for b in self.dconv:
+            y = b(y)
+        z = self.conv_tr(y)
         z = z[:, :, 2:-2, :]
         return z if self.last else F.gelu(z)
 
@@ -106,7 +114,8 @@ class Attn(nn.Module):
     def __init__(self, l):
         super().__init__()
         C = l.in_proj_weight.shape[1]
-        self.H, self.dh = l.H, C // l.H
+        H = getattr(l, "H", None) or l.num_heads
+        self.H, self.dh = H, C // H
         self.norm1 = Norm((2,), l.norm1.weight, l.norm1.bias, (1, 1, -1))
         self.norm2 = Norm((2,), l.norm2.weight, l.norm2.bias, (1, 1, -1))
         self.norm_out = Norm((1, 2), l.norm_out.weight, l.norm_out.bias, (1, 1, -1))  # GroupNorm(1) over (S, C)
@@ -167,13 +176,18 @@ class ExportCore(nn.Module):
                 h = h + self.freq_emb
             skips.append(h)
         _, C, Fr, T = h.shape
-        Tp = T // self.tpool
-        tok = h.reshape(B * C * Fr, Tp, self.tpool).mean(-1).reshape(B, C, Fr, Tp).permute(0, 3, 2, 1).reshape(B, Tp * Fr, C)
+        if self.tpool > 1:
+            Tp = T // self.tpool
+            tok = h.reshape(B * C * Fr, Tp, self.tpool).mean(-1).reshape(B, C, Fr, Tp).permute(0, 3, 2, 1).reshape(B, Tp * Fr, C)
+        else:
+            Tp = T
+            tok = h.permute(0, 3, 2, 1).reshape(B, Tp * Fr, C)
         tok = self.norm_in(self.up_proj(tok)) + self.pe2
         for l in self.bot_layers:
             tok = l(tok)
         h = self.down_proj(tok).reshape(B, Tp, Fr, C).permute(0, 3, 2, 1)
-        h = h.reshape(B * C * Fr, Tp, 1).expand(B * C * Fr, Tp, self.tpool).reshape(B, C, Fr, T)
+        if self.tpool > 1:
+            h = h.reshape(B * C * Fr, Tp, 1).expand(B * C * Fr, Tp, self.tpool).reshape(B, C, Fr, T)
         for d_ in self.decoder:
             h = d_(h, skips.pop())
         return (h * (std_s / s) + mean_s / s) * 64
@@ -196,13 +210,16 @@ def calibrate(core, m, wav):
     return {name: (round(n.amax, 2), float(n.scale)) for name, n in core.named_modules() if isinstance(n, Norm)}
 
 
-def export(trained_onnx, name, out_dir, calib_wav, check_wav=None, skip_tflite=False):
+def export_model(m, name, out_dir, calib_wav, check_wav=None, skip_tflite=False):
+    import copy
     import onnx
     import onnxruntime as ort
     import soundfile as sf
 
     os.makedirs(out_dir, exist_ok=True)
-    m = from_onnx(trained_onnx, name).eval()
+    m = copy.deepcopy(m).cpu().eval()
+    if hasattr(m, "fold_all_fixed_gn_"):
+        m.fold_all_fixed_gn_()
     core = ExportCore(m).eval()
     wav = sf.read(calib_wav, dtype="float32", always_2d=True)[0].T.copy()
     scales = calibrate(core, m, wav)
@@ -211,7 +228,7 @@ def export(trained_onnx, name, out_dir, calib_wav, check_wav=None, skip_tflite=F
     with torch.no_grad():
         ref, got = m.core(x), core(x)
     err = float(((ref - got) ** 2).sum() / (ref ** 2).sum())
-    print(f"[{name}] export form vs HTDStudent.core: {-10 * math.log10(max(err, 1e-30)):.1f} dB SNR")
+    print(f"[{name}] export form vs core: {-10 * math.log10(max(err, 1e-30)):.1f} dB SNR")
 
     fp32 = os.path.join(out_dir, "model.onnx")
     torch.onnx.export(core, x, fp32, input_names=["input"], output_names=["output"], opset_version=17,
@@ -240,32 +257,58 @@ def export(trained_onnx, name, out_dir, calib_wav, check_wav=None, skip_tflite=F
         want = m.core(torch.from_numpy(loud)).numpy()
     snr = {}
     for tag, p in (("fp32", fp32), ("fp16", fp16)):
-        y = ort.InferenceSession(p, providers=["CPUExecutionProvider"]).run(None, {"input": loud})[0]
+        sess = ort.InferenceSession(p, providers=["CPUExecutionProvider"])
+        y = sess.run(None, {"input": loud})[0]
+        del sess
         snr[tag] = round(10 * math.log10((want ** 2).sum() / max(((want - y) ** 2).sum(), 1e-30)), 1)
     print(f"[{name}] loudest chunk, ORT CPU vs PyTorch: fp32 {snr['fp32']} dB, fp16 {snr['fp16']} dB")
+
+    # Free PyTorch/ONNX/ORT buffers before spawning onnx2tf (TensorFlow) to stay well within host RAM
+    import gc
+    del m, core, wav, x, ref, got, ms, m16, z, loud, want, y
+    gc.collect()
 
     if not skip_tflite:
         td = tempfile.mkdtemp(prefix="dichroic_htd_tfl_")
         try:
             onnx2tf = os.path.join(os.path.dirname(sys.executable), "onnx2tf")
-            subprocess.run([onnx2tf, "-i", fp32, "-o", td], check=True, stdout=subprocess.DEVNULL)
+            env = os.environ.copy()
+            env["MALLOC_ARENA_MAX"] = "2"
+            env["TF_NUM_INTRAOP_THREADS"] = "2"
+            env["TF_NUM_INTEROP_THREADS"] = "1"
+            subprocess.run([onnx2tf, "-i", fp32, "-o", td], check=True, stdout=subprocess.DEVNULL, env=env)
             raw = next(os.path.join(td, f) for f in os.listdir(td) if f.endswith("_float32.tflite"))
             tflfix = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tflfix.py")
-            subprocess.run([sys.executable, tflfix, td, raw, os.path.join(out_dir, "model.tflite")], check=True, stdout=subprocess.DEVNULL)
+            subprocess.run([sys.executable, tflfix, td, raw, os.path.join(out_dir, "model.tflite")], check=True, stdout=subprocess.DEVNULL, env=env)
         finally:
             shutil.rmtree(td, ignore_errors=True)
     return scales, snr
 
 
+def export(trained_onnx, name, out_dir, calib_wav, check_wav=None, skip_tflite=False):
+    m = from_onnx(trained_onnx, name).eval()
+    return export_model(m, name, out_dir, calib_wav, check_wav=check_wav, skip_tflite=skip_tflite)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("onnx")
-    ap.add_argument("name", choices=sorted(STUDENTS))
+    ap.add_argument("onnx", help="trained core.onnx (for STUDENTS) or .pt checkpoint (with --pt)")
+    ap.add_argument("name")
     ap.add_argument("out_dir")
+    ap.add_argument("--pt", action="store_true", help="load SpectralHTDemucsVoc from a .pt checkpoint with cfg+ema/model")
     ap.add_argument("--calib", required=True, help="a loud full song (44.1 kHz stereo) to set the fp16 scales")
     ap.add_argument("--check", help="another loud song: fp32/fp16 are checked on its loudest chunk")
     ap.add_argument("--skip_tflite", action="store_true")
     a = ap.parse_args()
-    sc, _ = export(a.onnx, a.name, a.out_dir, a.calib, a.check, a.skip_tflite)
+    if a.pt:
+        sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+        from htd.arch import HtdConfig, SpectralHTDemucsVoc
+        ck = torch.load(a.onnx, map_location="cpu", weights_only=False)
+        m = SpectralHTDemucsVoc(HtdConfig.from_dict(ck["cfg"])).eval()
+        m.load_state_dict(ck.get("ema", ck.get("model", ck)), strict=True)
+        sc, _ = export_model(m, a.name, a.out_dir, a.calib, a.check, a.skip_tflite)
+    else:
+        assert a.name in STUDENTS, f"Unknown student {a.name}; pass --pt for arbitrary SpectralHTDemucsVoc"
+        sc, _ = export(a.onnx, a.name, a.out_dir, a.calib, a.check, a.skip_tflite)
     for k, v in sc.items():
         print(f"  {k or 'input'}: max |x| {v[0]}, scale {v[1]}")

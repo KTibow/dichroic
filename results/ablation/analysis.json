@@ -1,0 +1,1152 @@
+{
+  "sd_seed_within": 0.07127,
+  "df_within": 3,
+  "sd_seed_all": 0.06764,
+  "df_all": 5,
+  "anova_f": 0.7522,
+  "anova_p": 0.5435,
+  "sd_seed": 0.06764,
+  "ctrl_spreads": {
+    "1": 0.0974,
+    "2": 0.1168,
+    "3": 0.0857
+  },
+  "rows": [
+    {
+      "arm_key": "band_1536",
+      "kind": "putback",
+      "desc": "Put back frequency band to 1536 bins (16.5 kHz)",
+      "n_seeds": 1,
+      "rounds": [
+        2
+      ],
+      "per_run_deltas": [
+        0.1997
+      ],
+      "arm_musdb30_mean": 9.0001,
+      "delta_db": 0.1997,
+      "loss_db": -0.1997,
+      "ci95_lo": -0.0154,
+      "ci95_hi": 0.4148,
+      "ci95_within_lo": -0.0569,
+      "ci95_within_hi": 0.4564,
+      "se_clip": 0.0425,
+      "se_seed": 0.0828,
+      "se_total": 0.0931,
+      "df_eff": 7.9,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 590.1,
+      "litert_saved_ms": -197.5,
+      "custom_ms": 235.6,
+      "custom_saved_ms": -74.5,
+      "cpu_ms": 1514.9,
+      "cpu_saved_ms": -546.2,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "band_768",
+      "kind": "cut",
+      "desc": "Cut frequency band to 768 bins (8.3 kHz)",
+      "n_seeds": 1,
+      "rounds": [
+        2
+      ],
+      "per_run_deltas": [
+        -0.4321
+      ],
+      "arm_musdb30_mean": 8.3683,
+      "delta_db": -0.4321,
+      "loss_db": 0.4321,
+      "ci95_lo": -0.6672,
+      "ci95_hi": -0.1971,
+      "ci95_within_lo": -0.692,
+      "ci95_within_hi": -0.1722,
+      "se_clip": 0.0725,
+      "se_seed": 0.0828,
+      "se_total": 0.1101,
+      "df_eff": 14.7,
+      "verdict": "COSTS",
+      "litert_ms": 292.6,
+      "litert_saved_ms": 100.0,
+      "custom_ms": 119.2,
+      "custom_saved_ms": 41.9,
+      "cpu_ms": 714.0,
+      "cpu_saved_ms": 254.7,
+      "cfg": {
+        "dim_f": 768,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "dec_no_bot2",
+      "kind": "cut",
+      "desc": "Cut bottom 2 decoder DConvs (L2,L3): dconv_dec=(full,full,none,none)",
+      "n_seeds": 2,
+      "rounds": [
+        2,
+        3
+      ],
+      "per_run_deltas": [
+        -0.1167,
+        -0.0078
+      ],
+      "arm_musdb30_mean": 8.7033,
+      "delta_db": -0.0623,
+      "loss_db": 0.0623,
+      "ci95_lo": -0.2129,
+      "ci95_hi": 0.0884,
+      "ci95_within_lo": -0.2465,
+      "ci95_within_hi": 0.122,
+      "se_clip": 0.0243,
+      "se_seed": 0.0586,
+      "se_total": 0.0634,
+      "df_eff": 6.8,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 376.6,
+      "litert_saved_ms": 16.0,
+      "custom_ms": 163.4,
+      "custom_saved_ms": -2.3,
+      "cpu_ms": 928.1,
+      "cpu_saved_ms": 40.6,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "dec_no_top2",
+      "kind": "cut",
+      "desc": "Cut top 2 decoder DConvs (L0,L1): dconv_dec=(none,none,full,full)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "per_run_deltas": [
+        -0.2461
+      ],
+      "arm_musdb30_mean": 8.4738,
+      "delta_db": -0.2461,
+      "loss_db": 0.2461,
+      "ci95_lo": -0.4583,
+      "ci95_hi": -0.0339,
+      "ci95_within_lo": -0.5127,
+      "ci95_within_hi": 0.0204,
+      "se_clip": 0.025,
+      "se_seed": 0.0828,
+      "se_total": 0.0865,
+      "df_eff": 5.9,
+      "verdict": "COSTS",
+      "litert_ms": 282.4,
+      "litert_saved_ms": 110.2,
+      "custom_ms": 145.2,
+      "custom_saved_ms": 15.9,
+      "cpu_ms": 783.0,
+      "cpu_saved_ms": 185.7,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "dec_none",
+      "kind": "cut",
+      "desc": "Cut all 4 decoder DConvs: dconv_dec=(none,none,none,none)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "per_run_deltas": [
+        -0.3664
+      ],
+      "arm_musdb30_mean": 8.3534,
+      "delta_db": -0.3664,
+      "loss_db": 0.3664,
+      "ci95_lo": -0.5796,
+      "ci95_hi": -0.1533,
+      "ci95_within_lo": -0.6265,
+      "ci95_within_hi": -0.1063,
+      "se_clip": 0.0351,
+      "se_seed": 0.0828,
+      "se_total": 0.09,
+      "df_eff": 6.9,
+      "verdict": "COSTS",
+      "litert_ms": 255.2,
+      "litert_saved_ms": 137.4,
+      "custom_ms": 140.2,
+      "custom_saved_ms": 20.9,
+      "cpu_ms": 750.0,
+      "cpu_saved_ms": 218.7,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "enc_d1",
+      "kind": "cut",
+      "desc": "Cut encoder DConv to 1 sub-block: dconv_enc=(d1,d1,d1,d1)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "per_run_deltas": [
+        -0.2301
+      ],
+      "arm_musdb30_mean": 8.4898,
+      "delta_db": -0.2301,
+      "loss_db": 0.2301,
+      "ci95_lo": -0.4875,
+      "ci95_hi": 0.0274,
+      "ci95_within_lo": -0.5057,
+      "ci95_within_hi": 0.0455,
+      "se_clip": 0.0923,
+      "se_seed": 0.0828,
+      "se_total": 0.1241,
+      "df_eff": 21.7,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 302.3,
+      "litert_saved_ms": 90.3,
+      "custom_ms": 144.0,
+      "custom_saved_ms": 17.1,
+      "cpu_ms": 878.1,
+      "cpu_saved_ms": 90.6,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "d1",
+          "d1",
+          "d1",
+          "d1"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "ffn2x",
+      "kind": "cut",
+      "desc": "Cut transformer FFN from 4x (2048) to 2x (1024)",
+      "n_seeds": 2,
+      "rounds": [
+        2,
+        3
+      ],
+      "per_run_deltas": [
+        -0.1482,
+        -0.1078
+      ],
+      "arm_musdb30_mean": 8.6375,
+      "delta_db": -0.128,
+      "loss_db": 0.128,
+      "ci95_lo": -0.3647,
+      "ci95_hi": 0.1087,
+      "ci95_within_lo": -0.3713,
+      "ci95_within_hi": 0.1153,
+      "se_clip": 0.1016,
+      "se_seed": 0.0586,
+      "se_total": 0.1173,
+      "df_eff": 41.8,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 350.6,
+      "litert_saved_ms": 42.0,
+      "custom_ms": 156.3,
+      "custom_saved_ms": 4.8,
+      "cpu_ms": 1048.3,
+      "cpu_saved_ms": -79.6,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "fullband_2048",
+      "kind": "putback",
+      "desc": "Put back full band: dim_f=2048 (22.0 kHz)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "per_run_deltas": [
+        0.2028
+      ],
+      "arm_musdb30_mean": 8.9227,
+      "delta_db": 0.2028,
+      "loss_db": -0.2028,
+      "ci95_lo": -0.0127,
+      "ci95_hi": 0.4184,
+      "ci95_within_lo": -0.0534,
+      "ci95_within_hi": 0.4591,
+      "se_clip": 0.0438,
+      "se_seed": 0.0828,
+      "se_total": 0.0937,
+      "df_eff": 8.1,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 755.4,
+      "litert_saved_ms": -362.8,
+      "custom_ms": 321.5,
+      "custom_saved_ms": -160.4,
+      "cpu_ms": 2077.6,
+      "cpu_saved_ms": -1108.9,
+      "cfg": {
+        "dim_f": 2048,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "gn_fixed",
+      "kind": "cut",
+      "desc": "Fixed-stat GroupNorm in all DConvs, calibrated from trained R1 ctrl",
+      "n_seeds": 1,
+      "rounds": [
+        2
+      ],
+      "per_run_deltas": [
+        -0.1235
+      ],
+      "arm_musdb30_mean": 8.6769,
+      "delta_db": -0.1235,
+      "loss_db": 0.1235,
+      "ci95_lo": -0.359,
+      "ci95_hi": 0.112,
+      "ci95_within_lo": -0.3837,
+      "ci95_within_hi": 0.1366,
+      "se_clip": 0.073,
+      "se_seed": 0.0828,
+      "se_total": 0.1104,
+      "df_eff": 14.9,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 230.6,
+      "litert_saved_ms": 162.0,
+      "custom_ms": 138.6,
+      "custom_saved_ms": 22.5,
+      "cpu_ms": 839.9,
+      "cpu_saved_ms": 128.8,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "pair_ffn2x_decbot2",
+      "kind": "pair",
+      "desc": "Pair: FFN 2x + dec_no_bot2 (complete 3x3 cheapest-cut pair design)",
+      "n_seeds": 1,
+      "rounds": [
+        3
+      ],
+      "per_run_deltas": [
+        -0.1707
+      ],
+      "arm_musdb30_mean": 8.5599,
+      "delta_db": -0.1707,
+      "loss_db": 0.1707,
+      "ci95_lo": -0.4091,
+      "ci95_hi": 0.0677,
+      "ci95_within_lo": -0.4326,
+      "ci95_within_hi": 0.0912,
+      "se_clip": 0.0759,
+      "se_seed": 0.0828,
+      "se_total": 0.1123,
+      "df_eff": 15.8,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 335.5,
+      "litert_saved_ms": 57.1,
+      "custom_ms": 135.8,
+      "custom_saved_ms": 25.3,
+      "cpu_ms": 893.6,
+      "cpu_saved_ms": 75.1,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "pair_tp4_decbot2",
+      "kind": "pair",
+      "desc": "Pair: tpool=4 + dec_no_bot2 (test cross-module additivity)",
+      "n_seeds": 1,
+      "rounds": [
+        3
+      ],
+      "per_run_deltas": [
+        -0.1171
+      ],
+      "arm_musdb30_mean": 8.6136,
+      "delta_db": -0.1171,
+      "loss_db": 0.1171,
+      "ci95_lo": -0.3306,
+      "ci95_hi": 0.0963,
+      "ci95_within_lo": -0.3765,
+      "ci95_within_hi": 0.1423,
+      "se_clip": 0.0365,
+      "se_seed": 0.0828,
+      "se_total": 0.0905,
+      "df_eff": 7.1,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 334.9,
+      "litert_saved_ms": 57.7,
+      "custom_ms": 125.6,
+      "custom_saved_ms": 35.5,
+      "cpu_ms": 833.9,
+      "cpu_saved_ms": 134.8,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "pair_tp4_ffn2x",
+      "kind": "pair",
+      "desc": "Pair: tpool=4 + FFN 2x (test transformer cut additivity)",
+      "n_seeds": 1,
+      "rounds": [
+        3
+      ],
+      "per_run_deltas": [
+        -0.1336
+      ],
+      "arm_musdb30_mean": 8.597,
+      "delta_db": -0.1336,
+      "loss_db": 0.1336,
+      "ci95_lo": -0.3647,
+      "ci95_hi": 0.0974,
+      "ci95_within_lo": -0.3914,
+      "ci95_within_hi": 0.1241,
+      "se_clip": 0.0682,
+      "se_seed": 0.0828,
+      "se_total": 0.1073,
+      "df_eff": 13.4,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 356.6,
+      "litert_saved_ms": 36.0,
+      "custom_ms": 149.0,
+      "custom_saved_ms": 12.1,
+      "cpu_ms": 876.4,
+      "cpu_saved_ms": 92.3,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "tpool1",
+      "kind": "putback",
+      "desc": "Put back tpool=1 (no temporal pooling before transformer)",
+      "n_seeds": 2,
+      "rounds": [
+        1,
+        3
+      ],
+      "per_run_deltas": [
+        0.0092,
+        0.0118
+      ],
+      "arm_musdb30_mean": 8.7357,
+      "delta_db": 0.0105,
+      "loss_db": -0.0105,
+      "ci95_lo": -0.1395,
+      "ci95_hi": 0.1605,
+      "ci95_within_lo": -0.179,
+      "ci95_within_hi": 0.2,
+      "se_clip": 0.0162,
+      "se_seed": 0.0586,
+      "se_total": 0.0608,
+      "df_eff": 5.8,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 424.9,
+      "litert_saved_ms": -32.3,
+      "custom_ms": 211.5,
+      "custom_saved_ms": -50.4,
+      "cpu_ms": 1327.8,
+      "cpu_saved_ms": -359.1,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 1,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "tpool4",
+      "kind": "cut",
+      "desc": "Cut temporal pooling to tpool=4",
+      "n_seeds": 2,
+      "rounds": [
+        1,
+        2
+      ],
+      "per_run_deltas": [
+        -0.0961,
+        -0.1345
+      ],
+      "arm_musdb30_mean": 8.6448,
+      "delta_db": -0.1153,
+      "loss_db": 0.1153,
+      "ci95_lo": -0.3049,
+      "ci95_hi": 0.0743,
+      "ci95_within_lo": -0.3163,
+      "ci95_within_hi": 0.0857,
+      "se_clip": 0.071,
+      "se_seed": 0.0586,
+      "se_total": 0.0921,
+      "df_eff": 25.0,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": 320.3,
+      "litert_saved_ms": 72.3,
+      "custom_ms": 148.4,
+      "custom_saved_ms": 12.7,
+      "cpu_ms": 882.3,
+      "cpu_saved_ms": 86.4,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    }
+  ],
+  "predictions_eval": [
+    {
+      "round": 2,
+      "arm_key": "tpool4",
+      "kind": "cut",
+      "actual": -0.1345,
+      "oracle": -0.1117,
+      "oracle_err": -0.0228,
+      "in_pi": true,
+      "additive": -0.0961,
+      "additive_err": -0.0384
+    },
+    {
+      "round": 2,
+      "arm_key": "dec_no_bot2",
+      "kind": "cut",
+      "actual": -0.1167,
+      "oracle": -0.2008,
+      "oracle_err": 0.0841,
+      "in_pi": true,
+      "additive": -0.1203,
+      "additive_err": 0.0036
+    },
+    {
+      "round": 2,
+      "arm_key": "ffn2x",
+      "kind": "cut",
+      "actual": -0.1482,
+      "oracle": -0.1101,
+      "oracle_err": -0.0381,
+      "in_pi": true,
+      "additive": null,
+      "additive_err": null
+    },
+    {
+      "round": 2,
+      "arm_key": "band_768",
+      "kind": "cut",
+      "actual": -0.4321,
+      "oracle": -0.2323,
+      "oracle_err": -0.1998,
+      "in_pi": true,
+      "additive": null,
+      "additive_err": null
+    },
+    {
+      "round": 2,
+      "arm_key": "band_1536",
+      "kind": "putback",
+      "actual": 0.1997,
+      "oracle": 0.194,
+      "oracle_err": 0.0057,
+      "in_pi": true,
+      "additive": null,
+      "additive_err": null
+    },
+    {
+      "round": 2,
+      "arm_key": "gn_fixed",
+      "kind": "cut",
+      "actual": -0.1235,
+      "oracle": -0.3389,
+      "oracle_err": 0.2154,
+      "in_pi": true,
+      "additive": null,
+      "additive_err": null
+    },
+    {
+      "round": 3,
+      "arm_key": "tpool1",
+      "kind": "putback",
+      "actual": 0.0118,
+      "oracle": -0.0,
+      "oracle_err": 0.0118,
+      "in_pi": true,
+      "additive": 0.0092,
+      "additive_err": 0.0026
+    },
+    {
+      "round": 3,
+      "arm_key": "dec_no_bot2",
+      "kind": "cut",
+      "actual": -0.0078,
+      "oracle": -0.1843,
+      "oracle_err": 0.1765,
+      "in_pi": true,
+      "additive": -0.1167,
+      "additive_err": 0.1089
+    },
+    {
+      "round": 3,
+      "arm_key": "ffn2x",
+      "kind": "cut",
+      "actual": -0.1078,
+      "oracle": -0.1353,
+      "oracle_err": 0.0275,
+      "in_pi": true,
+      "additive": -0.1482,
+      "additive_err": 0.0404
+    },
+    {
+      "round": 3,
+      "arm_key": "pair_tp4_ffn2x",
+      "kind": "pair",
+      "actual": -0.1336,
+      "oracle": -0.1511,
+      "oracle_err": 0.0175,
+      "in_pi": true,
+      "additive": -0.2635,
+      "additive_err": 0.1299
+    },
+    {
+      "round": 3,
+      "arm_key": "pair_tp4_decbot2",
+      "kind": "pair",
+      "actual": -0.1171,
+      "oracle": -0.1952,
+      "oracle_err": 0.0781,
+      "in_pi": true,
+      "additive": -0.232,
+      "additive_err": 0.1149
+    },
+    {
+      "round": 3,
+      "arm_key": "pair_ffn2x_decbot2",
+      "kind": "pair",
+      "actual": -0.1707,
+      "oracle": -0.1813,
+      "oracle_err": 0.0106,
+      "in_pi": true,
+      "additive": -0.2649,
+      "additive_err": 0.0942
+    }
+  ]
+}

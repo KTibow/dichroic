@@ -1,0 +1,17 @@
+[
+  ["ctrl", "results/ablation/runs/r1_ctrl_s42"],
+  ["fullband_2048", "results/ablation/runs/r1_fullband_2048"],
+  ["band_1536", "results/ablation/runs/r2_band_1536"],
+  ["band_768", "results/ablation/runs/r2_band_768"],
+  ["tpool1", "results/ablation/runs/r1_tpool1"],
+  ["tpool4", "results/ablation/runs/r1_tpool4"],
+  ["dec_none", "results/ablation/runs/r1_dec_none"],
+  ["dec_no_top2", "results/ablation/runs/r1_dec_no_top2"],
+  ["dec_no_bot2", "results/ablation/runs/r2_dec_no_bot2"],
+  ["enc_d1", "results/ablation/runs/r1_enc_d1"],
+  ["ffn2x", "results/ablation/runs/r2_ffn2x"],
+  ["gn_fixed", "results/ablation/runs/r2_gn_fixed"],
+  ["pair_tp4_ffn2x", "results/ablation/runs/r3_pair_tp4_ffn2x"],
+  ["pair_tp4_decbot2", "results/ablation/runs/r3_pair_tp4_decbot2"],
+  ["pair_ffn2x_decbot2", "results/ablation/runs/r3_pair_ffn2x_decbot2"]
+]

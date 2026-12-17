@@ -1,0 +1,432 @@
+{
+  "round": 3,
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "bs": 6,
+    "lr": 0.0003,
+    "p_remix": 0.35
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "r3_ctrl_s46",
+      "arm_key": "ctrl",
+      "seed": 46,
+      "kind": "control",
+      "desc": "Control seed 46 (Round 3 control replicate 1)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th"
+    },
+    {
+      "gpu": 1,
+      "name": "r3_ctrl_s47",
+      "arm_key": "ctrl",
+      "seed": 47,
+      "kind": "control",
+      "desc": "Control seed 47 (Round 3 control replicate 2)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th"
+    },
+    {
+      "gpu": 2,
+      "name": "r3_tpool1_s46",
+      "arm_key": "tpool1",
+      "seed": 46,
+      "kind": "putback",
+      "desc": "2nd seed for tpool=1 (R1 was +0.009 dB; confirm tpool=2 is free)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 1,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "components": [
+        "tpool1"
+      ]
+    },
+    {
+      "gpu": 3,
+      "name": "r3_dec_no_bot2_s46",
+      "arm_key": "dec_no_bot2",
+      "seed": 46,
+      "kind": "cut",
+      "desc": "2nd seed for dec_no_bot2 (R2 was -0.117 dB; borderline)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "components": [
+        "dec_no_bot2"
+      ]
+    },
+    {
+      "gpu": 4,
+      "name": "r3_ffn2x_s46",
+      "arm_key": "ffn2x",
+      "seed": 46,
+      "kind": "cut",
+      "desc": "2nd seed for FFN 2x (R2 was -0.148 dB; borderline)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/r3_ffn2x.pt",
+      "components": [
+        "ffn2x"
+      ]
+    },
+    {
+      "gpu": 5,
+      "name": "r3_pair_tp4_ffn2x",
+      "arm_key": "pair_tp4_ffn2x",
+      "seed": 46,
+      "kind": "pair",
+      "desc": "Pair: tpool=4 + FFN 2x (test transformer cut additivity)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/r3_pair_tp4_ffn2x.pt",
+      "components": [
+        "tpool4",
+        "ffn2x"
+      ]
+    },
+    {
+      "gpu": 6,
+      "name": "r3_pair_tp4_decbot2",
+      "arm_key": "pair_tp4_decbot2",
+      "seed": 46,
+      "kind": "pair",
+      "desc": "Pair: tpool=4 + dec_no_bot2 (test cross-module additivity)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "components": [
+        "tpool4",
+        "dec_no_bot2"
+      ]
+    },
+    {
+      "gpu": 7,
+      "name": "r3_pair_ffn2x_decbot2",
+      "arm_key": "pair_ffn2x_decbot2",
+      "seed": 46,
+      "kind": "pair",
+      "desc": "Pair: FFN 2x + dec_no_bot2 (complete 3x3 cheapest-cut pair design)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/r3_pair_ffn2x_decbot2.pt",
+      "components": [
+        "ffn2x",
+        "dec_no_bot2"
+      ]
+    }
+  ]
+}

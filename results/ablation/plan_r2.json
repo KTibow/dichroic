@@ -1,0 +1,414 @@
+{
+  "round": 2,
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "bs": 6,
+    "lr": 0.0003,
+    "p_remix": 0.35
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "r2_ctrl_s44",
+      "arm_key": "ctrl",
+      "seed": 44,
+      "kind": "control",
+      "desc": "Control seed 44 (Round 2 control replicate 1)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th"
+    },
+    {
+      "gpu": 1,
+      "name": "r2_ctrl_s45",
+      "arm_key": "ctrl",
+      "seed": 45,
+      "kind": "control",
+      "desc": "Control seed 45 (Round 2 control replicate 2)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th"
+    },
+    {
+      "gpu": 2,
+      "name": "r2_tpool4_s44",
+      "arm_key": "tpool4",
+      "seed": 44,
+      "kind": "cut",
+      "desc": "2nd seed for tpool=4 (R1 was -0.096 dB, borderline)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th",
+      "components": [
+        "tpool4"
+      ]
+    },
+    {
+      "gpu": 3,
+      "name": "r2_dec_no_bot2",
+      "arm_key": "dec_no_bot2",
+      "seed": 44,
+      "kind": "cut",
+      "desc": "Cut bottom 2 decoder DConvs (L2,L3): dconv_dec=(full,full,none,none)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th"
+    },
+    {
+      "gpu": 4,
+      "name": "r2_ffn2x",
+      "arm_key": "ffn2x",
+      "seed": 44,
+      "kind": "cut",
+      "desc": "Cut transformer FFN from 4x (2048) to 2x (1024)",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/r2_ffn2x.pt"
+    },
+    {
+      "gpu": 5,
+      "name": "r2_band_768",
+      "arm_key": "band_768",
+      "seed": 44,
+      "kind": "cut",
+      "desc": "Cut frequency band to 768 bins (8.3 kHz)",
+      "cfg": {
+        "dim_f": 768,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th"
+    },
+    {
+      "gpu": 6,
+      "name": "r2_band_1536",
+      "arm_key": "band_1536",
+      "seed": 44,
+      "kind": "putback",
+      "desc": "Put back frequency band to 1536 bins (16.5 kHz)",
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "direct:inits/04573f0d-f3cf25b2.th"
+    },
+    {
+      "gpu": 7,
+      "name": "r2_gn_fixed",
+      "arm_key": "gn_fixed",
+      "seed": 44,
+      "kind": "cut",
+      "desc": "Fixed-stat GroupNorm in all DConvs, calibrated from trained R1 ctrl",
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/r2_gn_fixed.pt"
+    }
+  ]
+}

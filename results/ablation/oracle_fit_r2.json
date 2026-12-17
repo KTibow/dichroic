@@ -1,0 +1,56 @@
+{
+  "stage": "refit_r2_for_r3",
+  "c_band": 11.04077,
+  "p_band": 0.74881,
+  "eb_ctrl": 0.004786,
+  "c_struct": 0.57165,
+  "p_struct": 0.27699,
+  "train_rms_struct": 0.0764,
+  "loo_rms_struct": 0.1101,
+  "sigma_res": 0.1101,
+  "sd_seed_r12": 0.07604,
+  "r12_cut_fit": [
+    {
+      "arm_key": "dec_none",
+      "snr_struct_ctrl": 14.393,
+      "actual": -0.3664,
+      "pred": -0.2283
+    },
+    {
+      "arm_key": "dec_no_top2",
+      "snr_struct_ctrl": 16.947,
+      "actual": -0.2461,
+      "pred": -0.194
+    },
+    {
+      "arm_key": "dec_no_bot2",
+      "snr_struct_ctrl": 17.744,
+      "actual": -0.1167,
+      "pred": -0.1843
+    },
+    {
+      "arm_key": "enc_d1",
+      "snr_struct_ctrl": 14.385,
+      "actual": -0.2301,
+      "pred": -0.2284
+    },
+    {
+      "arm_key": "tpool4",
+      "snr_struct_ctrl": 22.477,
+      "actual": -0.1153,
+      "pred": -0.1363
+    },
+    {
+      "arm_key": "ffn2x",
+      "snr_struct_ctrl": 22.591,
+      "actual": -0.1482,
+      "pred": -0.1353
+    },
+    {
+      "arm_key": "gn_fixed",
+      "snr_struct_ctrl": 13.52,
+      "actual": -0.1235,
+      "pred": -0.2413
+    }
+  ]
+}
