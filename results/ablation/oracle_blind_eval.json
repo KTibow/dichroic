@@ -1,0 +1,823 @@
+{
+  "bugfix_checks": {
+    "test_1536_gn_fixed": 4.622,
+    "test_1536_dec_none": 13.657,
+    "test_1536_c3_256": 9.216,
+    "test_768_fast_gn": 12.095
+  },
+  "views": {
+    "3win_50_clustered": {
+      "round_holdout": {
+        "R2_all_n6": {
+          "oracle_v1_powerlaw": {
+            "n": 6,
+            "mae": 0.1145,
+            "rmse": 0.1538,
+            "bias": 0.0356,
+            "spearman": 0.086
+          },
+          "oracle_v2_logsnr": {
+            "n": 6,
+            "mae": 0.1318,
+            "rmse": 0.1649,
+            "bias": 0.0519,
+            "spearman": 0.086
+          },
+          "early_delta_1100": {
+            "n": 6,
+            "mae": 0.0826,
+            "rmse": 0.0978,
+            "bias": 0.0348,
+            "spearman": 0.6
+          },
+          "last_obs_or_mean": {
+            "n": 6,
+            "mae": 0.1234,
+            "rmse": 0.173,
+            "bias": 0.0362,
+            "spearman": -0.393
+          }
+        },
+        "R3_all_n6": {
+          "oracle_v1_powerlaw": {
+            "n": 6,
+            "mae": 0.0499,
+            "rmse": 0.0677,
+            "bias": -0.0482,
+            "spearman": 0.543
+          },
+          "oracle_v2_logsnr": {
+            "n": 6,
+            "mae": 0.0444,
+            "rmse": 0.0612,
+            "bias": -0.0172,
+            "spearman": 0.543
+          },
+          "oracle_v3_gn_aware": {
+            "n": 6,
+            "mae": 0.0558,
+            "rmse": 0.0763,
+            "bias": -0.054,
+            "spearman": 0.543
+          },
+          "early_delta_1100": {
+            "n": 6,
+            "mae": 0.0994,
+            "rmse": 0.1097,
+            "bias": 0.0994,
+            "spearman": 0.714
+          },
+          "last_obs_or_mean": {
+            "n": 6,
+            "mae": 0.0393,
+            "rmse": 0.0522,
+            "bias": -0.0231,
+            "spearman": 0.03
+          }
+        },
+        "R3_pairs_n3": {
+          "oracle_v1_powerlaw": {
+            "n": 3,
+            "mae": 0.0341,
+            "rmse": 0.0385,
+            "bias": -0.0341,
+            "spearman": 0.5
+          },
+          "oracle_v2_logsnr": {
+            "n": 3,
+            "mae": 0.0303,
+            "rmse": 0.037,
+            "bias": -0.0068,
+            "spearman": 0.5
+          },
+          "oracle_v3_gn_aware": {
+            "n": 3,
+            "mae": 0.0449,
+            "rmse": 0.052,
+            "bias": -0.0449,
+            "spearman": 0.5
+          },
+          "worse_component": {
+            "n": 3,
+            "mae": 0.0177,
+            "rmse": 0.0198,
+            "bias": -0.0037,
+            "spearman": 0.0
+          },
+          "additive": {
+            "n": 3,
+            "mae": 0.178,
+            "rmse": 0.1782,
+            "bias": -0.178,
+            "spearman": 0.5
+          },
+          "early_delta_1100": {
+            "n": 3,
+            "mae": 0.138,
+            "rmse": 0.1423,
+            "bias": 0.138,
+            "spearman": 1.0
+          }
+        },
+        "R3_repeats_n3": {
+          "oracle_v1_powerlaw": {
+            "n": 3,
+            "mae": 0.0658,
+            "rmse": 0.0876,
+            "bias": -0.0623,
+            "spearman": 0.5
+          },
+          "last_observed_delta": {
+            "n": 3,
+            "mae": 0.0594,
+            "rmse": 0.07,
+            "bias": -0.0594,
+            "spearman": 1.0
+          },
+          "early_delta_1100": {
+            "n": 3,
+            "mae": 0.0609,
+            "rmse": 0.0619,
+            "bias": 0.0609,
+            "spearman": 1.0
+          }
+        }
+      },
+      "lofo_all": {
+        "oracle_v1_powerlaw": {
+          "n": 14,
+          "mae": 0.0973,
+          "rmse": 0.1571,
+          "bias": 0.0198,
+          "spearman": 0.522
+        },
+        "oracle_v2_logsnr": {
+          "n": 14,
+          "mae": 0.1066,
+          "rmse": 0.1569,
+          "bias": 0.0306,
+          "spearman": 0.558
+        },
+        "oracle_v3_gn_aware": {
+          "n": 14,
+          "mae": 0.1084,
+          "rmse": 0.159,
+          "bias": 0.0143,
+          "spearman": 0.544
+        },
+        "early_delta_1100": {
+          "n": 14,
+          "mae": 0.1005,
+          "rmse": 0.126,
+          "bias": 0.0165,
+          "spearman": 0.855
+        },
+        "train_mean_const": {
+          "n": 14,
+          "mae": 0.1253,
+          "rmse": 0.1756,
+          "bias": -0.0013,
+          "spearman": -0.459
+        }
+      },
+      "lofo_per_family": {
+        "band": {
+          "arms": [
+            "fullband_2048",
+            "band_1536",
+            "band_768"
+          ],
+          "actual": [
+            0.1486,
+            0.1007,
+            -0.4839
+          ],
+          "v1_mae": 0.2444,
+          "v2_mae": 0.2444,
+          "v3_mae": 0.2444,
+          "early_mae": 0.0892,
+          "const_mae": 0.3111
+        },
+        "decoder_dconv": {
+          "arms": [
+            "dec_no_bot2",
+            "dec_no_top2",
+            "dec_none"
+          ],
+          "actual": [
+            -0.1408,
+            -0.2897,
+            -0.4171
+          ],
+          "v1_mae": 0.1147,
+          "v2_mae": 0.0978,
+          "v3_mae": 0.1047,
+          "early_mae": 0.0486,
+          "const_mae": 0.1406
+        },
+        "encoder_dconv": {
+          "arms": [
+            "enc_d1"
+          ],
+          "actual": [
+            -0.255
+          ],
+          "v1_mae": 0.018,
+          "v2_mae": 0.0434,
+          "v3_mae": 0.107,
+          "early_mae": 0.3078,
+          "const_mae": 0.0873
+        },
+        "norm_folding": {
+          "arms": [
+            "gn_fixed"
+          ],
+          "actual": [
+            -0.1887
+          ],
+          "v1_mae": 0.1566,
+          "v2_mae": 0.155,
+          "v3_mae": 0.1566,
+          "early_mae": 0.1434,
+          "const_mae": 0.0159
+        },
+        "pairs": {
+          "arms": [
+            "pair_tp4_ffn2x",
+            "pair_tp4_decbot2",
+            "pair_ffn2x_decbot2"
+          ],
+          "actual": [
+            -0.1677,
+            -0.1866,
+            -0.2152
+          ],
+          "v1_mae": 0.0217,
+          "v2_mae": 0.0321,
+          "v3_mae": 0.0274,
+          "early_mae": 0.138,
+          "const_mae": 0.0215
+        },
+        "transformer": {
+          "arms": [
+            "tpool1",
+            "ffn2x",
+            "tpool4"
+          ],
+          "actual": [
+            -0.0116,
+            -0.1626,
+            -0.1653
+          ],
+          "v1_mae": 0.015,
+          "v2_mae": 0.057,
+          "v3_mae": 0.0417,
+          "early_mae": 0.0429,
+          "const_mae": 0.0773
+        }
+      }
+    },
+    "3win_49_clustered": {
+      "round_holdout": {
+        "R2_all_n6": {
+          "oracle_v1_powerlaw": {
+            "n": 6,
+            "mae": 0.0953,
+            "rmse": 0.1143,
+            "bias": -0.0469,
+            "spearman": 0.943
+          },
+          "oracle_v2_logsnr": {
+            "n": 6,
+            "mae": 0.0754,
+            "rmse": 0.0965,
+            "bias": -0.0716,
+            "spearman": 1.0
+          },
+          "early_delta_1100": {
+            "n": 6,
+            "mae": 0.0948,
+            "rmse": 0.1094,
+            "bias": -0.073,
+            "spearman": 0.771
+          },
+          "last_obs_or_mean": {
+            "n": 6,
+            "mae": 0.1302,
+            "rmse": 0.1659,
+            "bias": -0.0319,
+            "spearman": 0.131
+          }
+        },
+        "R3_all_n6": {
+          "oracle_v1_powerlaw": {
+            "n": 6,
+            "mae": 0.0313,
+            "rmse": 0.0352,
+            "bias": -0.0313,
+            "spearman": 0.943
+          },
+          "oracle_v2_logsnr": {
+            "n": 6,
+            "mae": 0.0557,
+            "rmse": 0.0587,
+            "bias": -0.0557,
+            "spearman": 0.943
+          },
+          "oracle_v3_gn_aware": {
+            "n": 6,
+            "mae": 0.0282,
+            "rmse": 0.0316,
+            "bias": -0.0259,
+            "spearman": 0.943
+          },
+          "early_delta_1100": {
+            "n": 6,
+            "mae": 0.0547,
+            "rmse": 0.0646,
+            "bias": 0.0353,
+            "spearman": 0.543
+          },
+          "last_obs_or_mean": {
+            "n": 6,
+            "mae": 0.0201,
+            "rmse": 0.0249,
+            "bias": 0.0023,
+            "spearman": 0.82
+          }
+        },
+        "R3_pairs_n3": {
+          "oracle_v1_powerlaw": {
+            "n": 3,
+            "mae": 0.0171,
+            "rmse": 0.0177,
+            "bias": -0.0171,
+            "spearman": 1.0
+          },
+          "oracle_v2_logsnr": {
+            "n": 3,
+            "mae": 0.0493,
+            "rmse": 0.0499,
+            "bias": -0.0493,
+            "spearman": 1.0
+          },
+          "oracle_v3_gn_aware": {
+            "n": 3,
+            "mae": 0.0176,
+            "rmse": 0.0196,
+            "bias": -0.0131,
+            "spearman": 1.0
+          },
+          "worse_component": {
+            "n": 3,
+            "mae": 0.0448,
+            "rmse": 0.0495,
+            "bias": 0.0448,
+            "spearman": 0.866
+          },
+          "additive": {
+            "n": 3,
+            "mae": 0.0173,
+            "rmse": 0.019,
+            "bias": 0.0173,
+            "spearman": 1.0
+          },
+          "early_delta_1100": {
+            "n": 3,
+            "mae": 0.0617,
+            "rmse": 0.0728,
+            "bias": 0.0617,
+            "spearman": 0.5
+          }
+        },
+        "R3_repeats_n3": {
+          "oracle_v1_powerlaw": {
+            "n": 3,
+            "mae": 0.0456,
+            "rmse": 0.0464,
+            "bias": -0.0456,
+            "spearman": 1.0
+          },
+          "last_observed_delta": {
+            "n": 3,
+            "mae": 0.0104,
+            "rmse": 0.0115,
+            "bias": -0.0025,
+            "spearman": 1.0
+          },
+          "early_delta_1100": {
+            "n": 3,
+            "mae": 0.0476,
+            "rmse": 0.0553,
+            "bias": 0.0089,
+            "spearman": 0.5
+          }
+        }
+      },
+      "lofo_all": {
+        "oracle_v1_powerlaw": {
+          "n": 14,
+          "mae": 0.1027,
+          "rmse": 0.1446,
+          "bias": -0.0082,
+          "spearman": 0.667
+        },
+        "oracle_v2_logsnr": {
+          "n": 14,
+          "mae": 0.1025,
+          "rmse": 0.1362,
+          "bias": -0.0059,
+          "spearman": 0.644
+        },
+        "oracle_v3_gn_aware": {
+          "n": 14,
+          "mae": 0.1027,
+          "rmse": 0.1428,
+          "bias": -0.0174,
+          "spearman": 0.68
+        },
+        "early_delta_1100": {
+          "n": 14,
+          "mae": 0.0846,
+          "rmse": 0.1084,
+          "bias": -0.0456,
+          "spearman": 0.864
+        },
+        "train_mean_const": {
+          "n": 14,
+          "mae": 0.1487,
+          "rmse": 0.184,
+          "bias": -0.0034,
+          "spearman": -0.611
+        }
+      },
+      "lofo_per_family": {
+        "band": {
+          "arms": [
+            "fullband_2048",
+            "band_1536",
+            "band_768"
+          ],
+          "actual": [
+            0.1841,
+            0.1773,
+            -0.356
+          ],
+          "v1_mae": 0.2391,
+          "v2_mae": 0.2391,
+          "v3_mae": 0.2391,
+          "early_mae": 0.0557,
+          "const_mae": 0.2867
+        },
+        "decoder_dconv": {
+          "arms": [
+            "dec_no_bot2",
+            "dec_no_top2",
+            "dec_none"
+          ],
+          "actual": [
+            -0.0845,
+            -0.2564,
+            -0.3868
+          ],
+          "v1_mae": 0.11,
+          "v2_mae": 0.1145,
+          "v3_mae": 0.0881,
+          "early_mae": 0.0511,
+          "const_mae": 0.1664
+        },
+        "encoder_dconv": {
+          "arms": [
+            "enc_d1"
+          ],
+          "actual": [
+            -0.2688
+          ],
+          "v1_mae": 0.0099,
+          "v2_mae": 0.0349,
+          "v3_mae": 0.1214,
+          "early_mae": 0.294,
+          "const_mae": 0.169
+        },
+        "norm_folding": {
+          "arms": [
+            "gn_fixed"
+          ],
+          "actual": [
+            -0.1953
+          ],
+          "v1_mae": 0.2218,
+          "v2_mae": 0.0783,
+          "v3_mae": 0.2218,
+          "early_mae": 0.1368,
+          "const_mae": 0.0899
+        },
+        "pairs": {
+          "arms": [
+            "pair_tp4_ffn2x",
+            "pair_ffn2x_decbot2",
+            "pair_tp4_decbot2"
+          ],
+          "actual": [
+            -0.0724,
+            -0.1165,
+            -0.1519
+          ],
+          "v1_mae": 0.0205,
+          "v2_mae": 0.0511,
+          "v3_mae": 0.0177,
+          "early_mae": 0.0617,
+          "const_mae": 0.0282
+        },
+        "transformer": {
+          "arms": [
+            "tpool1",
+            "ffn2x",
+            "tpool4"
+          ],
+          "actual": [
+            0.0255,
+            -0.0146,
+            -0.0493
+          ],
+          "v1_mae": 0.0323,
+          "v2_mae": 0.0358,
+          "v3_mae": 0.0197,
+          "early_mae": 0.0825,
+          "const_mae": 0.126
+        }
+      }
+    },
+    "official_w0_50": {
+      "round_holdout": {
+        "R2_all_n6": {
+          "oracle_v1_powerlaw": {
+            "n": 6,
+            "mae": 0.1145,
+            "rmse": 0.1579,
+            "bias": 0.0213,
+            "spearman": 0.086
+          },
+          "oracle_v2_logsnr": {
+            "n": 6,
+            "mae": 0.1098,
+            "rmse": 0.1273,
+            "bias": 0.0154,
+            "spearman": 0.314
+          },
+          "early_delta_1100": {
+            "n": 6,
+            "mae": 0.0766,
+            "rmse": 0.0896,
+            "bias": 0.0265,
+            "spearman": 0.829
+          },
+          "last_obs_or_mean": {
+            "n": 6,
+            "mae": 0.1223,
+            "rmse": 0.1841,
+            "bias": 0.0186,
+            "spearman": -0.131
+          }
+        },
+        "R3_all_n6": {
+          "oracle_v1_powerlaw": {
+            "n": 6,
+            "mae": 0.0633,
+            "rmse": 0.0866,
+            "bias": -0.0529,
+            "spearman": 0.371
+          },
+          "oracle_v2_logsnr": {
+            "n": 6,
+            "mae": 0.064,
+            "rmse": 0.0836,
+            "bias": -0.0206,
+            "spearman": 0.371
+          },
+          "oracle_v3_gn_aware": {
+            "n": 6,
+            "mae": 0.0695,
+            "rmse": 0.0971,
+            "bias": -0.0591,
+            "spearman": 0.371
+          },
+          "early_delta_1100": {
+            "n": 6,
+            "mae": 0.0973,
+            "rmse": 0.1088,
+            "bias": 0.0973,
+            "spearman": 0.6
+          },
+          "last_obs_or_mean": {
+            "n": 6,
+            "mae": 0.0405,
+            "rmse": 0.0581,
+            "bias": -0.0283,
+            "spearman": 0.577
+          }
+        },
+        "R3_pairs_n3": {
+          "oracle_v1_powerlaw": {
+            "n": 3,
+            "mae": 0.0436,
+            "rmse": 0.0535,
+            "bias": -0.0436,
+            "spearman": -0.5
+          },
+          "oracle_v2_logsnr": {
+            "n": 3,
+            "mae": 0.0413,
+            "rmse": 0.0537,
+            "bias": -0.0149,
+            "spearman": -0.5
+          },
+          "oracle_v3_gn_aware": {
+            "n": 3,
+            "mae": 0.0552,
+            "rmse": 0.0691,
+            "bias": -0.0552,
+            "spearman": -0.5
+          },
+          "worse_component": {
+            "n": 3,
+            "mae": 0.0174,
+            "rmse": 0.0198,
+            "bias": -0.0127,
+            "spearman": 0.866
+          },
+          "additive": {
+            "n": 3,
+            "mae": 0.1836,
+            "rmse": 0.184,
+            "bias": -0.1836,
+            "spearman": 1.0
+          },
+          "early_delta_1100": {
+            "n": 3,
+            "mae": 0.1315,
+            "rmse": 0.1391,
+            "bias": 0.1315,
+            "spearman": 0.5
+          }
+        },
+        "R3_repeats_n3": {
+          "oracle_v1_powerlaw": {
+            "n": 3,
+            "mae": 0.083,
+            "rmse": 0.1101,
+            "bias": -0.0623,
+            "spearman": 0.5
+          },
+          "last_observed_delta": {
+            "n": 3,
+            "mae": 0.0629,
+            "rmse": 0.0789,
+            "bias": -0.0629,
+            "spearman": 1.0
+          },
+          "early_delta_1100": {
+            "n": 3,
+            "mae": 0.0631,
+            "rmse": 0.066,
+            "bias": 0.0631,
+            "spearman": 1.0
+          }
+        }
+      },
+      "lofo_all": {
+        "oracle_v1_powerlaw": {
+          "n": 14,
+          "mae": 0.1099,
+          "rmse": 0.164,
+          "bias": 0.0194,
+          "spearman": 0.429
+        },
+        "oracle_v2_logsnr": {
+          "n": 14,
+          "mae": 0.1162,
+          "rmse": 0.1635,
+          "bias": 0.0294,
+          "spearman": 0.478
+        },
+        "oracle_v3_gn_aware": {
+          "n": 14,
+          "mae": 0.1192,
+          "rmse": 0.1653,
+          "bias": 0.0144,
+          "spearman": 0.442
+        },
+        "early_delta_1100": {
+          "n": 14,
+          "mae": 0.0937,
+          "rmse": 0.1185,
+          "bias": 0.0148,
+          "spearman": 0.895
+        },
+        "train_mean_const": {
+          "n": 14,
+          "mae": 0.1283,
+          "rmse": 0.1817,
+          "bias": -0.0016,
+          "spearman": -0.405
+        }
+      },
+      "lofo_per_family": {
+        "band": {
+          "arms": [
+            "fullband_2048",
+            "band_1536",
+            "band_768"
+          ],
+          "actual": [
+            0.1541,
+            0.1413,
+            -0.4905
+          ],
+          "v1_mae": 0.262,
+          "v2_mae": 0.262,
+          "v3_mae": 0.262,
+          "early_mae": 0.0797,
+          "const_mae": 0.3291
+        },
+        "decoder_dconv": {
+          "arms": [
+            "dec_no_bot2",
+            "dec_no_top2",
+            "dec_none"
+          ],
+          "actual": [
+            -0.1129,
+            -0.2948,
+            -0.4151
+          ],
+          "v1_mae": 0.1256,
+          "v2_mae": 0.1077,
+          "v3_mae": 0.114,
+          "early_mae": 0.0398,
+          "const_mae": 0.1509
+        },
+        "encoder_dconv": {
+          "arms": [
+            "enc_d1"
+          ],
+          "actual": [
+            -0.2788
+          ],
+          "v1_mae": 0.0169,
+          "v2_mae": 0.0117,
+          "v3_mae": 0.0662,
+          "early_mae": 0.284,
+          "const_mae": 0.1148
+        },
+        "norm_folding": {
+          "arms": [
+            "gn_fixed"
+          ],
+          "actual": [
+            -0.1819
+          ],
+          "v1_mae": 0.1637,
+          "v2_mae": 0.1603,
+          "v3_mae": 0.1637,
+          "early_mae": 0.1502,
+          "const_mae": 0.0104
+        },
+        "pairs": {
+          "arms": [
+            "pair_tp4_decbot2",
+            "pair_tp4_ffn2x",
+            "pair_ffn2x_decbot2"
+          ],
+          "actual": [
+            -0.16,
+            -0.1765,
+            -0.2136
+          ],
+          "v1_mae": 0.0302,
+          "v2_mae": 0.0432,
+          "v3_mae": 0.0396,
+          "early_mae": 0.1315,
+          "const_mae": 0.0203
+        },
+        "transformer": {
+          "arms": [
+            "tpool1",
+            "tpool4",
+            "ffn2x"
+          ],
+          "actual": [
+            -0.0353,
+            -0.1688,
+            -0.1786
+          ],
+          "v1_mae": 0.0349,
+          "v2_mae": 0.0721,
+          "v3_mae": 0.0643,
+          "early_mae": 0.0415,
+          "const_mae": 0.0569
+        }
+      }
+    }
+  }
+}

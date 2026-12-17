@@ -1,0 +1,121 @@
+{
+  "name": "htd_gn_width_race_v1",
+  "status": "READY_NOT_LAUNCHED",
+  "note": "Ready-to-launch GPU race plan from NEXT.md item 9. Do not launch until funded (current Lium balance $0.37 untouched).",
+  "protocol": {
+    "hardware_preferred": "8xRTX5080 secure ($1.76/h, ~45 min -> ~$1.32) or 8xRTX3090 secure ($1.28/h, ~55 min -> ~$1.17)",
+    "corpus": "SONGS=1800, seed=2026 (full download before training)",
+    "seed": 48,
+    "bs": 6,
+    "lr": 0.0003,
+    "warmup": 440,
+    "screen_step": 1100,
+    "screen_rule": "Evaluate all 8 arms at step 1100 on 50-clip official musdb30 + 49-song diagnostic; keep any child within 0.25 dB of its matched live-GN continuation (49-song) to 4400 steps.",
+    "max_steps": 4400,
+    "eval_every": 1100,
+    "eval_post": "Score surviving finalists locally on all 3 prespecified windows (150 clips) seed-paired against their matched live-GN continuation."
+  },
+  "estimated_cost_usd": {
+    "race_8gpu_rtx5080": 1.32,
+    "race_8gpu_rtx3090": 1.17,
+    "confirm_15k_2gpu_followup_item10": "0.70 - 1.10"
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "race_1024_live_ctrl",
+      "family": "1024",
+      "role": "matched_control",
+      "seed": 48,
+      "parent_ckpt": "results/ablation/runs/r1_ctrl_s42/final_ema.pt",
+      "init_method": "resume_weights",
+      "custom_ms": 145.5,
+      "litert_ms": 296.9,
+      "cfg": {"dim_f": 1024, "dim_t": 336, "chs": [48, 96, 192, 384], "dconv_enc": ["full", "full", "full", "full"], "dconv_dec": ["full", "full", "full", "full"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 2, "keep_layers": [0, 2, 4], "bot_dim": 512, "t_hidden_scale": 4.0, "t_heads": 8}
+    },
+    {
+      "gpu": 1,
+      "name": "race_1024_gn_all",
+      "family": "1024",
+      "role": "full_gn_fold",
+      "seed": 48,
+      "parent_ckpt": "results/ablation/runs/r1_ctrl_s42/final_ema.pt",
+      "init_method": "calibrate_gn_fixed_20clips",
+      "custom_ms": 134.5,
+      "litert_ms": 192.2,
+      "cfg": {"dim_f": 1024, "dim_t": 336, "chs": [48, 96, 192, 384], "dconv_enc": ["gn_fixed", "gn_fixed", "gn_fixed", "gn_fixed"], "dconv_dec": ["gn_fixed", "gn_fixed", "gn_fixed", "gn_fixed"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 2, "keep_layers": [0, 2, 4], "bot_dim": 512, "t_hidden_scale": 4.0, "t_heads": 8}
+    },
+    {
+      "gpu": 2,
+      "name": "race_1024_gn_highres",
+      "family": "1024",
+      "role": "highres_only_gn_fold",
+      "seed": 48,
+      "parent_ckpt": "results/ablation/runs/r1_ctrl_s42/final_ema.pt",
+      "init_method": "calibrate_gn_fixed_L01_20clips",
+      "custom_ms": 141.9,
+      "litert_ms": 208.3,
+      "cfg": {"dim_f": 1024, "dim_t": 336, "chs": [48, 96, 192, 384], "dconv_enc": ["gn_fixed", "gn_fixed", "full", "full"], "dconv_dec": ["gn_fixed", "gn_fixed", "full", "full"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 2, "keep_layers": [0, 2, 4], "bot_dim": 512, "t_hidden_scale": 4.0, "t_heads": 8}
+    },
+    {
+      "gpu": 3,
+      "name": "race_1024_c3_256_D384",
+      "family": "1024",
+      "role": "best_custom_width_cut",
+      "seed": 48,
+      "parent_ckpt": "results/ablation/runs/r1_ctrl_s42/final_ema.pt",
+      "init_method": "importance_slice_from_parent",
+      "custom_ms": 121.9,
+      "litert_ms": 289.0,
+      "cfg": {"dim_f": 1024, "dim_t": 336, "chs": [48, 96, 192, 256], "dconv_enc": ["full", "full", "full", "full"], "dconv_dec": ["full", "full", "full", "full"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 2, "keep_layers": [0, 2, 4], "bot_dim": 384, "t_hidden_scale": 4.0, "t_heads": 6}
+    },
+    {
+      "gpu": 4,
+      "name": "race_1536_live_ctrl",
+      "family": "1536",
+      "role": "matched_control",
+      "seed": 48,
+      "parent_ckpt": "results/ablation/runs/r2_band_1536/final_ema.pt",
+      "init_method": "resume_weights",
+      "custom_ms": 212.9,
+      "litert_ms": 439.0,
+      "cfg": {"dim_f": 1536, "dim_t": 336, "chs": [48, 96, 192, 384], "dconv_enc": ["full", "full", "full", "full"], "dconv_dec": ["full", "full", "full", "full"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 2, "keep_layers": [0, 2, 4], "bot_dim": 512, "t_hidden_scale": 4.0, "t_heads": 8}
+    },
+    {
+      "gpu": 5,
+      "name": "race_1536_gn_all",
+      "family": "1536",
+      "role": "full_gn_fold",
+      "seed": 48,
+      "parent_ckpt": "results/ablation/runs/r2_band_1536/final_ema.pt",
+      "init_method": "calibrate_gn_fixed_20clips",
+      "custom_ms": 195.8,
+      "litert_ms": 281.8,
+      "cfg": {"dim_f": 1536, "dim_t": 336, "chs": [48, 96, 192, 384], "dconv_enc": ["gn_fixed", "gn_fixed", "gn_fixed", "gn_fixed"], "dconv_dec": ["gn_fixed", "gn_fixed", "gn_fixed", "gn_fixed"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 2, "keep_layers": [0, 2, 4], "bot_dim": 512, "t_hidden_scale": 4.0, "t_heads": 8}
+    },
+    {
+      "gpu": 6,
+      "name": "race_1536_gn_highres",
+      "family": "1536",
+      "role": "highres_only_gn_fold",
+      "seed": 48,
+      "parent_ckpt": "results/ablation/runs/r2_band_1536/final_ema.pt",
+      "init_method": "calibrate_gn_fixed_L01_20clips",
+      "custom_ms": 199.5,
+      "litert_ms": 312.1,
+      "cfg": {"dim_f": 1536, "dim_t": 336, "chs": [48, 96, 192, 384], "dconv_enc": ["gn_fixed", "gn_fixed", "full", "full"], "dconv_dec": ["gn_fixed", "gn_fixed", "full", "full"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 2, "keep_layers": [0, 2, 4], "bot_dim": 512, "t_hidden_scale": 4.0, "t_heads": 8}
+    },
+    {
+      "gpu": 7,
+      "name": "race_1536_c3_256_D384",
+      "family": "1536",
+      "role": "best_custom_width_cut",
+      "seed": 48,
+      "parent_ckpt": "results/ablation/runs/r2_band_1536/final_ema.pt",
+      "init_method": "importance_slice_from_parent",
+      "custom_ms": 177.6,
+      "litert_ms": 414.6,
+      "cfg": {"dim_f": 1536, "dim_t": 336, "chs": [48, 96, 192, 256], "dconv_enc": ["full", "full", "full", "full"], "dconv_dec": ["full", "full", "full", "full"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 2, "keep_layers": [0, 2, 4], "bot_dim": 384, "t_hidden_scale": 4.0, "t_heads": 6}
+    }
+  ]
+}

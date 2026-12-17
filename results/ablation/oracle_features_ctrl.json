@@ -80,6 +80,26 @@
       "arm_key": "pair_ffn2x_decbot2",
       "dim_f": 1024,
       "snr_struct_ctrl": 18.008
+    },
+    "{\"bot_dim\": 512, \"chs\": [48, 96, 192, 384], \"chs_dec\": null, \"chs_enc\": null, \"dconv_act\": \"gelu\", \"dconv_comp\": 8, \"dconv_dec\": [\"gn_fixed\", \"gn_fixed\", \"gn_fixed\", \"gn_fixed\"], \"dconv_enc\": [\"gn_fixed\", \"gn_fixed\", \"gn_fixed\", \"gn_fixed\"], \"dec_rw_k\": [3, 3, 3, 3], \"dim_f\": 768, \"dim_t\": 336, \"keep_layers\": [0, 2, 4], \"t_heads\": 8, \"t_hidden_scale\": 2.0, \"tpool\": 4}": {
+      "arm_key": "test_768_fast_gn",
+      "dim_f": 768,
+      "snr_struct_ctrl": 12.095
+    },
+    "{\"bot_dim\": 512, \"chs\": [48, 96, 192, 384], \"chs_dec\": null, \"chs_enc\": null, \"dconv_act\": \"gelu\", \"dconv_comp\": 8, \"dconv_dec\": [\"gn_fixed\", \"gn_fixed\", \"gn_fixed\", \"gn_fixed\"], \"dconv_enc\": [\"gn_fixed\", \"gn_fixed\", \"gn_fixed\", \"gn_fixed\"], \"dec_rw_k\": [3, 3, 3, 3], \"dim_f\": 1536, \"dim_t\": 336, \"keep_layers\": [0, 2, 4], \"t_heads\": 8, \"t_hidden_scale\": 4.0, \"tpool\": 2}": {
+      "arm_key": "test_1536_gn_fixed",
+      "dim_f": 1536,
+      "snr_struct_ctrl": 4.622
+    },
+    "{\"bot_dim\": 512, \"chs\": [48, 96, 192, 384], \"chs_dec\": null, \"chs_enc\": null, \"dconv_act\": \"gelu\", \"dconv_comp\": 8, \"dconv_dec\": [\"none\", \"none\", \"none\", \"none\"], \"dconv_enc\": [\"full\", \"full\", \"full\", \"full\"], \"dec_rw_k\": [3, 3, 3, 3], \"dim_f\": 1536, \"dim_t\": 336, \"keep_layers\": [0, 2, 4], \"t_heads\": 8, \"t_hidden_scale\": 4.0, \"tpool\": 2}": {
+      "arm_key": "test_1536_dec_none",
+      "dim_f": 1536,
+      "snr_struct_ctrl": 13.657
+    },
+    "{\"bot_dim\": 512, \"chs\": [48, 96, 192, 256], \"chs_dec\": null, \"chs_enc\": null, \"dconv_act\": \"gelu\", \"dconv_comp\": 8, \"dconv_dec\": [\"full\", \"full\", \"full\", \"full\"], \"dconv_enc\": [\"full\", \"full\", \"full\", \"full\"], \"dec_rw_k\": [3, 3, 3, 3], \"dim_f\": 1536, \"dim_t\": 336, \"keep_layers\": [0, 2, 4], \"t_heads\": 8, \"t_hidden_scale\": 4.0, \"tpool\": 2}": {
+      "arm_key": "test_1536_c3_256",
+      "dim_f": 1536,
+      "snr_struct_ctrl": 9.216
     }
   }
 }

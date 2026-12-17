@@ -46,3 +46,40 @@ Keep all 4 encoder and decoder DConvs; replace live DConv GroupNorm with calibra
 5. **`HTD_8k_ASR_GN`** (`dim_f=768`, calibrated `gn_fixed`, `tpool=4`, FFN `2x`, for 16 kHz ASR/lyrics): ~`8.4 dB` full-band, ~`95 ms` (`82×`) Custom / ~`155 ms` (`50×`) LiteRT.js.
 
 **Cost estimate:** Stage A trains the 3–4 live-GN bases for `15,000` steps in parallel on one `8×RTX5080` (`$1.76/h`, ~`2.0 h` = **`$3.50`**) or `8×RTX3090` (`$1.28/h`, ~`2.6 h` = **`$3.35`**); Stage B calibrates & fine-tunes the 4 `gn_fixed` models for `6,000` steps (~`0.85 h` = **`$1.50`**). **Total: `~$4.85–$5.00`** (this entire 3-round / 24-arm ablation cost `$4.19` of `$4.56`, `$0.37` remaining).
+
+---
+
+## Revisited ($0 Local Follow-up after `NEXT.md` Review)
+
+All 24 saved checkpoints were re-scored locally in fp32 on two prespecified extra 30 s windows per MUSDB18-HQ test track (`results/ablation/musdb30_extra_windows.tsv` -> `extra_windows_scores.jsonl`, 150 clips total), re-analyzed **seed-paired** (each arm against its exact same-seed control: R1->s42, R2->s44, R3->s46) and **song-clustered** (`results/ablation/analyze_v2.py` -> `analysis_v2.json`), and re-timed with **interleaved control brackets** (`speeds_interleaved.jsonl`). The official 50-clip headline above is preserved as-is; below is what changed.
+
+### 1. `PR_-_Happy_Daze` Is Teacher Synth-Leakage, Not a Silent Metric Blowup
+On `PR_-_Happy_Daze` (`VMR = -22.75 dB`, a 2 s chopped vocal loop under a dense synth mix), the **teacher `Voc_FT_litert` itself fails at `-8.86 dB`** (`est_rms=0.0380` vs `voc_rms=0.0142`, `corr_acc=+0.288`, `-13.4 dB` quiet-second leakage). HTDemucs-initialized students start clean (`~+3 dB`) and tip stochastically into imitating `Voc_FT`'s synth leakage (`r2_ctrl_s44` stays `+2.89 dB`, `leak_q=-41.4 dB`; `r3_ctrl_s47` tips to `-6.64 dB`; `r3_ffn2x_s46` hits `-8.23 dB`). By contrast, on #2 quietest `PR_-_Oh_No` (`-16.75 dB` VMR), `Voc_FT` is clean (`+3.45 dB`) and controls cluster tightly (`+4.34` to `+4.67 dB`, `leak_q=-44.7 dB`). Removing `PR_-_Happy_Daze` as a diagnostic collapses 6-control SD from `0.068` to **`0.014 dB`** (`3win_49`) and same-seed paired SD from `0.048` to **`0.010 dB`**.
+
+### 2. What Changed Under Seed-Paired, Song-Clustered 3-Window Analysis
+- **On all 50 songs (`3win_50_clustered`, 150 clips, same-seed paired SD `0.048 dB`):** 5 verdicts flipped from `Couldn't tell` to definitive calls: **`fullband_2048` `GAINS`** (`-0.15 [-0.30, -0.00]`), and **`dec_no_bot2`** (`+0.14 [+0.00, +0.28]`), **`pair_tp4_decbot2`** (`+0.19 [+0.05, +0.33]`), **`gn_fixed`** (`+0.19 [+0.06, +0.32]`), and **`enc_d1`** (`+0.26 [+0.12, +0.39]`) all flip to **`COSTS`** (on `official_w0_50` alone, `gn_fixed` and `enc_d1` flip to `COSTS`).
+- **On the 49 clean songs (`3win_49_clustered`, 147 clips, same-seed paired SD `0.010 dB`):**
+  - **`ffn2x` (`+0.015 [-0.009, +0.038]`) and `tpool4` (`+0.049 [+0.020, +0.079]`) flip to `FREE`** (<0.10 dB at 95% CI on `w0_49`, `new2win_49`, and `3win_49`)! 91% of `ffn2x`'s apparent 50-song loss came from `PR_-_Happy_Daze` alone.
+  - **`band_1536` (`-0.177 [-0.245, -0.110]`) and `fullband_2048` (`-0.184 [-0.260, -0.108]`) both flip to `GAINS`** and are indistinguishable (`0.007 dB` apart) — park 2048 vs 1536. **`tpool1`** (`-0.025 [-0.051, -0.000]`) confirms `tpool=2` costs only `0.025 dB`.
+  - **`gn_fixed`** costs **`+0.195 [+0.135, +0.256]`** (not `+0.12 dB`; `r2_gn_fixed` stayed clean on `PR_-_Happy_Daze`, masking `0.07 dB` of its true 49-song cost). `dec_no_bot2` (`+0.085`), `dec_no_top2` (`+0.256`), `enc_d1` (`+0.269`), `band_768` (`+0.356`), `dec_none` (`+0.387`) all **`COSTS`**.
+  - **Additivity correction:** The earlier "sub-additivity" of Round 3 pairs was **100% a `PR_-_Happy_Daze` floor-saturation artifact** (hitting `-8 dB` once instead of twice). On the 49 clean songs (`3win_49`), all 3 pairs are **additive to slightly super-additive (+0.01–0.02 dB)**: `pair_tp4_ffn2x` `+0.072` vs sum `+0.064`; `pair_tp4_decbot2` `+0.152` vs `+0.134`; `pair_ffn2x_decbot2` `+0.117` vs `+0.099` (exact s46 sum `+0.103`).
+
+### 3. Oracle Bug Fix & Blind Comparison (`oracle_blind_eval.json`)
+Fixed `htd/ablation_oracle_r2.py` to score any non-1024 structural cut against its own same-K trained parent streaming 1 clip at a time (verified: `1536+gn_fixed -> 4.62 dB`, `1536+dec_none -> 13.66 dB`, `1536+c3=256 -> 9.22 dB`, `768+fast_gn -> 12.10 dB`, peak RSS `1.7 GB`). In blind round & 6-family holdouts, neither `logsnr` nor `gn_aware` beat `oracle_v1_powerlaw`, so both were discarded. Simple baselines beat the oracle whenever data exists: `last_observed_delta` wins repeats (`0.010` vs `0.046 dB` on `3win_49`); on clean 49-song pairs, `additive` (`0.0173`) and `oracle_v1` (`0.0171`) tie (while `worse_component` wins on noisy 50-song pairs, `0.018` vs `0.034`); and on held-out families, **`early_delta_1100` wins** (`MAE 0.085, Spearman 0.864` vs oracle `0.103, 0.667` on `3win_49`). Keep the oracle strictly as a `$0` triage filter.
+
+### 4. Interleaved-Control Vega 8 Speeds (`speeds_interleaved.jsonl`, 3 passes)
+Tight `ctrl -> cand -> ctrl` bracketing eliminated APU drift (Custom baseline `145.5 ms` `53.5×`, LiteRT.js baseline `296.9 ms` `26.2×`, ratio spread `±1–2%`) and exposed sharp engine divergence:
+
+| Shape | Custom WebGPU norm (saved) | LiteRT.js WebGPU norm (saved) | Takeaway |
+|---|---:|---:|---|
+| `tpool4` / `ffn2x` | `122.7 ms (+15.6%)` / `135.6 (+6.8%)` | `276.1 ms (+7.0%)` / `287.9 (+3.0%)` | Both **FREE** on 49 songs; `tp4+ffn2x` = **`116.3 ms (+20.1%)`** Custom! |
+| `dec_no_bot2` | `138.7 ms (+4.7%)` | `282.5 ms (+4.8%)` | Poor trade (`+0.085 dB` for `<5%` speed); drop it. |
+| `gn_fixed` / `gn_highres` (L0–1) | `134.5 (+7.6%)` / `141.9 (+2.5%)` | **`192.2 (+35.3%)` / `208.3 (+29.9%)`** | `gn_highres` gets **85%** of LiteRT's GN gain while keeping live L2–3 GN! |
+| `tp4_ffn2x_gn` (1024) | `110.4 ms (+24.1%, 70.4×)` | **`171.1 ms (+42.4%, 45.5×)`** | Best 11k fast combo across both engines. |
+| `1536` live / `gn_highres` / `gn_all` | `212.9` / `199.5` / `195.8 ms` | `439.0` / **`312.1` / `281.8 ms`** | `1536_gn_all` beats live 1024 (`296.9 ms`) in LiteRT.js! |
+| `1536_tp4_ffn2x_gn` / `768_tp4_ffn2x_gn` | `151.7 ms (51.3×)` / `87.5 ms (88.9×)` | `244.1 ms (31.9×)` / `131.6 ms (59.1×)` | Strong 16k fast & 8k ASR targets. |
+| `c3_256_D384` (1024 / 1536) | **`121.9 (+16.2%)` / `177.6 (-16.6% vs 1536)`** | `289.0 (+2.7%)` / `414.6 (-5.6% vs 1536)` | Best width cut for **Custom** engine (negligible on LiteRT.js). |
+| `1024_c0_32` / `1024_dec1x1_L01` | `135.5 (+6.9%)` / `133.1 (+8.5%)` | `262.2 (+11.7%)` / `288.6 (+2.8%)` | `c0_32` helps LiteRT; `dec1x1_L01` helps Custom only. |
+
+### 5. Ready-to-Launch GPU Race Plan (`results/ablation/plan_race.json` — NOT Launched)
+Fork saved `r1_ctrl_s42` (1024) and `r2_band_1536` (1536) parents on one 8-GPU pod (`seed=48`, matched `bs=6`, `SONGS=1800`, 4 arms/band): **live-GN continuation**, **full `gn_fixed`**, **high-res-only `gn_highres` (L0–1)**, and **`c3=256 / D384`** (best locally timed Custom-engine width cut). Screen all 8 at `1,100` steps (~13 min), finish credible arms (`<=0.25 dB` behind live continuation on 49 songs) to `4,400` steps (~25 min more), then score finalists locally on all 3 prespecified windows. **Estimated cost:** **`$1.17`** on `8×RTX3090` (`$1.28/h`, ~55 min) or **`$1.32`** on `8×RTX5080` (`$1.76/h`, ~45 min), followed by a preregistered `15k`-step 2-GPU confirmation (`~$0.70–$1.10`). Current Lium balance `$0.37` left untouched.

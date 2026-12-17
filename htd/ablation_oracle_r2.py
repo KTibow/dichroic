@@ -38,6 +38,12 @@ ABL = os.path.join(ROOT, "results", "ablation")
 PLAN_R2 = os.path.join(ABL, "plan_r2.json")
 R1_ANALYSIS = os.path.join(ABL, "analysis_r1.json")
 R1_CTRL_PT = os.path.join(ABL, "runs", "r1_ctrl_s42", "final_ema.pt")
+PARENT_PTS = {
+    768: os.path.join(ABL, "runs", "r2_band_768", "final_ema.pt"),
+    1024: os.path.join(ABL, "runs", "r1_ctrl_s42", "final_ema.pt"),
+    1536: os.path.join(ABL, "runs", "r2_band_1536", "final_ema.pt"),
+    2048: os.path.join(ABL, "runs", "r1_fullband_2048", "final_ema.pt"),
+}
 FEAT_OUT = os.path.join(ABL, "oracle_features_ctrl.json")
 FIT_OUT = os.path.join(ABL, "oracle_fit_r1.json")
 PRED_OUT = os.path.join(ABL, "predictions.jsonl")
@@ -64,95 +70,129 @@ def score_1by1(student: SpectralHTDemucsVoc, t_score_wavs: list[torch.Tensor], s
     return round(10.0 * math.log10(sig_w / (err_w + 1e-12)), 3)
 
 
-def compute_ctrl_features(configs: list[tuple[str, dict]]) -> dict:
+def is_pure_band_parent(c: dict) -> bool:
+    """True iff config has identical structure to the trained full-DConv tpool=2 FFN4x parent at its dim_f."""
+    base = make_ctrl(dim_f=c["dim_f"]).to_dict()
+    return c == base
+
+
+def compute_ctrl_features(configs: list[tuple[str, dict]], force_recompute_non1024: bool = False) -> dict:
+    """Compute same-K trained-parent structural SNR for ANY config (768/1024/1536/2048), streaming 1 clip at a time.
+
+    Fixes the bug where non-1024 configs with structural cuts (e.g. 1536 + gn_fixed or 1536 + c3=256)
+    were erroneously assigned snr_struct = 99.0. Now only true pure-band parents get 99.0; any cut at
+    dim_f != 1024 is LS-refit and scored against its own same-K trained parent (PARENT_PTS[K]).
+    """
     db = json.load(open(FEAT_OUT)) if os.path.exists(FEAT_OUT) else {"band_energy": dict(BAND_ENERGY_2048), "configs": {}}
     ck_key = lambda c: json.dumps(c, sort_keys=True)
-    need = [(n, c) for n, c in configs if ck_key(c) not in db["configs"]]
+    need = []
+    for n, c in configs:
+        k = ck_key(c)
+        if k not in db["configs"]:
+            need.append((n, c))
+        elif force_recompute_non1024 and c["dim_f"] != 1024 and not is_pure_band_parent(c):
+            need.append((n, c))
     if not need:
         return db
 
-    # Separate pure band changes (dim_f != 1024, identical structure) from K=1024 structural cuts
-    need_1024 = []
+    # Group needed configs by dim_f so we load at most ONE same-K trained parent at a time (<1.5 GB RSS)
+    by_k: dict[int, list[tuple[str, dict]]] = {}
     for n, c in need:
-        if c["dim_f"] != 1024:
+        if is_pure_band_parent(c):
             db["configs"][ck_key(c)] = {"arm_key": n, "dim_f": c["dim_f"], "snr_struct_ctrl": 99.0}
-            print(f"  [CTRL-ORACLE] {n:20s} dim_f={c['dim_f']} (pure band) snr=99.0", flush=True)
+            print(f"  [CTRL-ORACLE] {n:24s} dim_f={c['dim_f']} (exact same-K parent) snr=99.0", flush=True)
         else:
-            need_1024.append((n, c))
+            by_k.setdefault(int(c["dim_f"]), []).append((n, c))
 
-    if need_1024:
-        clips = sorted(glob.glob(os.path.join(CLIPS_DIR, "clip_*.npy")))
-        win = torch.hann_window(4096, periodic=True)
-        # Only 2 calib clips & 8 score clips at K=1024 (half the size of 2048!) -> very low RAM
-        calib_wavs = torch.stack([torch.from_numpy(np.load(p)) for p in clips[:2]], dim=0)
+    clips = sorted(glob.glob(os.path.join(CLIPS_DIR, "clip_*.npy")))
+    win = torch.hann_window(4096, periodic=True)
+
+    for K, group in sorted(by_k.items()):
+        assert K in PARENT_PTS and os.path.exists(PARENT_PTS[K]), f"Missing trained same-K parent for dim_f={K}"
+        # Stream 1 calib clip for K>=1536 (keeps peak RSS < 1.8 GB) or 2 calib clips for K<=1024
+        n_cal = 1 if K >= 1536 else 2
+        calib_wavs = torch.stack([torch.from_numpy(np.load(p)) for p in clips[:n_cal]], dim=0)
         L = calib_wavs.shape[-1]
-        calib_1024 = wav_to_spec(calib_wavs, 1024, win)
+        calib_k = wav_to_spec(calib_wavs, K, win)
         del calib_wavs
-        score_wavs = torch.stack([torch.from_numpy(np.load(p)) for p in clips[8:16]], dim=0)
-        score_1024 = wav_to_spec(score_wavs, 1024, win)
-        del score_wavs
         gc.collect()
 
-        ck_c = torch.load(R1_CTRL_PT, map_location="cpu", weights_only=False)
-        t_ctrl = SpectralHTDemucsVoc(HtdConfig.from_dict(ck_c["cfg"])).eval()
-        t_ctrl.load_state_dict(ck_c["ema"], strict=True)
-        del ck_c
+        ck_p = torch.load(PARENT_PTS[K], map_location="cpu", weights_only=False)
+        t_par = SpectralHTDemucsVoc(HtdConfig.from_dict(ck_p["cfg"])).eval()
+        t_par.load_state_dict(ck_p["ema"], strict=True)
+        del ck_p
         gc.collect()
 
-        # Channel/FFN energies on 2 calib clips
-        enc_e = [torch.zeros(c) for c in t_ctrl.chs]
-        bot_e = torch.zeros(t_ctrl.bot_dim)
-        ffn_e = [torch.zeros(2048) for _ in t_ctrl.keep_layers]
+        # Channel/FFN energies on calib_k
+        enc_e = [torch.zeros(c) for c in t_par.chs]
+        bot_e = torch.zeros(t_par.bot_dim)
+        ffn_e = [torch.zeros(2048) for _ in t_par.keep_layers]
         with torch.no_grad():
-            x = calib_1024
-            xd = x * (1.0 / 64.0)
+            xd = calib_k * (1.0 / 64.0)
             mx = xd.mean(dim=(1, 2, 3), keepdim=True)
             sx = torch.sqrt((xd - mx).pow(2).mean(dim=(1, 2, 3), keepdim=True) + 1e-12)
             h = (xd - mx) / (sx + 1e-5)
-            for idx_e, enc in enumerate(t_ctrl.encoder):
+            for idx_e, enc in enumerate(t_par.encoder):
                 h = enc(h)
                 if idx_e == 0:
-                    h = h + t_ctrl.freq_emb
+                    h = h + t_par.freq_emb
                 enc_e[idx_e] += h.pow(2).mean(dim=(0, 2, 3))
             Bb, Cb, Fr, Tb = h.shape
-            Tp = Tb // 2
-            hd = h.reshape(Bb * Cb * Fr, Tp, 2).mean(-1).reshape(Bb, Cb, Fr, Tp)
-            tok = t_ctrl.norm_in(t_ctrl.up_proj(hd.permute(0, 3, 2, 1).reshape(Bb, Tp * Fr, Cb))) + t_ctrl.pe2
-            for li, layer in enumerate(t_ctrl.bot_layers):
+            Tp = Tb // t_par.tpool
+            hd = h.reshape(Bb * Cb * Fr, Tp, t_par.tpool).mean(-1).reshape(Bb, Cb, Fr, Tp) if t_par.tpool > 1 else h
+            tok = t_par.norm_in(t_par.up_proj(hd.permute(0, 3, 2, 1).reshape(Bb, Tp * Fr, Cb))) + t_par.pe2
+            for li, layer in enumerate(t_par.bot_layers):
                 bot_e += tok.pow(2).mean(dim=(0, 1))
                 ffn_e[li] += F.gelu(layer.linear1(layer.norm2(tok))).pow(2).mean(dim=(0, 1))
                 tok = layer(tok)
             bot_e += tok.pow(2).mean(dim=(0, 1))
-            del x, xd, h, hd, tok
+            del xd, h, hd, tok
 
-            # Precompute teacher target wavs 1 clip at a time
-            t_score_wavs = []
-            for i in range(score_1024.shape[0]):
-                yt = t_ctrl.core(score_1024[i : i + 1])
+        # Precompute teacher target wavs streaming 1 clip at a time (8 score clips, NO full score_specs tensor!)
+        t_score_wavs = []
+        score_paths = clips[8:16]
+        with torch.no_grad():
+            for p in score_paths:
+                w1 = torch.from_numpy(np.load(p)).unsqueeze(0)
+                s1 = wav_to_spec(w1, K, win)
+                yt = t_par.core(s1)
                 t_score_wavs.append(spec_to_wav(yt, L, win)[..., 4096:-4096].clone())
-                del yt
+                del w1, s1, yt
+        gc.collect()
 
-        cache_ctrl = {
+        cache_k = {
             "L": L,
             "enc_energy": enc_e,
-            "bot_energy": bot_e / 4.0,
+            "bot_energy": bot_e / (len(t_par.keep_layers) + 1),
             "ffn_energy": ffn_e,
         }
-        tc = precompute_teacher_calib(t_ctrl, calib_1024)
-        print(f"  [MEM] after teacher calib: peak RSS={rss_mb():.0f} MB", flush=True)
+        tc = precompute_teacher_calib(t_par, calib_k)
+        print(f"  [MEM K={K}] after teacher calib (n_cal={n_cal}): peak RSS={rss_mb():.0f} MB", flush=True)
 
-        for n, c in need_1024:
+        for n, c in group:
             cfg = HtdConfig.from_dict(c)
-            idx = select_indices(t_ctrl, cfg, cache_ctrl)
-            student = init_student_sliced(t_ctrl, cfg, idx)
-            ls_refit_student(t_ctrl, student, calib_1024, idx, t_calib=tc, alpha=0.05)
-            snr = score_1by1(student, t_score_wavs, score_1024, L)
+            idx = select_indices(t_par, cfg, cache_k)
+            student = init_student_sliced(t_par, cfg, idx)
+            ls_refit_student(t_par, student, calib_k, idx, t_calib=tc, alpha=0.05)
+            # Score streaming 1 clip at a time!
+            sig_w, err_w = 0.0, 0.0
+            with torch.no_grad():
+                for i, p in enumerate(score_paths):
+                    w1 = torch.from_numpy(np.load(p)).unsqueeze(0)
+                    s1 = wav_to_spec(w1, K, win)
+                    ys = student.core(s1)
+                    yw = spec_to_wav(ys, L, win)[..., 4096:-4096]
+                    tw = t_score_wavs[i]
+                    sig_w += float(tw.pow(2).sum())
+                    err_w += float((tw - yw).pow(2).sum())
+                    del w1, s1, ys, yw
+            snr = round(10.0 * math.log10(sig_w / (err_w + 1e-12)), 3)
             db["configs"][ck_key(c)] = {"arm_key": n, "dim_f": cfg.dim_f, "snr_struct_ctrl": snr}
-            print(f"  [CTRL-ORACLE] {n:20s} snr={snr:7.3f} dB (peak RSS={rss_mb():.0f} MB)", flush=True)
+            print(f"  [CTRL-ORACLE K={K}] {n:24s} snr={snr:7.3f} dB (peak RSS={rss_mb():.0f} MB)", flush=True)
             del student, idx
             gc.collect()
 
-        del t_ctrl, tc, t_score_wavs, calib_1024, score_1024
+        del t_par, tc, t_score_wavs, calib_k
         gc.collect()
 
     json.dump(db, open(FEAT_OUT, "w"), indent=2)

@@ -127,3 +127,57 @@ Node: `gentle-matrix-cf` (8×RTX5080 secure, `$1.76/h`), `--ttl 52m --budget 1.5
 - Standout finding: properly calibrated `gn_fixed` saves `+162 ms` (`+41%`, `231 ms`) in LiteRT.js and `+22 ms` (`139 ms`) in Custom WebGPU — beating `dec_none` (`255 ms` / `140 ms`) on BOTH engines at a third of the quality cost (`+0.12` vs `+0.37 dB`).
 - Finalized `results/ablation/analyze.py`, `results/ablation/analysis.json`, and one-page `results/ablation/README.md`.
 - Verified `lium ps` has 0 active pods (`$0.3712` remaining balance).
+
+---
+
+## Post-Review Follow-up ($0 Local Work, 2026-12-16)
+
+### 2026-12-16 20:43 — Task 1: `PR_-_Happy_Daze` Diagnostic
+- Inspected VMR across all 50 `musdb30` clips: `PR_-_Happy_Daze` (`95..125s`) is an extreme outlier at `VMR = -22.75 dB` (`mix_rms=0.1945, voc_rms=0.01417, voc_peak=0.1265`; repetitive 2-second vocal loop `0.020 / 0.002` rms every other second). Next quietest is `PR_-_Oh_No` (`-16.75 dB`), then `Motor_Tapes_-_Shore` (`-10.26 dB`).
+- **Root cause (not a silent-reference blowup, and not generic quiet-vocal failure):**
+  - On `PR_-_Happy_Daze`, the **teacher `Voc_FT_litert` itself fails at `-8.86 dB`** (`est_rms=0.0380` vs `voc_rms=0.0142`, `corr_v=+0.094`, `corr_acc=+0.288`, `60.2%` of error energy in quiet-vocal seconds, quiet leakage `-13.4 dB`) — it leaks a vocal-like synth from the accompaniment.
+  - Pretrained HTDemucs starts clean; during 4,400-step distillation toward `Voc_FT`, students tip stochastically toward `Voc_FT`'s synth-leakage mode: `r2_ctrl_s44` stays clean (`+2.89 dB`, `corr_v=+0.697, corr_acc=+0.043, leak_q=-41.4 dB`), `r3_ctrl_s46` tips slightly (`-0.72 dB`), `r1_ctrl_s42` partway (`-2.55 dB`), `r3_ctrl_s47` heavily (`-6.64 dB`, `corr_acc=+0.191`), and `r3_ffn2x_s46` nearly matches the teacher (`-8.23 dB`, `est_rms=0.0375, corr_acc=+0.220`).
+  - By contrast, on `PR_-_Oh_No` (`-16.75 dB` VMR), `Voc_FT` is clean (`+3.45 dB`, `leak_q=-44.2 dB`) and controls score tightly (`+4.34` to `+4.67 dB`, `corr_acc=-0.002`, `leak_q=-44.7 dB`).
+  - On the other 49 `musdb30` clips (`mean49`), all 6 controls land tightly between `8.9673` and `9.0050 dB` (`SD = 0.015 dB` vs `0.068 dB` on 50 clips!). We keep the official 50-clip headline score untouched and report `PR_-_Happy_Daze` and quiet-vocal leakage separately.
+
+### 2026-12-16 20:44 — Task 2 Prespecified Window Rule (Written Before Scoring)
+- For each of the 50 MUSDB18-HQ test tracks (`data/musdb/<track>/`), compute 1s vocal activity `act[t] = (e[t] > 1e-3 * e.max())` and 30s active-second count `c[s] = sum(act[s:s+30])` (identical to `eval/make_sets.py`), with `s0` being the official `musdb30` start second (`eval/musdb30.tsv`).
+- **Window A (`win_a`):** among all 30s windows `[s, s+30]` non-overlapping with `s0` (`|s - s0| >= 30`), maximize `c[s]` (tie-break: highest 30s vocal RMS, then earliest `s`). Fallback if track `< 60s`: maximize `c[s]` with `|s - s0| >= 15`.
+- **Window B (`win_b`):** among all 30s windows `[s, s+30]` non-overlapping with both `s0` and `win_a` (`|s - s0| >= 30` and `|s - s_a| >= 30`), maximize `c[s]` (same tie-break). Fallback if no non-overlapping window exists: relax min separation to `15s`, then `5s`.
+- Manifest saved to `results/ablation/musdb30_extra_windows.tsv` before scoring any model.
+- Updated prespecified rule before scoring to require `c[s] >= min(5, max(c))` active vocal seconds (preventing pure-silence instrumental intros on `PR_-_Happy_Daze` and `Skelpolu_-_Resurrection`) before relaxing separation (`30s -> 15s -> 10s -> 5s`). Final manifest `results/ablation/musdb30_extra_windows.tsv`: 47/50 tracks strictly non-overlapping (`>=30s`) on both extra windows; 3 tracks (`PR_-_Happy_Daze`, `PR_-_Oh_No`, `Skelpolu_-_Resurrection`) use `>=15s` separation on `win_b` so every window has real singing (`act >= 12`). Launching streaming 24-model fp32 ORT CPU scorer (`ablation_score_extra_windows.py`, 4 threads, one model & one clip at a time).
+
+### 2026-12-16 00:32 (Dec 17 UTC 08:32) — Task 2 & Task 3 Complete: 24-Model 3-Window Scoring + Seed-Paired Song-Clustered Analysis
+- Scored all 24 saved models on both prespecified extra windows (`win_a`, `win_b`, 2,400 clips total) in `226.6 min` (`peak RSS = 2954 MB` on `r1_fullband_2048`), saved to `results/ablation/extra_windows_scores.jsonl`.
+- Re-analyzed seed-paired (each arm paired with its exact same-seed control: R1->s42, R2->s44, R3->s46) and song-clustered across 50 songs (`results/ablation/analyze_v2.py` -> `analysis_v2.json`).
+- **Headline 50-song (`3win_50_clustered`, 150 clips, same-seed paired SD `0.0483 dB`, `df=4`) verdict changes vs original `analysis.json`:**
+  - `fullband_2048`: `COULDNT_TELL -> GAINS` (`-0.149 [-0.297, -0.001]`)
+  - `dec_no_bot2`: `COULDNT_TELL -> COSTS` (`+0.141 [+0.003, +0.279]`)
+  - `pair_tp4_decbot2`: `COULDNT_TELL -> COSTS` (`+0.187 [+0.046, +0.327]`)
+  - `gn_fixed`: `COULDNT_TELL -> COSTS` (`+0.189 [+0.057, +0.321]`; also flips to `COSTS` on `official_w0_50`: `+0.182 [+0.041, +0.322]`)
+  - `enc_d1`: `COULDNT_TELL -> COSTS` (`+0.255 [+0.122, +0.388]`; also flips to `COSTS` on `official_w0_50`: `+0.279 [+0.108, +0.450]`)
+- **49-song diagnostic (`3win_49_clustered`, excluding `PR_-_Happy_Daze`, 147 clips):**
+  - Same-seed paired SD collapses from `0.0483` to **`0.0099 dB`** (control 6-seed SD = `0.0143 dB`!).
+  - **`ffn2x` (`+0.015 [-0.009, +0.038]`) and `tpool4` (`+0.049 [+0.020, +0.079]`) are FREE (<0.10 dB at 95% CI)** on all 3 views (`w0_49`, `new2win_49`, `3win_49`)!
+  - `fullband_2048` (`-0.184`) and `band_1536` (`-0.177`) both `GAINS` and are indistinguishable (`0.007 dB` apart).
+  - `tpool1` (`-0.025 [-0.051, -0.000]`) confirms `tpool=2` costs only `0.025 dB`.
+  - `dec_no_bot2` (`+0.085`), `gn_fixed` (`+0.195`), `dec_no_top2` (`+0.256`), `enc_d1` (`+0.269`), `band_768` (`+0.356`), `dec_none` (`+0.387`) all `COSTS`.
+  - **CRITICAL CORRECTION ON ADDITIVITY:** The apparent "sub-additivity" of Round 3 pairs was 100% caused by `PR_-_Happy_Daze`'s `-8 dB` teacher floor saturating once rather than twice! On the 49 non-outlier songs (`3win_49_clustered`), all 3 pairs are **additive to slightly super-additive (+0.01–0.02 dB)**: `pair_tp4_ffn2x` `+0.072` vs sum `+0.064`; `pair_tp4_decbot2` `+0.152` vs sum `+0.134`; `pair_ffn2x_decbot2` `+0.117` vs sum `+0.099` (exact s46 sum `+0.103`).
+- Next: run Task 4 (`htd/ablation_oracle_blind.py`) to verify the non-1024 bug fix and blind-compare oracle variants vs all 4 simple baselines.
+
+### 2026-12-17 00:35 (UTC 08:35) — Task 4 Complete: Non-1024 Oracle Bug Fix + Blind Holdout Comparison
+- Fixed `htd/ablation_oracle_r2.py` so non-1024 configs with structural cuts are LS-refit and scored against their own same-K trained parent (`PARENT_PTS[K]`, streaming 1 clip at a time, peak RSS `1716 MB`) rather than erroneously receiving `snr_struct = 99.0`. Verified: `1536 + gn_fixed -> 4.62 dB`, `1536 + dec_none -> 13.66 dB`, `1536 + c3=256 -> 9.22 dB`, `768 + gn_fixed + tp4 + ffn2x -> 12.10 dB`.
+- Blind comparison (`htd/ablation_oracle_blind.py` -> `results/ablation/oracle_blind_eval.json`) holding out whole rounds (R2, R3) and all 6 architectural families (LOFO):
+  - Neither `oracle_v2_logsnr` nor `oracle_v3_gn_aware` beat `oracle_v1_powerlaw` overall (LOFO MAE on `3win_50`: `v1=0.097, v2=0.107, v3=0.108`; on `3win_49`: `v1=0.103, v2=0.103, v3=0.103`) -> **rejected both variants; kept only the non-1024 bug fix**.
+  - Simple baselines beat the oracle in every regime where prior measurements or cheap checkpoints exist:
+    - Repeats (`R3_repeats`): `last_observed_delta` wins (`0.010` vs `0.046 dB` MAE on `3win_49`; `0.059` vs `0.066` on `3win_50`).
+    - Pairs (`R3_pairs`): on 50 songs (`PR_-_Happy_Daze` saturation), `worse_component` wins (`0.018` vs oracle `0.034` vs additive `0.178`); on 49 clean songs (`3win_49`), `additive` (`0.0173`, Spearman `1.0`) and `oracle_v1` (`0.0171`, Spearman `1.0`) tie and beat `worse_component` (`0.045`).
+    - Held-out families (LOFO across all 14 arms): `early_delta_1100` wins (`MAE 0.085, RMSE 0.108, Spearman 0.864` vs `oracle_v1` `MAE 0.103, RMSE 0.145, Spearman 0.667` on `3win_49`; `RMSE 0.126, Spearman 0.855` vs `0.157, 0.522` on `3win_50`).
+  - Conclusion: keep `oracle_v1` (with the non-1024 fix) strictly as a $0 triage filter; use `additive` on clean 49-song combinations, `last_observed_delta` on repeats, and `1.1k` early checkpoints for screening.
+- Next: Task 5 — launch interleaved-control Vega 8 speed benchmarks (`htd/ablation_bench_v2.py`) for borderline shapes, `gn_fixed × band`, `tpool × FFN`, and `width × kernel tiling` combos on Custom WebGPU + LiteRT.js WebGPU.
+
+### 2026-12-17 01:00 (UTC 09:00) — Task 5 & Task 6 Complete: Interleaved Speeds, Revisited README, Ready GPU Race Plan
+- Completed 3-pass interleaved-control (`ctrl -> cand -> ctrl`) Vega 8 speed benchmarks (`htd/ablation_bench_v2.py` -> `results/ablation/speeds_interleaved.jsonl`, 34 records across 17 shapes × 2 WebGPU engines; Custom baseline `145.5 ms`, LiteRT.js baseline `296.9 ms`, ratio spread `±1–2%`).
+  - Custom engine winners: `tpool4` `+15.6%`, `tp4_ffn2x` `+20.1%`, `c3_256_D384` `+16.2%` (at 1024) / `+16.6%` (at 1536); `gn_fixed` adds only `+7.6%` (1024) / `+8.0%` (1536).
+  - LiteRT.js winners: `gn_fixed` `+35.3%` (`192.2 ms`), `gn_highres` (L0–1 only) `+29.9%` (`208.3 ms`, capturing 85% of full GN fold gain while preserving live L2–3 GN!), `1536_gn_all` (`281.8 ms`, faster than live 1024!), `tp4_ffn2x_gn` (`171.1 ms`, `+42.4%`), `c0_32` (`+11.7%`).
+- Appended "Revisited" section to `results/ablation/README.md` and wrote ready-to-launch (not launched) GPU race plan `results/ablation/plan_race.json` (`~$1.17–$1.32` for the 8-GPU screen+finish race; Lium balance `$0.37` untouched).
