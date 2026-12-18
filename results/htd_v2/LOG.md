@@ -72,3 +72,32 @@ Initial Lium balance: `$10.3712` (0 active pods; spend down to ~$0.30, never top
      - GPU 6: `HTD_11k_Full_s43` (1024, live-GN, tp2, FFN 4x, seed 43, `lr=3e-4`) — 2nd 15k seed for `HTD_11k_Full`
      - GPU 7: `HTD_16k_Full_lr2e4` (1536, live-GN, tp2, FFN 4x, seed 42, `lr=2e-4`) — same-seed LR comparison at 15k steps
      - Bonus (0 extra pod time): score Meta `htdemucs` (`955717e8`) on GPU 3 after `HTD_8k_ASR_Base` finishes, across all 3 windows (`musdb30`, `win_a`, `win_b`).
+
+### 2026-12-17 20:40 — Stage 2A Pod Rented & Launched
+- Pre-stage balance: `$8.8369`. Pre-training predictions committed to `results/htd_v2/predictions.jsonl` (`0c89b04`) before renting.
+- Rented `zesty-raven-44` (`8×RTX3090`, secure, Japan, `$1.28/h`) as pod `cosmic-fox-d5` (`htd-v2-s2a`), server-side TTL `210m` (`2026-12-18 08:09 UTC`) & budget `$4.50` confirmed via `lium schedules list`.
+- Launched 8 live-GN base runs (`15,000` steps, `bs=6`, `warmup=800`, `eval_every=3000`, `SONGS=1800` seed 2026, final 3-window fp32 eval) with incremental per-arm weight pulling.
+
+### 2026-12-17 23:37 — Stage 2A Complete, Meta HTDemucs Scored, & Pod Terminated
+- All 8 Stage 2A 15,000-step live-GN bases finished and copied off safely in `170.2 min` on `cosmic-fox-d5`.
+- Scored Meta's official dual-branch `htdemucs` (`955717e8`, `segment=7.8s`, no overlap matching `eval/evaluate.py`) on GPU 0 across all 3 prespecified windows (`results/htd_v2/htdemucs_eval.json`):
+  - `HTDemucs`: `w0_50 = 9.2047 dB`, `w0_49 = 9.3588 dB` (`PR_-_Happy_Daze = +1.65`), `3win_50 = 8.9691 dB`, `3win_49 = 9.1156 dB`.
+- Terminated `cosmic-fox-d5` immediately (`3.0h` @ `$1.28/h` ≈ `$3.79`). Confirmed `lium ps` empty; post-Stage-2A balance: **`$5.0625`**.
+- **Stage 2A 15,000-Step Live-GN Results (fp32, all 3 windows):**
+  - `HTD_16k_Full` (s42, `3e-4`): `w0_50 = 9.1089`, `w0_49 = 9.2378`, `3win_50 = 8.9338`, `3win_49 = 9.0646` (Happy Daze clean: `+2.79 / +1.47 / +3.31`). Within `0.035 dB` (`3win_50`) / `0.051 dB` (`3win_49`) of dual-branch Meta `HTDemucs`!
+  - `HTD_16k_Full_s43` (s43, `3e-4`): `w0_50 = 8.9838`, `w0_49 = 9.2666`, `3win_50 = 8.7853`, `3win_49 = 9.0772` (Happy Daze tipped: `-4.87 / -7.58 / -4.09`).
+  - `HTD_16k_Full_lr2e4` (s42, `2e-4`): `w0_50 = 8.9778`, `w0_49 = 9.2499`, `3win_50 = 8.7880`, `3win_49 = 9.0729` (Happy Daze tipped: `-4.35 / -7.41 / -3.75`). On 49 clean songs, all three 16k_Full runs agree within `0.013 dB` (`3win_49` SD `0.006 dB`).
+  - `HTD_16k_Fast_Base` (s42, tp4, FFN 2x): `w0_50 = 9.0459`, `w0_49 = 9.1623`, `3win_50 = 8.8244`, `3win_49 = 8.9761` (`-0.088 dB` vs `HTD_16k_Full` on `3win_49`, closely matching additive `-0.072 dB`!).
+  - `HTD_11k_Full_s43` (s43, `3e-4`): `w0_50 = 8.9858`, `w0_49 = 9.1033`, `3win_50 = 8.8084`, `3win_49 = 8.9287` (Happy Daze clean: `+3.23 / +1.78 / +3.73`). Selected as parent for `HTD_11k_GN` over s42 (`w0_49=9.0639, 3win_49=8.9178, hd=-0.23`).
+  - `HTD_11k_Fast_Base` (s42, tp4, FFN 2x): `w0_50 = 8.8204`, `w0_49 = 8.9832`, `3win_50 = 8.6557`, `3win_49 = 8.8349`.
+  - `HTD_8k_ASR_Base` (s42, tp4, FFN 2x): `w0_50 = 8.4440`, `w0_49 = 8.6398`, `3win_50 = 8.2845`, `3win_49 = 8.5118`.
+- **Stage 2B Plan (Calibrated GN Fine-Tuning, 15,000 steps each on 8×RTX3090 @ `$1.28/h`, est. ~2.9h ≈ `$3.75`, leaving `~$1.30`):**
+  - Every GN model is calibrated on 20 held-out clips (`clip_08..27.npy`) from its *trained 15k live-GN base* before fine-tuning.
+  - GPU 0: `HTD_16k_GN` (`1536`, `gn_highres`, tp2, FFN 4x, `lr=1.5e-4`, parent `HTD_16k_Full`)
+  - GPU 1: `HTD_11k_GN` (`1024`, `gn_highres`, tp2, FFN 4x, `lr=1.5e-4`, parent `HTD_11k_Full_s43`)
+  - GPU 2: `HTD_11k_Fast_GN` (`1024`, `gn_highres`, tp4, FFN 2x, `lr=1.5e-4`, parent `HTD_11k_Fast_Base`)
+  - GPU 3: `HTD_8k_ASR_GN` (`768`, `gn_highres`, tp4, FFN 2x, `lr=1.5e-4`, parent `HTD_8k_ASR_Base`)
+  - GPU 4: `HTD_16k_Fast_GN` (`1536`, `gn_highres`, tp4, FFN 2x, `lr=1.5e-4`, parent `HTD_16k_Fast_Base`)
+  - GPU 5: `HTD_16k_GN_lr3e4` (`1536`, `gn_highres`, tp2, FFN 4x, `lr=3e-4`, parent `HTD_16k_Full` — head-to-head LR check vs GPU 0)
+  - GPU 6: `HTD_8k_ASR_gn_all` (`768`, `gn_all`, tp4, FFN 2x, `lr=1.5e-4`, parent `HTD_8k_ASR_Base` — checks ultra-fast ASR tier)
+  - GPU 7: `HTD_11k_Fast_gn_all` (`1024`, `gn_all`, tp4, FFN 2x, `lr=1.5e-4`, parent `HTD_11k_Fast_Base` — checks ultra-fast 11k tier)

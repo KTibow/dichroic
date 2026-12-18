@@ -1,0 +1,467 @@
+{
+  "stage": "s2b",
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "bs": 6,
+    "lr": 0.00015,
+    "lr_min_ratio": 0.02,
+    "warmup": 600,
+    "p_remix": 0.35,
+    "max_steps": 15000,
+    "eval_every": 3000
+  },
+  "calib_2clip_report": {
+    "HTD_16k_GN": {
+      "parent": "HTD_16k_Full",
+      "parent_2clip": 8.7464,
+      "step0_2clip": 8.0572,
+      "delta_2clip": -0.6892
+    },
+    "HTD_11k_GN": {
+      "parent": "HTD_11k_Full_s43",
+      "parent_2clip": 8.688,
+      "step0_2clip": 8.0522,
+      "delta_2clip": -0.6358
+    },
+    "HTD_11k_Fast_GN": {
+      "parent": "HTD_11k_Fast_Base",
+      "parent_2clip": 8.6678,
+      "step0_2clip": 7.8304,
+      "delta_2clip": -0.8374
+    },
+    "HTD_8k_ASR_GN": {
+      "parent": "HTD_8k_ASR_Base",
+      "parent_2clip": 8.288,
+      "step0_2clip": 7.5424,
+      "delta_2clip": -0.7456
+    },
+    "HTD_16k_Fast_GN": {
+      "parent": "HTD_16k_Fast_Base",
+      "parent_2clip": 8.743,
+      "step0_2clip": 7.9003,
+      "delta_2clip": -0.8427
+    },
+    "HTD_8k_ASR_gn_all": {
+      "parent": "HTD_8k_ASR_Base",
+      "parent_2clip": 8.288,
+      "step0_2clip": 6.7977,
+      "delta_2clip": -1.4903
+    },
+    "HTD_11k_Fast_gn_all": {
+      "parent": "HTD_11k_Fast_Base",
+      "parent_2clip": 8.6678,
+      "step0_2clip": 7.0432,
+      "delta_2clip": -1.6246
+    }
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "HTD_16k_GN",
+      "role": "family_core",
+      "parent": "HTD_16k_Full",
+      "seed": 42,
+      "lr": 0.00015,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_16k_GN.pt",
+      "params_m": 15.86
+    },
+    {
+      "gpu": 1,
+      "name": "HTD_11k_GN",
+      "role": "family_core",
+      "parent": "HTD_11k_Full_s43",
+      "seed": 42,
+      "lr": 0.00015,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_11k_GN.pt",
+      "params_m": 15.854
+    },
+    {
+      "gpu": 2,
+      "name": "HTD_11k_Fast_GN",
+      "role": "family_core",
+      "parent": "HTD_11k_Fast_Base",
+      "seed": 42,
+      "lr": 0.00015,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_11k_Fast_GN.pt",
+      "params_m": 12.705
+    },
+    {
+      "gpu": 3,
+      "name": "HTD_8k_ASR_GN",
+      "role": "family_core",
+      "parent": "HTD_8k_ASR_Base",
+      "seed": 42,
+      "lr": 0.00015,
+      "cfg": {
+        "dim_f": 768,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_8k_ASR_GN.pt",
+      "params_m": 12.702
+    },
+    {
+      "gpu": 4,
+      "name": "HTD_16k_Fast_GN",
+      "role": "family_bonus",
+      "parent": "HTD_16k_Fast_Base",
+      "seed": 42,
+      "lr": 0.00015,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_16k_Fast_GN.pt",
+      "params_m": 12.711
+    },
+    {
+      "gpu": 5,
+      "name": "HTD_16k_GN_lr3e4",
+      "role": "lr_ablation",
+      "parent": "HTD_16k_Full",
+      "seed": 42,
+      "lr": 0.0003,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_16k_GN.pt",
+      "params_m": 15.86
+    },
+    {
+      "gpu": 6,
+      "name": "HTD_8k_ASR_gn_all",
+      "role": "gn_all_check",
+      "parent": "HTD_8k_ASR_Base",
+      "seed": 42,
+      "lr": 0.00015,
+      "cfg": {
+        "dim_f": 768,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_8k_ASR_gn_all.pt",
+      "params_m": 12.702
+    },
+    {
+      "gpu": 7,
+      "name": "HTD_11k_Fast_gn_all",
+      "role": "gn_all_check",
+      "parent": "HTD_11k_Fast_Base",
+      "seed": 42,
+      "lr": 0.00015,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_11k_Fast_gn_all.pt",
+      "params_m": 12.705
+    }
+  ]
+}
