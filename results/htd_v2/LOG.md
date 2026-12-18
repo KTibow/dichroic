@@ -124,3 +124,27 @@ Initial Lium balance: `$10.3712` (0 active pods; spend down to ~$0.30, never top
     - GPU 1: `HTD_16k_GN_p20k` (from `HTD_16k_GN`, flagship deployable LiteRT model, testing fresh-data closing of the remaining `0.10 dB` gap to `HTD_16k_Full`)
     - GPU 2: `HTD_11k_GN_p20k` (from `HTD_11k_GN`, sitting at `8.989` 49-clip / `8.819` 50-clip right on the boundary of `9.00` and beating `HTD_16k_HQ`)
     - GPU 3: `HTD_16k_Fast_GN_p20k` (from `HTD_16k_Fast_GN`, the race's best surprise — `8.975 / 9.084`, faster than `HTD_16k_HQ` on both engines, within `0.025 dB` of `9.00 dB` on 50-clip `musdb30`!)
+
+### 2026-12-18 02:42 — Stage 3 Pod Rented & Launched
+- Pre-stage balance: `$1.3429`.
+- Rented `gentle-wolf-77` (`4×RTX3090`, Europe, `$0.72/h`) as pod `golden-hawk-ea` (`htd-v2-s3`), server-side TTL `75m` (`2026-12-18 11:56 UTC`) & spend cap `$0.90` confirmed via `lium schedules list` (guarantees >= `$0.44` remaining balance).
+- Launched 4 fresh-corpus (`SONGS=1800, seed=2027`) low-LR polish runs (`4,500` steps, `eval_every=1500`, `warmup=200`). In parallel, exporting finalized Stage 2B models to LiteRT with PyTorch parity checks.
+
+### 2026-12-18 03:58 — Stage 3 Complete, Pod Terminated, All GPU Work Done
+- All 4 Stage 3 fresh-corpus low-LR polish runs finished (`4,500` steps) and copied off safely in `69.2 min` on `golden-hawk-ea` (`1.3h` @ `$0.72/h` ≈ `$0.90`).
+- Terminated `golden-hawk-ea` immediately; confirmed `lium ps` and `lium schedules list` empty. Final Lium balance: **`$0.4438`** (total spend across all 4 stages: `$9.93` of `$10.37`).
+- **Every single Stage 3 model improved on BOTH 50-clip and 49-clip across all 3 windows, AND stayed 100% clean on `PR_-_Happy_Daze` (`+2.91` to `+3.75 dB`):**
+  - `HTD_16k_Full_p20k`: `w0_50 = 9.1206` (`+0.012`), `w0_49 = 9.2394` (`+0.002`), **`3win_50 = 8.9846`** (`+0.051`, beats Meta `HTDemucs` `8.9691` by `+0.016 dB`!), **`3win_49 = 9.1015`** (`+0.037`, within `0.014 dB` of Meta `HTDemucs` `9.1156`!).
+  - `HTD_16k_GN_p20k`: **`w0_50 = 9.0371`** (`+0.052`), `w0_49 = 9.1525` (`+0.012`), `3win_50 = 8.8559` (`+0.058`), `3win_49 = 8.9702` (`+0.034`).
+  - `HTD_16k_Fast_GN_p20k`: **`w0_50 = 8.9971`** (`+0.022`), `w0_49 = 9.1058` (`+0.022`), `3win_50 = 8.7891` (`+0.058`), `3win_49 = 8.8954` (`+0.048`).
+  - `HTD_11k_GN_p20k`: **`w0_50 = 8.8897`** (`+0.071`), `w0_49 = 8.9960` (`+0.007`), `3win_50 = 8.7265` (`+0.092`), `3win_49 = 8.8329` (`+0.030`). Beats published `HTD_16k_HQ` (`8.814 / 8.931 / 8.673 / 8.787`) on all four metrics!
+- Exporting the 4 polished final checkpoints to LiteRT with exact PyTorch parity checks, then running 3-pass interleaved-control Vega 8 speed benchmarks (LiteRT.js WebGPU fp16 + Custom WebGPU engine) across all new v2 models and all 5 published HTD models together.
+
+### 2026-12-18 04:15 — LiteRT Exports, Interleaved Vega 8 Speeds, & Final Report Complete
+- All 9 final v2 EMA weights copied to `results/htd_v2/weights/` and exported to static fp32 ONNX, fp16 ONNX, and LiteRT `.tflite` in `results/htd_v2/exports/` (`exports_parity.jsonl`):
+  - Every `.tflite` export matches PyTorch within `max_abs_diff = 5.49e-4` to `2.12e-3` (`108.4–115.3 dB` SNR on peak ~190 real audio chunk), fp16 ONNX `62.0–65.3 dB` SNR, LiteRT.js WebGPU fp16 `45.1–47.1 dB` SNR with 0 non-finite outputs.
+- Consolidated all 34 runs (8 Stage 1 race + 8 Stage 2A + 8 Stage 2B + 4 Stage 3 + 5 published HTD + 1 Meta HTDemucs) into `results/htd_v2/runs.jsonl`.
+- Completed 3-pass interleaved-control Vega 8 speed benchmarks (`results/htd_v2/speeds.jsonl`, 28 records across 14 models × 2 WebGPU engines; control `HTD_11k_Full` = `296.1 ms` LiteRT.js / `143.5 ms` Custom WebGPU).
+- Generated `results/htd_v2/RESULTS.md` via `results/htd_v2/build_results.py`.
+- Prediction accuracy across the 6 predicted family models: `musdb30` 50-clip MAE `0.032 dB` (`6/6` in 95% PI), 49-clean MAE `0.029 dB` (`6/6`), LiteRT.js MAE `4.9 ms` (`6/6`), Custom WebGPU MAE `3.5 ms` (`5/6`).
+- Final check: `lium ps` empty, `lium schedules list` empty, final balance `$0.4438`, branch `htd-v2` clean and committed locally (not pushed; `README.md` and `htd/README.md` untouched).

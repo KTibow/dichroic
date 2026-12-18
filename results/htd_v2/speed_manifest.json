@@ -1,0 +1,47 @@
+[
+  {
+    "name": "HTD_16k_Full",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s3/HTD_16k_Full_p20k",
+    "dim_f": 1536
+  },
+  {
+    "name": "HTD_16k_GN",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s3/HTD_16k_GN_p20k",
+    "dim_f": 1536
+  },
+  {
+    "name": "HTD_16k_Fast_GN",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s3/HTD_16k_Fast_GN_p20k",
+    "dim_f": 1536
+  },
+  {
+    "name": "HTD_11k_Full",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s2a/HTD_11k_Full_s43",
+    "dim_f": 1024
+  },
+  {
+    "name": "HTD_11k_GN",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s3/HTD_11k_GN_p20k",
+    "dim_f": 1024
+  },
+  {
+    "name": "HTD_11k_Fast_GN",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s2b/HTD_11k_Fast_GN",
+    "dim_f": 1024
+  },
+  {
+    "name": "HTD_11k_Fast_gn_all",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s2b/HTD_11k_Fast_gn_all",
+    "dim_f": 1024
+  },
+  {
+    "name": "HTD_8k_ASR_GN",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s2b/HTD_8k_ASR_GN",
+    "dim_f": 768
+  },
+  {
+    "name": "HTD_8k_ASR_gn_all",
+    "run_dir": "/home/kendell/Code/dichroic/results/htd_v2/runs_s2b/HTD_8k_ASR_gn_all",
+    "dim_f": 768
+  }
+]
