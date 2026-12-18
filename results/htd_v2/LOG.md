@@ -35,3 +35,40 @@ Initial Lium balance: `$10.3712` (0 active pods; spend down to ~$0.30, never top
   - 1536 step-0 2-clip check: `live_ctrl` `8.842 dB`, `gn_all` `6.203 dB` (`-2.639`), `gn_highres` `8.030 dB` (`-0.812`, 1.83 dB less initial shock than `gn_all`), `c3_256_D384` `6.539 dB` (direct beat 1-clip LS `6.460`).
 - Rented `zesty-raven-44` (`8×RTX3090`, secure, Japan, `$1.28/h`) as pod `lunar-orbit-5a` (`htd-v2-race`), server-side TTL `90m` (`2026-12-18 04:53 UTC`) & budget `$1.95` confirmed via `lium schedules list`. Pre-stage balance: `$10.3712`.
 - Launched Stage 1 race (`run_v2_stage.py`): 8 arms, `seed=48`, `bs=6`, `lr=3e-4`, `warmup=440`, `SONGS=1800` (seed 2026), screen at `1,100` steps (`<=0.25 dB` behind matched live-GN continuation on 49 songs), finish to `4,400` steps, final fp32 eval on `musdb30` + `win_a` + `win_b`.
+
+### 2026-12-17 20:36 — Stage 1 Race Complete, Pod Terminated, & Decision Recorded
+- All 8 Stage 1 race arms completed and copied off safely in `65.9 min` on `lunar-orbit-5a` (`1.2h` @ `$1.28/h` ≈ `$1.55`).
+- Terminated `lunar-orbit-5a` immediately; confirmed `lium ps` empty; post-Stage-1 balance: **`$8.8369`**.
+- **Step-1,100 Screen Results (`musdb30_49`, threshold `<= 0.25 dB` behind matched live-GN continuation):**
+  - 1024 band (`live_ctrl = 8.8549 dB`):
+    - `race_1024_gn_highres`: **`8.7428 dB`** (`-0.1121 dB`) -> **PASSED**
+    - `race_1024_gn_all`: `8.5769 dB` (`-0.2780 dB`) -> **SCREENED OUT**
+    - `race_1024_c3_256_D384`: `8.4262 dB` (`-0.4287 dB`) -> **SCREENED OUT**
+  - 1536 band (`live_ctrl = 8.9942 dB`):
+    - `race_1536_gn_highres`: **`8.9110 dB`** (`-0.0832 dB`) -> **PASSED**
+    - `race_1536_gn_all`: **`8.7788 dB`** (`-0.2154 dB`) -> **PASSED**
+    - `race_1536_c3_256_D384`: `8.5402 dB` (`-0.4540 dB`) -> **SCREENED OUT**
+- **Final 4,400-Step Seed-Paired, Song-Clustered 3-Window Analysis (`results/htd_v2/race_analysis.json`, using ablation `sd_pair_seed` with `df=4`):**
+  - **1536 band (`3win_49_clustered`, 147 clips, `sd_pair_seed=0.0099`):**
+    - `race_1536_live_ctrl`: `w0_50=9.0510`, `w0_49=9.1617`, `3win_50=8.8700`, `3win_49=8.9799` (`PR_-_Happy_Daze w0=+3.63`)
+    - `race_1536_gn_highres`: `w0_50=8.9150`, `w0_49=9.0715`, `3win_50=8.6787`, `3win_49=8.8684` -> **loss vs live `+0.1115 dB` `[+0.047, +0.176]`** (`w0_49`: `+0.0902 [+0.021, +0.160]`)
+    - `race_1536_gn_all`: `w0_50=8.8629`, `w0_49=8.9783`, `3win_50=8.6401`, `3win_49=8.7600` -> **loss vs live `+0.2200 dB` `[+0.164, +0.276]`** (`w0_49`: `+0.1834 [+0.101, +0.266]`)
+    - **Direct seed-paired `gn_highres` vs `gn_all` (1536):** **`+0.1084 dB` `95% CI [+0.050, +0.166]`** on `3win_49_clustered` (`+0.0931 [+0.014, +0.172]` on `w0_49`). `gn_highres` cuts GN-fold quality loss in half while keeping 81% of LiteRT's GN speedup (`312.1` vs `281.8 ms`, still faster than published `HTD_16k_HQ` `318.5 ms`) and virtually identical Custom speed (`199.5` vs `195.8 ms`).
+  - **1024 band (`3win_49_clustered`, 147 clips):**
+    - `race_1024_live_ctrl`: `w0_50=8.8949`, `w0_49=9.0576`, `3win_50=8.7183`, `3win_49=8.8887` (`PR_-_Happy_Daze w0=+0.92`)
+    - `race_1024_gn_highres`: `w0_50=8.7674`, `w0_49=8.8885`, `3win_50=8.5900`, `3win_49=8.7189` -> **loss vs live `+0.1698 dB` `[+0.115, +0.224]`** (`w0_49`: `+0.1691 [+0.102, +0.236]`, `w0_50`: `+0.1275 [-0.026, +0.281]`).
+    - Cross-check vs Round 2's 4,400-step `r2_gn_fixed` (`gn_all`, same `r1_ctrl_s42` parent): `race_1024_gn_highres` (`3win_49=8.7189`, `w0_49=8.8885`) beats `r2_gn_fixed` (`3win_49=8.6314`, `w0_49=8.8040`) by **`+0.0875 dB`** (`w0_49: +0.0845 dB`), at only `16.1 ms` cost in LiteRT (`208.3` vs `192.2 ms`, still faster than published `HTD_11k_HQ` `214.2 ms`) and `7.4 ms` in Custom.
+- **Stage 1 Decisions (Before Stage 2):**
+  1. **Use `gn_highres` (L0–1 folded, L2–3 live) for ALL fast GN models (`HTD_16k_GN`, `HTD_11k_GN`, `HTD_11k_Fast_GN`, `HTD_8k_ASR_GN`, plus bonus `HTD_16k_Fast_GN`).** It cuts GN-fold loss roughly in half (`+0.09` to `+0.11 dB` better than `gn_all` on both bands) while keeping 81–85% of LiteRT's GN speedup. (We will still run one `8k_ASR_gn_all` on a spare Stage 2B GPU to check if the ultra-fast ASR tier benefits from the extra ~10 ms.)
+  2. **Reject `c3=256 / D384` width cut on both bands.** It failed the 1,100-step screen by `>0.42 dB` on both 1024 and 1536 while delivering less Custom speedup (`16%`) than FREE `tpool=4 + FFN 2x` (`20%`).
+  3. **Fine-tuning LR adjustment for Stage 2B:** Resuming trained parents at `lr=3e-4` shocked both live-GN continuations at step 1,100 (`race_1536_live_ctrl` dipped `-0.18 dB` and finished `-0.014 dB` below step 0). Stage 2A live-GN bases will train from `04573f0d` for a single smooth 15,000-step cycle (`lr=3e-4`, `warmup=800`, cosine to `0.03×lr`, plus a same-seed `lr=2e-4` test on GPU 7); Stage 2B calibrated `gn_highres` fine-tuning will use a gentler `lr=1.5e-4` (with one `3e-4` control on a spare GPU to confirm) over `12,000–15,000` steps.
+  4. **Stage 2A 8-GPU Plan (~2.9h on 8×RTX3090 @ `$1.28/h` ≈ `$3.75`, leaving `~$5.10` for Stage 2B + optional Stage 3):**
+     - GPU 0: `HTD_16k_Full` (1536, live-GN, tp2, FFN 4x, seed 42, `lr=3e-4`) — flagship #1 & base for `HTD_16k_GN`
+     - GPU 1: `HTD_11k_Full` (1024, live-GN, tp2, FFN 4x, seed 42, `lr=3e-4`) — base for `HTD_11k_GN`
+     - GPU 2: `HTD_11k_Fast_Base` (1024, live-GN, tp4, FFN 2x, seed 42, `lr=3e-4`) — base for `HTD_11k_Fast_GN`
+     - GPU 3: `HTD_8k_ASR_Base` (768, live-GN, tp4, FFN 2x, seed 42, `lr=3e-4`) — base for `HTD_8k_ASR_GN`
+     - GPU 4: `HTD_16k_Fast_Base` (1536, live-GN, tp4, FFN 2x, seed 42, `lr=3e-4`) — base for bonus `HTD_16k_Fast_GN` (`tp4+ffn2x` is FREE on 49 songs and +20% faster on Custom WebGPU)
+     - GPU 5: `HTD_16k_Full_s43` (1536, live-GN, tp2, FFN 4x, seed 43, `lr=3e-4`) — 2nd 15k seed for flagship `HTD_16k_Full`
+     - GPU 6: `HTD_11k_Full_s43` (1024, live-GN, tp2, FFN 4x, seed 43, `lr=3e-4`) — 2nd 15k seed for `HTD_11k_Full`
+     - GPU 7: `HTD_16k_Full_lr2e4` (1536, live-GN, tp2, FFN 4x, seed 42, `lr=2e-4`) — same-seed LR comparison at 15k steps
+     - Bonus (0 extra pod time): score Meta `htdemucs` (`955717e8`) on GPU 3 after `HTD_8k_ASR_Base` finishes, across all 3 windows (`musdb30`, `win_a`, `win_b`).
