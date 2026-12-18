@@ -101,3 +101,26 @@ Initial Lium balance: `$10.3712` (0 active pods; spend down to ~$0.30, never top
   - GPU 5: `HTD_16k_GN_lr3e4` (`1536`, `gn_highres`, tp2, FFN 4x, `lr=3e-4`, parent `HTD_16k_Full` — head-to-head LR check vs GPU 0)
   - GPU 6: `HTD_8k_ASR_gn_all` (`768`, `gn_all`, tp4, FFN 2x, `lr=1.5e-4`, parent `HTD_8k_ASR_Base` — checks ultra-fast ASR tier)
   - GPU 7: `HTD_11k_Fast_gn_all` (`1024`, `gn_all`, tp4, FFN 2x, `lr=1.5e-4`, parent `HTD_11k_Fast_Base` — checks ultra-fast 11k tier)
+
+### 2026-12-17 23:45 — Stage 2B Pod Rented & Launched
+- Pre-stage balance: `$5.0625`. All 7 calibrated GN-folded inits built (`htd/htd_v2_prep_s2b.py`, peak RSS `2826 MB`):
+  - `gn_highres` step-0 2-clip shocks: `16k_GN` `-0.689 dB`, `11k_GN` `-0.636 dB`, `11k_Fast_GN` `-0.837 dB`, `8k_ASR_GN` `-0.746 dB`, `16k_Fast_GN` `-0.843 dB`.
+  - `gn_all` step-0 2-clip shocks: `8k_ASR_gn_all` `-1.490 dB`, `11k_Fast_gn_all` `-1.625 dB` (roughly 2× larger initial shock than `gn_highres`).
+- Rented `zesty-raven-44` (`8×RTX3090`, secure, Japan, `$1.28/h`) as pod `noble-orbit-88` (`htd-v2-s2b`), server-side TTL `210m` (`2026-12-18 11:12 UTC`) & spend cap `$4.45` confirmed via `lium schedules list`.
+- Launched all 8 calibrated GN models (`15,000` steps, `bs=6`, `warmup=600`, `lr_min_ratio=0.02`, `eval_every=3000`, `SONGS=1800` seed 2026) with incremental per-arm weight pulling.
+
+### 2026-12-18 02:40 — Stage 2B Complete, Pod Terminated, & Stage 3 Plan
+- All 8 Stage 2B 15,000-step calibrated GN models finished and copied off safely in `168.9 min` on `noble-orbit-88`.
+- Terminated `noble-orbit-88` immediately (`2.9h` @ `$1.28/h` ≈ `$3.73`). Confirmed `lium ps` empty; post-Stage-2B balance: **`$1.3429`**.
+- **Stage 2B 15,000-Step Calibrated GN Results (fp32, all 3 windows):**
+  - `HTD_16k_GN` (`gn_highres`, `lr=1.5e-4`): `w0_50 = 8.9847`, `w0_49 = 9.1403`, `3win_50 = 8.7978`, `3win_49 = 8.9363` (Happy Daze `+1.36/+1.38/+3.31`). Beats `HTD_16k_GN_lr3e4` on 49 songs (`9.1403` vs `9.1343`, `3win_49: 8.9363` vs `8.9290`), though `lr=3e-4` stayed cleaner on Happy Daze (`+3.52/+2.77/+3.60` -> `w0_50 = 9.0219`, `3win_50 = 8.8164`).
+  - `HTD_16k_Fast_GN` (`gn_highres`, tp4, FFN 2x, `lr=1.5e-4`): `w0_50 = 8.9754`, `w0_49 = 9.0843`, `3win_50 = 8.7307`, `3win_49 = 8.8478` (Happy Daze `+3.64/+1.58/+3.75`). Beats published `HTD_16k_HQ` (`8.814/8.931`) by `+0.16 dB` while running faster on BOTH engines!
+  - `HTD_11k_GN` (`gn_highres`, tp2, FFN 4x, `lr=1.5e-4`): `w0_50 = 8.8186`, `w0_49 = 8.9886`, `3win_50 = 8.6343`, `3win_49 = 8.8030` (predicted `w0_49 = 8.99` -> `0.001 dB` error!). Beats published `HTD_11k_HQ` (`8.656/8.773`) by `+0.22 dB` (49-clip) AND beats published `HTD_16k_HQ` (`8.814/8.931`)!
+  - `HTD_11k_Fast_GN` (`gn_highres`, tp4, FFN 2x, `lr=1.5e-4`): `w0_50 = 8.7374`, `w0_49 = 8.9193`, `3win_50 = 8.5309`, `3win_49 = 8.7202` (predicted `w0_49 = 8.92` -> `0.001 dB` error!). Beats `HTD_11k_Fast_gn_all` (`w0_49 = 8.8021`, `3win_49 = 8.6241`) by **`+0.117 dB` (`w0_49`) / `+0.096 dB` (`3win_49`)**, confirming Stage 1's `gn_highres` choice at 15k!
+  - `HTD_8k_ASR_GN` (`gn_highres`, tp4, FFN 2x, `lr=1.5e-4`): `w0_50 = 8.4343`, `w0_49 = 8.5562`, `3win_50 = 8.2433`, `3win_49 = 8.4031` (predicted `8.55 / 8.40` -> `0.006 dB` error!). Beats `HTD_8k_ASR_gn_all` (`w0_49 = 8.4468`, `3win_49 = 8.3144`) by **`+0.109 dB` (`w0_49`) / `+0.089 dB` (`3win_49`)**!
+- **Stage 3 Plan (Remaining Budget `$1.3429`, target spend `~$0.85–$0.92` to finish safely around `~$0.42–$0.49`):**
+  - Why: All Stage 2A/2B runs converged smoothly on the same 1,800-song `seed=2026` corpus (`+0.006–0.022 dB` in the last 3k steps). Using `$0.80/h` on `4×RTX3090` (`eager-orbit-68`, US secure, `--ttl 75m --budget 1.00`), we run `+4,500` low-LR cosine-tail polish steps (`lr=6e-5 -> 3e-6`, `warmup=200`, `seed=49`) on a **fresh 1,800-song corpus (`CORPUS_SEED=2027`)** for the 4 closest-call / highest-impact models:
+    - GPU 0: `HTD_16k_Full_p20k` (from `HTD_16k_Full`, `3win_50=8.934` vs Meta `HTDemucs` `8.969` — only `0.035 dB` away from matching dual-branch HTDemucs!)
+    - GPU 1: `HTD_16k_GN_p20k` (from `HTD_16k_GN`, flagship deployable LiteRT model, testing fresh-data closing of the remaining `0.10 dB` gap to `HTD_16k_Full`)
+    - GPU 2: `HTD_11k_GN_p20k` (from `HTD_11k_GN`, sitting at `8.989` 49-clip / `8.819` 50-clip right on the boundary of `9.00` and beating `HTD_16k_HQ`)
+    - GPU 3: `HTD_16k_Fast_GN_p20k` (from `HTD_16k_Fast_GN`, the race's best surprise — `8.975 / 9.084`, faster than `HTD_16k_HQ` on both engines, within `0.025 dB` of `9.00 dB` on 50-clip `musdb30`!)

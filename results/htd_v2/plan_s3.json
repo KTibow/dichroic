@@ -1,0 +1,215 @@
+{
+  "stage": "s3",
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "bs": 6,
+    "lr": 5e-05,
+    "lr_min_ratio": 0.05,
+    "warmup": 200,
+    "p_remix": 0.35,
+    "max_steps": 4500,
+    "eval_every": 1500
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "HTD_16k_Full_p20k",
+      "role": "stage3_polish",
+      "parent": "HTD_16k_Full",
+      "seed": 49,
+      "lr": 6e-05,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_16k_Full_p20k.pt"
+    },
+    {
+      "gpu": 1,
+      "name": "HTD_16k_GN_p20k",
+      "role": "stage3_polish",
+      "parent": "HTD_16k_GN",
+      "seed": 49,
+      "lr": 5e-05,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_16k_GN_p20k.pt"
+    },
+    {
+      "gpu": 2,
+      "name": "HTD_11k_GN_p20k",
+      "role": "stage3_polish",
+      "parent": "HTD_11k_GN",
+      "seed": 49,
+      "lr": 5e-05,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_11k_GN_p20k.pt"
+    },
+    {
+      "gpu": 3,
+      "name": "HTD_16k_Fast_GN_p20k",
+      "role": "stage3_polish",
+      "parent": "HTD_16k_Fast_GN",
+      "seed": 49,
+      "lr": 5e-05,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 2.0,
+        "t_heads": 8
+      },
+      "init": "inits/HTD_16k_Fast_GN_p20k.pt"
+    }
+  ]
+}
