@@ -65,9 +65,10 @@ class DConvBlock2d(nn.Module):
         self.conv2 = nn.Conv2d(c2.in_channels, c2.out_channels, 1)
         self.conv2.weight.data = c2.weight.data.unsqueeze(2).clone()
         self.conv2.bias.data = c2.bias.data.clone()
-        # GroupNorm(1) over (C, T) of each frequency row of [B, C, F, T]; None if FixedGroupNorm1 was folded
-        self.norm1 = Norm((1, 3), b.norm1.weight, b.norm1.bias, (1, -1, 1, 1)) if b.norm1 is not None else nn.Identity()
-        self.norm2 = Norm((1, 3), b.norm2.weight, b.norm2.bias, (1, -1, 1, 1)) if b.norm2 is not None else nn.Identity()
+        # GroupNorm(1) over (C, T) of each frequency row of [B, C, F, T]; None / Identity if GroupNorm was folded
+        live = lambda n: getattr(n, "weight", None) is not None
+        self.norm1 = Norm((1, 3), b.norm1.weight, b.norm1.bias, (1, -1, 1, 1)) if live(b.norm1) else nn.Identity()
+        self.norm2 = Norm((1, 3), b.norm2.weight, b.norm2.bias, (1, -1, 1, 1)) if live(b.norm2) else nn.Identity()
         self.act_name = getattr(b, "act_name", "gelu")
         self.scale = nn.Parameter(b.scale.detach().clone().reshape(1, -1, 1, 1))
 
