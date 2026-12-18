@@ -1,0 +1,519 @@
+{
+  "stage": "race",
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "bs": 6,
+    "lr": 0.0003,
+    "lr_min_ratio": 0.05,
+    "warmup": 440,
+    "p_remix": 0.35,
+    "max_steps": 4400,
+    "eval_every": 1100
+  },
+  "step0_2clip_report": {
+    "race_1024_live_ctrl": {
+      "method": "resume_weights",
+      "parent": "results/ablation/runs/r1_ctrl_s42/final_ema.pt",
+      "step0_2clip": 8.8882
+    },
+    "race_1024_gn_all": {
+      "method": "calibrate_gn_fixed_20clips",
+      "parent": "results/ablation/runs/r1_ctrl_s42/final_ema.pt",
+      "parent_2clip": 8.8882,
+      "step0_2clip": 7.7546,
+      "delta_2clip": -1.1336
+    },
+    "race_1024_gn_highres": {
+      "method": "calibrate_gn_fixed_L01_20clips",
+      "parent": "results/ablation/runs/r1_ctrl_s42/final_ema.pt",
+      "parent_2clip": 8.8882,
+      "step0_2clip": 8.1524,
+      "delta_2clip": -0.7358
+    },
+    "race_1024_c3_256_D384": {
+      "method": "importance_slice+ls_refit",
+      "parent": "results/ablation/runs/r1_ctrl_s42/final_ema.pt",
+      "parent_2clip": 8.8882,
+      "direct_2clip": 2.2683,
+      "ls_2clip": 7.704,
+      "step0_2clip": 7.704
+    },
+    "race_1536_live_ctrl": {
+      "method": "resume_weights",
+      "parent": "results/ablation/runs/r2_band_1536/final_ema.pt",
+      "step0_2clip": 8.8422
+    },
+    "race_1536_gn_all": {
+      "method": "calibrate_gn_fixed_20clips",
+      "parent": "results/ablation/runs/r2_band_1536/final_ema.pt",
+      "parent_2clip": 8.8422,
+      "step0_2clip": 6.203,
+      "delta_2clip": -2.6392
+    },
+    "race_1536_gn_highres": {
+      "method": "calibrate_gn_fixed_L01_20clips",
+      "parent": "results/ablation/runs/r2_band_1536/final_ema.pt",
+      "parent_2clip": 8.8422,
+      "step0_2clip": 8.0301,
+      "delta_2clip": -0.8121
+    },
+    "race_1536_c3_256_D384": {
+      "method": "importance_slice_direct",
+      "parent": "results/ablation/runs/r2_band_1536/final_ema.pt",
+      "parent_2clip": 8.8422,
+      "direct_2clip": 6.539,
+      "ls_2clip": 6.4598,
+      "step0_2clip": 6.539
+    }
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "race_1024_live_ctrl",
+      "family": "1024",
+      "role": "matched_control",
+      "seed": 48,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/race_1024_live_ctrl.pt",
+      "params_m": 15.854,
+      "max_steps": 4400,
+      "eval_every": 1100,
+      "warmup": 440,
+      "lr": 0.0003,
+      "bs": 6,
+      "screen_step": 1100,
+      "screen_ctrl": "",
+      "screen_thresh": 0.25
+    },
+    {
+      "gpu": 1,
+      "name": "race_1024_gn_all",
+      "family": "1024",
+      "role": "full_gn_fold",
+      "seed": 48,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/race_1024_gn_all.pt",
+      "params_m": 15.854,
+      "max_steps": 4400,
+      "eval_every": 1100,
+      "warmup": 440,
+      "lr": 0.0003,
+      "bs": 6,
+      "screen_step": 1100,
+      "screen_ctrl": "race_1024_live_ctrl",
+      "screen_thresh": 0.25
+    },
+    {
+      "gpu": 2,
+      "name": "race_1024_gn_highres",
+      "family": "1024",
+      "role": "highres_only_gn_fold",
+      "seed": 48,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/race_1024_gn_highres.pt",
+      "params_m": 15.854,
+      "max_steps": 4400,
+      "eval_every": 1100,
+      "warmup": 440,
+      "lr": 0.0003,
+      "bs": 6,
+      "screen_step": 1100,
+      "screen_ctrl": "race_1024_live_ctrl",
+      "screen_thresh": 0.25
+    },
+    {
+      "gpu": 3,
+      "name": "race_1024_c3_256_D384",
+      "family": "1024",
+      "role": "best_custom_width_cut",
+      "seed": 48,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          256
+        ],
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 384,
+        "t_hidden_scale": 4.0,
+        "t_heads": 6
+      },
+      "init": "inits/race_1024_c3_256_D384.pt",
+      "params_m": 9.28,
+      "max_steps": 4400,
+      "eval_every": 1100,
+      "warmup": 440,
+      "lr": 0.0003,
+      "bs": 6,
+      "screen_step": 1100,
+      "screen_ctrl": "race_1024_live_ctrl",
+      "screen_thresh": 0.25
+    },
+    {
+      "gpu": 4,
+      "name": "race_1536_live_ctrl",
+      "family": "1536",
+      "role": "matched_control",
+      "seed": 48,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/race_1536_live_ctrl.pt",
+      "params_m": 15.86,
+      "max_steps": 4400,
+      "eval_every": 1100,
+      "warmup": 440,
+      "lr": 0.0003,
+      "bs": 6,
+      "screen_step": 1100,
+      "screen_ctrl": "",
+      "screen_thresh": 0.25
+    },
+    {
+      "gpu": 5,
+      "name": "race_1536_gn_all",
+      "family": "1536",
+      "role": "full_gn_fold",
+      "seed": 48,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed",
+          "gn_fixed"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/race_1536_gn_all.pt",
+      "params_m": 15.86,
+      "max_steps": 4400,
+      "eval_every": 1100,
+      "warmup": 440,
+      "lr": 0.0003,
+      "bs": 6,
+      "screen_step": 1100,
+      "screen_ctrl": "race_1536_live_ctrl",
+      "screen_thresh": 0.25
+    },
+    {
+      "gpu": 6,
+      "name": "race_1536_gn_highres",
+      "family": "1536",
+      "role": "highres_only_gn_fold",
+      "seed": 48,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "dconv_enc": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "gn_fixed",
+          "gn_fixed",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      },
+      "init": "inits/race_1536_gn_highres.pt",
+      "params_m": 15.86,
+      "max_steps": 4400,
+      "eval_every": 1100,
+      "warmup": 440,
+      "lr": 0.0003,
+      "bs": 6,
+      "screen_step": 1100,
+      "screen_ctrl": "race_1536_live_ctrl",
+      "screen_thresh": 0.25
+    },
+    {
+      "gpu": 7,
+      "name": "race_1536_c3_256_D384",
+      "family": "1536",
+      "role": "best_custom_width_cut",
+      "seed": 48,
+      "cfg": {
+        "dim_f": 1536,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          256
+        ],
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 384,
+        "t_hidden_scale": 4.0,
+        "t_heads": 6
+      },
+      "init": "inits/race_1536_c3_256_D384.pt",
+      "params_m": 9.287,
+      "max_steps": 4400,
+      "eval_every": 1100,
+      "warmup": 440,
+      "lr": 0.0003,
+      "bs": 6,
+      "screen_step": 1100,
+      "screen_ctrl": "race_1536_live_ctrl",
+      "screen_thresh": 0.25
+    }
+  ]
+}
