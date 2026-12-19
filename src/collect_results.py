@@ -22,6 +22,19 @@ R = lambda *p: os.path.join(ROOT, "results", *p)
 COMPOSER = {"dichroic-5x": "Voc_FT_5x", "dichroic-4x": "Voc_FT_4x", "dichroic-3x": "Voc_FT_3x", "dichroic-2x": "Voc_FT_2x",
             "voc-ft": "Voc_FT_litert", "fp16": "HTDemucs", "fp32": "HTDemucs"}
 HTD_CHUNK_S = 335 * 1024 / 44100
+# The HTD v2 models were trained and benchmarked under these names (results/htd_v2) and published under the others.
+# The first series' HTD_11k_Fast was never published; it becomes HTD_11k_Fast_v1 so the v2 model can have the name.
+PUBLISHED_AS = {"HTD_16k_Fast_GN": "HTD_16k", "HTD_11k_GN": "HTD_11k", "HTD_11k_Fast_GN": "HTD_11k_Fast",
+                "HTD_8k_ASR_GN": "HTD_8k", "HTD_11k_Fast": "HTD_11k_Fast_v1"}
+TRAINED_AS = {v: k for k, v in PUBLISHED_AS.items()}
+
+
+def rename(d):
+    """Apply PUBLISHED_AS to the model names in every per-model table of the output (everything before uses the
+    training names)."""
+    if not isinstance(d, dict):
+        return d
+    return {PUBLISHED_AS.get(k, k): rename(v) for k, v in d.items()}
 
 
 def jsonl(path):
@@ -38,7 +51,7 @@ def quality():
     pub = json.load(open(R("models.json")))
     q = {"HTDemucs": {k: pub["htdemucs"][k] for k in ("musdb30", "cc30", "pub")}}
     for m in pub["models"]:
-        q[m["short"]] = {k: m[k] for k in ("musdb30", "cc30", "pub") if m.get(k) is not None}
+        q[TRAINED_AS.get(m["short"], m["short"])] = {k: m[k] for k in ("musdb30", "cc30", "pub") if m.get(k) is not None}
     for r in jsonl(R("quality.jsonl")):
         q.setdefault(r["name"], {}).update({k: r[k] for k in ("musdb30", "cc30", "pub") if k in r})
     return q
@@ -96,6 +109,7 @@ def main():
     drift = statistics.median(out["igpu"]["model"][n] / old[k]["x_rt"] for n, k in then.items())
     out["igpu"]["model"]["HTDemucs"] = round(old["htd"]["x_rt"] * drift, 2)
     out["igpu"]["htdemucs_litert_note"] = {"measured_2026_12_12": old["htd"]["x_rt"], "session_drift": round(drift, 3)}
+    out = rename(out)
     json.dump(out, open(R("frontier.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 

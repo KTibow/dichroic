@@ -23,14 +23,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from htd_student import STUDENTS, from_onnx  # noqa: E402
 
-PUBLISHED = ["HTD_16k_HQ", "HTD_11k_HQ", "HTD_11k_Fast", "HTD_8k_Fast", "HTD_8k_d1"]
+PUBLISHED = ["HTD_16k_HQ", "HTD_11k_HQ", "HTD_11k_Fast_v1", "HTD_8k_Fast", "HTD_8k_d1"]  # the first series
+TRAINED_AS = {"HTD_11k_Fast_v1": "HTD_11k_Fast"}  # its folder names in dist/ and htd/results/s2_runs/runs/
 V2 = ["HTD_16k_Full", "HTD_16k_GN", "HTD_16k_Fast_GN", "HTD_11k_Full", "HTD_11k_GN", "HTD_11k_Fast_GN",
       "HTD_11k_Fast_gn_all", "HTD_8k_ASR_GN", "HTD_8k_ASR_gn_all"]
 torch.set_num_threads(2)
 
 
 def export_dir(name):
-    return os.path.join(ROOT, "dist" if name in PUBLISHED else "results/htd_v2/exports", name)
+    return os.path.join(ROOT, "dist" if name in PUBLISHED else "results/htd_v2/exports", TRAINED_AS.get(name, name))
 
 
 def loud_chunk():
@@ -69,7 +70,7 @@ def check(name, z, raw):
             with torch.no_grad(): got = m.core(torch.from_numpy(x)).numpy()
             rows.append((name, "fp32", "ref") + cmp(np.fromfile(os.path.join(d, "ref.out.f32"), np.float32).reshape(got.shape), got))
         del m; gc.collect()
-    p = os.path.join(ROOT, "htd/results/s2_runs/runs", name, "core.onnx")
+    p = os.path.join(ROOT, "htd/results/s2_runs/runs", TRAINED_AS.get(name, name), "core.onnx")
     if raw and os.path.exists(p):
         m = from_onnx(p, name); x = ins[0][1]
         with torch.no_grad(): got = m.core(torch.from_numpy(x)).numpy()

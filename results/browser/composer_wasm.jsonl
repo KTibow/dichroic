@@ -1,5 +1,8 @@
-# 2026-12-14T18:54:39-08:00 load 1.11 1.50 2.47
-{"variant":"fp32","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":3996,"processMs":178200,"sdr":null,"xRT":0.34}
-{"variant":"dichroic-5x","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":3655,"processMs":73904,"sdr":null,"xRT":0.81}
-{"variant":"dichroic-3x","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":2217,"processMs":127122,"sdr":null,"xRT":0.47}
-{"variant":"voc-ft","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":15747,"processMs":283517,"sdr":null,"xRT":0.21}
+# 2026-12-18T10:57:35-08:00 load 13.51 7.40 4.48
+{"variant":"fp32","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":3936,"processMs":180916,"sdr":null,"xRT":0.33}
+# 2026-12-18T11:00:41-08:00 load 2.16 4.75 3.97
+# 2026-12-18T11:44:55-08:00 load 1.00 3.16 3.63 (rerun of the three skipped above for low memory)
+{"variant":"dichroic-5x","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":1511,"processMs":74660,"sdr":null,"xRT":0.8}
+{"variant":"dichroic-3x","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":1495,"processMs":126816,"sdr":null,"xRT":0.47}
+{"variant":"voc-ft","backend":"wasm","rep":0,"gpu":"amd gcn-5","clip":"clip/song60.wav","seconds":60,"initMs":3038,"processMs":282357,"sdr":null,"xRT":0.21}
+# 2026-12-18T11:53:08-08:00 load 1.23 1.59 2.61

@@ -1,20 +1,20 @@
-# 2026-12-14T18:24:02-08:00 load 3.78 5.42 7.58
-{"variant":"fp16","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3966,"processMs":113697,"sdr":null,"xRT":1.85}
-{"variant":"fp16","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3495,"processMs":110177,"sdr":null,"xRT":1.91}
-{"variant":"fp16","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":4115,"processMs":111925,"sdr":null,"xRT":1.88}
-{"variant":"dichroic-5x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2504,"processMs":11851,"sdr":null,"xRT":17.72}
-{"variant":"dichroic-5x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2600,"processMs":11752,"sdr":null,"xRT":17.87}
-{"variant":"dichroic-5x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2939,"processMs":11694,"sdr":null,"xRT":17.96}
-{"variant":"dichroic-4x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3087,"processMs":16548,"sdr":null,"xRT":12.69}
-{"variant":"dichroic-4x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2639,"processMs":16581,"sdr":null,"xRT":12.67}
-{"variant":"dichroic-4x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3048,"processMs":16357,"sdr":null,"xRT":12.84}
-{"variant":"dichroic-3x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3343,"processMs":19267,"sdr":null,"xRT":10.9}
-{"variant":"dichroic-3x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2664,"processMs":19435,"sdr":null,"xRT":10.81}
-{"variant":"dichroic-3x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2347,"processMs":19514,"sdr":null,"xRT":10.76}
-{"variant":"dichroic-2x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":5354,"processMs":27867,"sdr":null,"xRT":7.54}
-{"variant":"dichroic-2x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":9895,"processMs":27846,"sdr":null,"xRT":7.54}
-{"variant":"dichroic-2x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":13215,"processMs":28196,"sdr":null,"xRT":7.45}
-{"variant":"voc-ft","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":5706,"processMs":43072,"sdr":null,"xRT":4.88}
-{"variant":"voc-ft","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":18627,"processMs":42279,"sdr":null,"xRT":4.97}
-{"variant":"voc-ft","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":36662,"processMs":42770,"sdr":null,"xRT":4.91}
-# 2026-12-14T18:38:05-08:00 load 0.78 1.56 4.11
+# 2026-12-18T10:44:37-08:00 load 2.06 2.32 2.50
+{"variant":"fp16","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3767,"processMs":107722,"sdr":null,"xRT":1.95}
+{"variant":"fp16","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3299,"processMs":105917,"sdr":null,"xRT":1.98}
+{"variant":"fp16","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3939,"processMs":106525,"sdr":null,"xRT":1.97}
+{"variant":"dichroic-5x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2807,"processMs":11574,"sdr":null,"xRT":18.14}
+{"variant":"dichroic-5x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2111,"processMs":11578,"sdr":null,"xRT":18.14}
+{"variant":"dichroic-5x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3443,"processMs":11603,"sdr":null,"xRT":18.1}
+{"variant":"dichroic-4x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2755,"processMs":16372,"sdr":null,"xRT":12.83}
+{"variant":"dichroic-4x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2718,"processMs":16220,"sdr":null,"xRT":12.95}
+{"variant":"dichroic-4x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2740,"processMs":16252,"sdr":null,"xRT":12.92}
+{"variant":"dichroic-3x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":3177,"processMs":19757,"sdr":null,"xRT":10.63}
+{"variant":"dichroic-3x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2462,"processMs":20191,"sdr":null,"xRT":10.4}
+{"variant":"dichroic-3x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":2884,"processMs":22989,"sdr":null,"xRT":9.13}
+{"variant":"dichroic-2x","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":4595,"processMs":31431,"sdr":null,"xRT":6.68}
+{"variant":"dichroic-2x","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":4985,"processMs":28901,"sdr":null,"xRT":7.27}
+{"variant":"dichroic-2x","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":4439,"processMs":30864,"sdr":null,"xRT":6.8}
+{"variant":"voc-ft","backend":"webgpu","rep":0,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":4953,"processMs":42680,"sdr":null,"xRT":4.92}
+{"variant":"voc-ft","backend":"webgpu","rep":1,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":4484,"processMs":43131,"sdr":null,"xRT":4.87}
+{"variant":"voc-ft","backend":"webgpu","rep":2,"gpu":"amd gcn-5","clip":"clip/song210.wav","seconds":210,"initMs":4738,"processMs":42699,"sdr":null,"xRT":4.92}
+# 2026-12-18T10:57:35-08:00 load 13.51 7.40 4.48

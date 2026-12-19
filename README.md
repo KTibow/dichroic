@@ -18,20 +18,21 @@ Start with Voc_FT_3x. Go up the table for cleaner vocals, down for speed.
 |---|---:|---:|---:|---|
 | [Voc_FT_litert](https://huggingface.co/KTibow/Voc_FT_litert) | 1.2× | 11.22 dB | 34 MB | the cleanest vocals |
 | [Voc_FT_2x](https://huggingface.co/KTibow/Voc_FT_2x) | 1.9× | 11.08 dB | 30 MB | nearly as clean, much faster |
-| [Voc_FT_3x](https://huggingface.co/KTibow/Voc_FT_3x) | 2.8× | 10.56 dB | 10 MB | most things |
+| [Voc_FT_3x](https://huggingface.co/KTibow/Voc_FT_3x) | 2.9× | 10.56 dB | 10 MB | most things |
 | [Voc_FT_4x](https://huggingface.co/KTibow/Voc_FT_4x) | 3.4× | 10.22 dB | 9 MB | karaoke |
 | [Voc_FT_4x_8k](https://huggingface.co/KTibow/Voc_FT_4x_8k) | 3.7× | 10.05 dB | 10 MB | transcribing lyrics |
 | [Voc_FT_5x](https://huggingface.co/KTibow/Voc_FT_5x) | 4.9× | 9.73 dB | 9 MB | the fastest that still beats HTDemucs on quality |
 | *HTDemucs* | *1×* | *9.22 dB* | | |
-| [HTD_16k_HQ](https://huggingface.co/KTibow/HTD_16k_HQ) | 5.6× | 8.81 dB | 32 MB | close to HTDemucs quality, much faster |
-| [HTD_11k_HQ](https://huggingface.co/KTibow/HTD_11k_HQ) | 8.4× | 8.66 dB | 32 MB | barely worse, another 1.5× faster |
-| [HTD_11k_Fast](https://huggingface.co/KTibow/HTD_11k_Fast) | 9.2× | 8.48 dB | 25 MB | a bit faster still |
-| [HTD_8k_Fast](https://huggingface.co/KTibow/HTD_8k_Fast) | 12× | 8.21 dB | 25 MB | transcribing huge libraries |
-| [HTD_8k_d1](https://huggingface.co/KTibow/HTD_8k_d1) | 14× | 7.96 dB | 25 MB | as fast as it gets |
+| [HTD_16k](https://huggingface.co/KTibow/HTD_16k) | 6.5× | 9.00 dB | 26 MB | close to HTDemucs quality, much faster |
+| [HTD_11k](https://huggingface.co/KTibow/HTD_11k) | 8.3× | 8.89 dB | 33 MB | barely worse, another 1.3× faster |
+| [HTD_11k_Fast](https://huggingface.co/KTibow/HTD_11k_Fast) | 9.6× | 8.74 dB | 26 MB | a bit faster still |
+| [HTD_8k](https://huggingface.co/KTibow/HTD_8k) | 12× | 8.43 dB | 26 MB | transcribing huge libraries |
+| [HTD_8k_d1](https://huggingface.co/KTibow/HTD_8k_d1) | 15× | 7.96 dB | 25 MB | as fast as it gets |
 
 \* On a Vega 8 iGPU with WebGPU. [How we measured](bench/README.md).
 
-The 8k models ignore everything above about 8 kHz. Speech recognizers do too, but you'd miss it in music.
+The 8k models ignore everything above about 8 kHz. Speech recognizers do too, but you'd miss it in music. The HTD models
+are a second try; the [first series](#the-first-htd-series) was slower for its quality, and only HTD_8k_d1 made the cut.
 
 ## Run one
 
@@ -77,23 +78,32 @@ HTDemucs is really two networks. One looks at the spectrogram, the other listens
 compares notes between them. We cut the waveform half completely. That left two of the transformer's five layers with
 nothing to compare, so they went too.
 
-Then we cut the treble, gave the transformer coarser time steps, and removed the decoder's DConvs, small filters that
-run along time. What's left does 11 to 27% of HTDemucs's math. Training took two hours and about $3 on eight RTX 3090s.
-[More on that here](htd).
+Then we cut the treble and gave the transformer coarser time steps. In the two most detailed levels, the DConvs (small
+filters that run along time) normalize with fixed statistics instead of measuring each song, so that step folds into
+the convolution before it. What's left does 11 to 23% of HTDemucs's math. The second series took about eight hours and $10
+of rented RTX 3090s, experiments included. [More on that here](htd).
+
+#### The first HTD series
+
+The first series (HTD_16k_HQ, HTD_11k_HQ, an older HTD_11k_Fast and HTD_8k_Fast) cut the decoder's DConvs instead and
+kept the normalization as it was. Each model in the second series is 0.2 to 0.3 dB cleaner than the one it replaced, and
+at least as fast in LiteRT.js on WebGPU, so we didn't release the first. HTD_8k_d1, the fastest, is from it: we tried a
+second-series version, which tied it on quality.
 
 ### What we learned
 
 - **Removing a whole block can beat shrinking everything.** Voc_FT_4x lost its top TDFs but kept more treble, and it's
   cleaner than Voc_FT_4x_8k at nearly the same speed.
 - **Some blocks you can't touch.** Removing the second level's TDFs as well cost another 0.4 dB.
-- **The decoder's DConvs probably weren't free.** A pilot run said they were, so we cut them from every HTD model. Our
-  best guess now is that it cost 0.3 to 0.5 dB.
+- **Check what a pilot run calls free.** One said the decoder's DConvs were, so the first HTD series cut them. They
+  were worth 0.4 dB. The second series keeps them and gets its speed back by folding the normalization, which costs LiteRT.js on
+  WebGPU far more time than its arithmetic suggests.
 - **Avoid layers 40 channels wide.** They break WebGPU on Snapdragon X1 Elite laptops.
 
 ## Going even faster
 
 LiteRT.js is the easy way to run these in a browser. The fastest is [our own WebGPU engine](htd/engine), which runs the
-HTD models up to twice as fast again: 97× realtime for HTD_8k_d1 on that same mini PC. It's rough, and for now it only
+HTD models up to twice as fast again: 98× realtime for HTD_8k_d1 on that same mini PC. It's rough, and for now it only
 loads our raw training exports, not the files on Hugging Face.
 
 There are more numbers for [T4s](results/t4.md), and [`eval/`](eval) has everything you need to check our quality scores

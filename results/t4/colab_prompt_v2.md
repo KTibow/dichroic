@@ -1,4 +1,4 @@
-You're on a Google Colab Tesla T4. Benchmark the speed of 14 small vocal-separation networks ("HTD students") against
+You're on a Google Colab Tesla T4. Benchmark the speed of 15 small vocal-separation networks ("HTD students") against
 stock HTDemucs and two existing models, Voc_FT_5x and Voc_FT_3x, all in this one session under one protocol. This is a
 speed test only. The students run with random weights, because GPU latency doesn't depend on weight values. Don't change
 the protocol to make any model look better. If something fails, report the error and traceback; don't work around it
@@ -9,7 +9,7 @@ silently.
 `pip install onnx onnx2torch onnxruntime-gpu onnxconverter-common demucs==4.1.0`. Keep Colab's preinstalled torch.
 Record `torch.__version__`, the CUDA version, the driver, the GPU name and the CPU.
 
-## 2. The 14 students: save this exactly as `htd_students.py` and import it. Don't modify it.
+## 2. The 15 students: save this exactly as `htd_students.py` and import it. Don't modify it.
 
 Each student is HTDemucs's frequency branch only, vocals only, at reduced width. Waveform `[B, 2, 343040]` (7.78 s,
 44.1 kHz stereo) → vocals `[B, 2, 343040]`. `forward` is `stft` → `core` → `istft`.
@@ -27,10 +27,10 @@ class DConvBlock(nn.Module):  # HTDemucs DConv residual sub-block; norm=False: G
         h = F.glu(s.norm2(s.conv2(F.gelu(s.norm1(s.conv1(x))))), 1)
         return x + s.scale.view(1, -1, 1) * h
 
-class DConv(nn.Module):  # "full" = 2 sub-blocks (dilation 1, 2); "d1" = 1 sub-block; "fold" = 2 sub-blocks, no GroupNorm
+class DConv(nn.Module):  # "full" = 2 sub-blocks (dilation 1, 2); "d1" = 1 sub-block; "fold" = no GroupNorm; "d1_fold" = both
     def __init__(s, c, mode):
-        super().__init__(); n = 1 if mode == "d1" else 2
-        s.layers = nn.ModuleList([DConvBlock(c, 2**d, norm=mode != "fold") for d in range(n)])
+        super().__init__(); n = 1 if mode in ("d1", "d1_fold") else 2
+        s.layers = nn.ModuleList([DConvBlock(c, 2**d, norm=mode not in ("fold", "d1_fold")) for d in range(n)])
     def forward(s, x):  # x: [B, C, F, T]; convolves along time, per frequency row
         B, C, Fr, T = x.shape; y = x.permute(0, 2, 1, 3).reshape(B * Fr, C, T)
         for l in s.layers: y = l(y)
@@ -139,6 +139,7 @@ D1 = dict(enc=("d1",) * 4, dec=("none",) * 4)
 LIVE = dict(enc=("full",) * 4, dec=("full",) * 4)           # v2: DConv everywhere, live GroupNorm
 HIRES = dict(enc=("fold", "fold", "full", "full"), dec=("fold", "fold", "full", "full"))  # v2: GN folded on levels 0-1
 ALL = dict(enc=("fold",) * 4, dec=("fold",) * 4)            # v2: GN folded everywhere
+D1_GN = dict(enc=("d1_fold", "d1_fold", "d1", "d1"), dec=("none",) * 4)  # v2 d1: 1 sub-block, GN folded on levels 0-1
 STUDENTS = {  # name: dim_f, DConv modes, tpool, FFN width
     "HTD_16k_HQ":          dict(dim_f=1536, tpool=2, ffn=2048, **OLD, **C384),
     "HTD_11k_HQ":          dict(dim_f=1024, tpool=2, ffn=2048, **OLD, **C384),
@@ -154,6 +155,7 @@ STUDENTS = {  # name: dim_f, DConv modes, tpool, FFN width
     "HTD_11k_Fast_gn_all": dict(dim_f=1024, tpool=4, ffn=1024, **ALL, **C384),
     "HTD_8k_ASR_GN":       dict(dim_f=768,  tpool=4, ffn=1024, **HIRES, **C384),
     "HTD_8k_ASR_gn_all":   dict(dim_f=768,  tpool=4, ffn=1024, **ALL, **C384),
+    "HTD_8k_d1_GN":        dict(dim_f=768,  tpool=4, ffn=1024, **D1_GN, **C384),
 }
 ```
 
@@ -185,7 +187,7 @@ net = onnx2torch.convert(m).eval()   # input [1, 4, dim_f, 512]: dim_f = 1536 (5
   `dim_t=512` and chunk = 1024 × 511 = 523264 samples (11.87 s). Keep the lowest `dim_f` bins, use the same 4-channel
   (L re, L im, R re, R im) layout, zero-pad to 3841 bins for the iSTFT, and multiply the output by 1.021.
 
-## 4. Protocol (identical for all 17 models)
+## 4. Protocol (identical for all 18 models)
 
 - `torch.backends.cudnn.benchmark = True`, batch 1, NCHW. Time end to end on the GPU, from a waveform already on the GPU
   to the vocals waveform on the GPU, including STFT and iSTFT, with `torch.cuda.synchronize()` around each run. Report the

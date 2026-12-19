@@ -60,7 +60,8 @@ def panel(ax, m, htd, style, fs=1.0, name=None, numbers=False):
                 if full:
                     diamond(ax, dx, dy, 20, dots, fs=fs)
                 elif kept:
-                    diamond(ax, dx, dy, 20 if m["dconv"] == 2 or side > 0 else 7, dots, gone=side > 0, fs=fs)
+                    gone = side > 0 and not m["dec_dconv"]  # side > 0 is the decoder
+                    diamond(ax, dx, dy, 20 if m["dconv"] == 2 or side > 0 else 7, dots, gone=gone, fs=fs)
         # Transformer: layers 0, 2, 4 look within a network, 1 and 3 across at the other one
         for i in range(5):
             x, y, w0 = cx + (i - 2) * 74, -4.35, 56

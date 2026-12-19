@@ -1,0 +1,25 @@
+{
+  "stage": "d1",
+  "teacher": "inits/vocft_t512.onnx",
+  "defaults": {
+    "bs": 6,
+    "lr": 0.0003,
+    "lr_min_ratio": 0.02,
+    "warmup": 500,
+    "p_remix": 0.35,
+    "max_steps": 9000,
+    "eval_every": 3000
+  },
+  "jobs": [
+    {
+      "gpu": 0,
+      "name": "HTD_8k_d1_GN",
+      "role": "d1_successor",
+      "parent": "HTD_8k_ASR_GN (cut to enc d1, no dec DConv, L0-1 GN folded, recalibrated)",
+      "seed": 42,
+      "lr": 0.0003,
+      "cfg": {"dim_f": 768, "dim_t": 336, "chs": [48, 96, 192, 384], "chs_enc": null, "chs_dec": null, "dconv_enc": ["d1_gn_fixed", "d1_gn_fixed", "d1", "d1"], "dconv_dec": ["none", "none", "none", "none"], "dec_rw_k": [3, 3, 3, 3], "dconv_act": "gelu", "dconv_comp": 8, "tpool": 4, "keep_layers": [0, 2, 4], "bot_dim": 512, "t_hidden_scale": 2.0, "t_heads": 8},
+      "init": "inits/HTD_8k_d1_GN.pt"
+    }
+  ]
+}

@@ -9,10 +9,10 @@
   "Voc_FT_5x"
  ],
  "HTDemucs": [
-  "HTD_16k_HQ",
-  "HTD_11k_HQ",
+  "HTD_16k",
+  "HTD_11k",
   "HTD_11k_Fast",
-  "HTD_8k_Fast",
+  "HTD_8k",
   "HTD_8k_d1"
  ],
  "devices": {
@@ -46,8 +46,8 @@
    "label_below": [
     "Voc_FT_2x",
     "Voc_FT_4x_8k",
-    "HTD_11k_HQ",
-    "HTD_8k_Fast"
+    "HTD_11k",
+    "HTD_8k"
    ]
   },
   "cpu": {
@@ -76,8 +76,8 @@
    "label_below": [
     "Voc_FT_2x",
     "Voc_FT_4x_8k",
-    "HTD_11k_HQ",
-    "HTD_8k_Fast"
+    "HTD_11k",
+    "HTD_8k"
    ]
   },
   "t4": {
@@ -109,8 +109,8 @@
    "label_below": [
     "Voc_FT_2x",
     "Voc_FT_4x_8k",
-    "HTD_11k_HQ",
-    "HTD_8k_Fast"
+    "HTD_11k",
+    "HTD_8k"
    ]
   }
  }

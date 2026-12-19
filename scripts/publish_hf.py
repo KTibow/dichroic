@@ -90,7 +90,19 @@ def mb(path):
 
 
 def how_made_htd(m, htd):
-    dconv = (" and half of the encoder's" if m["dconv"] == 1 else "")
+    if m["dec_dconv"]:
+        polished = m["short"] in ("HTD_16k", "HTD_11k")
+        cuts = f"""- **Folded normalization.** In the top two levels, the DConvs (small filters that run along time) normalize with
+  fixed statistics, so that step folds into the convolution before it. On WebGPU that's about 40% faster, for about 0.1 dB.
+
+It keeps all of HTDemucs's DConvs. The first HTD models dropped the decoder's, and that cost them 0.4 dB."""
+        trained = ("It learned to copy UVR-MDX-NET Voc_FT, a cleaner model than HTDemucs: 15,000 steps as is, 15,000 more "
+                   "with its normalization folded" + (", then 4,500 at a low learning rate on songs it hadn't seen" if polished else "") +
+                   ", on rented RTX 3090s.")
+    else:
+        cuts = ("- **Fewer DConvs.** These small filters run along time. All of the decoder's are gone"
+                + (" and half of the encoder's" if m["dconv"] == 1 else "") + ".")
+        trained = "It then trained for two hours on an RTX 3090 to copy UVR-MDX-NET Voc_FT, a cleaner model than HTDemucs."
     return f"""![What {m["short"]} cut from HTDemucs](https://huggingface.co/{m["repo"]}/resolve/main/anatomy.png)
 
 HTDemucs is really two networks. One looks at the song's spectrogram, the other listens to the raw waveform, and a
@@ -99,10 +111,10 @@ transformer compares notes between them. {m["short"]} makes these cuts:
 - **No waveform half.** The whole second network is gone, along with the two transformer layers that compared the halves.
 - **Less treble.** It stops at {m["band_khz"]:g} kHz instead of 22. Anything higher stays in the instrumental.
 - **A lighter transformer.** Its time steps are {m["tpool"]}× coarser{", and its layers are half as wide inside" if m["ffn"] < 2048 else ""}.
-- **Fewer DConvs.** These small filters run along time. All of the decoder's are gone{dconv}.
+{cuts}
 
-What's left does {m["gmac"] / htd["gmac"]:.0%} of HTDemucs's math. It then trained for two hours on an RTX 3090 to copy UVR-MDX-NET Voc_FT,
-a cleaner model than HTDemucs. [Training code and details]({GITHUB}/tree/main/htd).
+What's left does {m["gmac"] / htd["gmac"]:.0%} of HTDemucs's math. {trained}
+[Training code and details]({GITHUB}/tree/main/htd).
 """
 
 
@@ -218,7 +230,7 @@ def main():
             "band_khz": m["band_khz"],
             "compensate": 1.021 if vft else 1.0,
             "recommended_overlap": 1.0,
-            **({"layout": m["layout"]} if vft else {k: m[k] for k in ("tpool", "ffn", "dconv")}),
+            **({"layout": m["layout"]} if vft else {k: m[k] for k in ("tpool", "ffn", "dconv", "dec_dconv", "gn_fold")}),
             "metrics": {k: m[k] for k in ("musdb30", "cc30", "pub") if m.get(k) is not None},
             "webgpu": {"x_htdemucs": m["x_htd"], "x_realtime": m["x_rt"], "ms_per_chunk": m["ms_chunk"],
                        "composer_song_x_realtime": m["composer_x_rt"]},

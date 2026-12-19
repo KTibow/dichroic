@@ -16,10 +16,15 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 VOC_FT = {"Voc_FT_litert": ("Voc_FT_litert", 3072), "Voc_FT_2x": ("Voc_FT_2x", 2048), "Voc_FT_3x": ("Voc_FT_3x_h48", 2048),
           "Voc_FT_4x": ("Voc_FT_4x", 2048), "Voc_FT_4x_8k": ("Voc_FT_4x_8k", 1536), "Voc_FT_5x": ("Voc_FT_5x", 1536)}
 HTD = {"HTD_16k_HQ": 1536, "HTD_16k_Fast": 1536, "HTD_11k_HQ": 1024, "HTD_11k_Fast": 1024, "HTD_11k_Compact": 1024,
-       "HTD_8k_Fast": 768, "HTD_8k_d1": 768, "HTD_8k_Compact": 768}
+       "HTD_8k_Fast": 768, "HTD_8k_d1": 768, "HTD_8k_Compact": 768,
+       # v2 (results/htd_v2): decoder DConvs back, GroupNorm folded on the high-res levels (_GN) or all of them (_gn_all)
+       "HTD_16k_Full": 1536, "HTD_16k_GN": 1536, "HTD_16k_Fast_GN": 1536, "HTD_11k_Full": 1024, "HTD_11k_GN": 1024,
+       "HTD_11k_Fast_GN": 1024, "HTD_11k_Fast_gn_all": 1024, "HTD_8k_ASR_GN": 768, "HTD_8k_ASR_gn_all": 768}
+V2 = ("HTD_16k_Full", "HTD_16k_GN", "HTD_16k_Fast_GN", "HTD_11k_Full", "HTD_11k_GN", "HTD_11k_Fast_GN", "HTD_11k_Fast_gn_all",
+      "HTD_8k_ASR_GN", "HTD_8k_ASR_gn_all")
 # On the CPU, Composer itself times Voc_FT_5x, Voc_FT_3x and Voc_FT_litert (composer_wasm.jsonl); these are the rest.
 CPU = ("HTD_16k_HQ", "HTD_11k_HQ", "HTD_11k_Fast", "HTD_8k_Fast", "HTD_8k_d1", "HTD_8k_Compact",
-       "Voc_FT_4x_8k", "Voc_FT_4x", "Voc_FT_2x")
+       "Voc_FT_4x_8k", "Voc_FT_4x", "Voc_FT_2x") + V2
 
 
 def main():
@@ -38,7 +43,7 @@ def main():
                        cwd=ROOT, check=True)
     w = lambda name, js: json.dump(js, open(os.path.join(out, name), "w"), indent=0)
     w("litert_webgpu.json", [dict(j, accel="webgpu", warm=2, reps=5) for j in jobs])
-    per_chunk_cpu = ("HTD_16k_HQ", "HTD_11k_HQ", "HTD_11k_Fast", "HTD_8k_Fast", "HTD_8k_d1", "Voc_FT_5x", "Voc_FT_3x", "Voc_FT_litert")
+    per_chunk_cpu = ("HTD_16k_HQ", "HTD_11k_HQ", "HTD_11k_Fast", "HTD_8k_Fast", "HTD_8k_d1", "Voc_FT_5x", "Voc_FT_3x", "Voc_FT_litert") + V2
     w("litert_wasm.json", [dict(j, accel="wasm", threads=1, warm=1, reps=2) for j in jobs if j["name"] in per_chunk_cpu])
     w("song_webgpu.json", [dict(j, accel="webgpu", song=os.path.abspath(a.song), passes=1) for j in jobs])
     w("song_wasm.json", [dict(j, accel="wasm", threads=1, song=os.path.abspath(a.short), passes=1) for j in jobs if j["name"] in CPU])

@@ -8,7 +8,7 @@ distilled from Voc_FT.
 right imag; STFT n_fft 4096, hop 1024, periodic Hann, centered, lowest dim_f bins) -> the vocals' spectrogram, same
 layout. Unlike the Voc_FT family there's no output gain. Parameter names match HTDemucs's where the weights came from.
 
-The published models (HTD_16k_HQ ... HTD_8k_d1) have DConv blocks in the encoder only. The v2 models also have them in
+The first series (HTD_16k_HQ ... HTD_8k_d1) has DConv blocks in the encoder only. v2 also has them in
 the decoder (after the rewrite's GLU, before conv_tr), and on some levels their GroupNorms were folded into the convs
 ("fold": no norm at all). `from_onnx` reads either kind of ONNX file: a deployment export (`src/htd_export.py`: the
 fp32 `model.onnx`, or `model_fp16.onnx`, whose weights are upcast to fp32) or the published models' raw training
@@ -149,7 +149,7 @@ STUDENTS = {  # name: dim_f, DConv modes, tpool, FFN width
     "HTD_16k_HQ":          dict(dim_f=1536, tpool=2, ffn=2048, **OLD, **C384),
     "HTD_16k_Fast":        dict(dim_f=1536, tpool=4, ffn=1024, **OLD, **C384),
     "HTD_11k_HQ":          dict(dim_f=1024, tpool=2, ffn=2048, **OLD, **C384),
-    "HTD_11k_Fast":        dict(dim_f=1024, tpool=4, ffn=1024, **OLD, **C384),
+    "HTD_11k_Fast_v1":     dict(dim_f=1024, tpool=4, ffn=1024, **OLD, **C384),  # trained as HTD_11k_Fast
     "HTD_11k_Compact":     dict(dim_f=1024, tpool=4, ffn=768,  **OLD, **C256),
     "HTD_8k_Fast":         dict(dim_f=768,  tpool=4, ffn=1024, **OLD, **C384),
     "HTD_8k_d1":           dict(dim_f=768,  tpool=4, ffn=1024, **D1, **C384),
@@ -164,6 +164,9 @@ STUDENTS = {  # name: dim_f, DConv modes, tpool, FFN width
     "HTD_8k_ASR_GN":       dict(dim_f=768,  tpool=4, ffn=1024, **HIRES, **C384),
     "HTD_8k_ASR_gn_all":   dict(dim_f=768,  tpool=4, ffn=1024, **ALL, **C384),
 }
+# The v2 models on Hugging Face, by their training names above
+STUDENTS.update(HTD_16k=STUDENTS["HTD_16k_Fast_GN"], HTD_11k=STUDENTS["HTD_11k_GN"],
+                HTD_11k_Fast=STUDENTS["HTD_11k_Fast_GN"], HTD_8k=STUDENTS["HTD_8k_ASR_GN"])
 
 
 def from_onnx(path, name):

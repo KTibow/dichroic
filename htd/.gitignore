@@ -18,3 +18,9 @@
 !bench/bench_gpu.mjs
 !bench/bench.js
 !bench/bench.html
+# The second series (results/htd_v2/LOG.md has the order they ran in)
+!v2_train.py
+!htd_v2_*.py
+!scripts/launch_v2_8gpu.sh
+!scripts/run_v2_stage.py
+!scripts/stage_v2_bundle.sh

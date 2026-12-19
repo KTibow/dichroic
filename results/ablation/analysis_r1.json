@@ -1,0 +1,405 @@
+{
+  "sd_seed": 0.06887,
+  "df_seed": 1,
+  "ctrl_spreads": {
+    "1": 0.0974
+  },
+  "rows": [
+    {
+      "arm_key": "dec_no_top2",
+      "kind": "cut",
+      "desc": "Cut top 2 decoder DConvs (L0,L1): dconv_dec=(none,none,full,full)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "arm_musdb30_mean": 8.4738,
+      "delta_db": -0.2461,
+      "loss_db": 0.2461,
+      "ci95_lo": -1.0276,
+      "ci95_hi": 0.5354,
+      "se_clip": 0.025,
+      "se_seed": 0.0844,
+      "se_total": 0.088,
+      "df_eff": 1.2,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": null,
+      "litert_saved_ms": null,
+      "custom_ms": null,
+      "custom_saved_ms": null,
+      "cpu_ms": null,
+      "cpu_saved_ms": null,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "dec_none",
+      "kind": "cut",
+      "desc": "Cut all 4 decoder DConvs: dconv_dec=(none,none,none,none)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "arm_musdb30_mean": 8.3534,
+      "delta_db": -0.3664,
+      "loss_db": 0.3664,
+      "ci95_lo": -0.9916,
+      "ci95_hi": 0.2587,
+      "se_clip": 0.0351,
+      "se_seed": 0.0844,
+      "se_total": 0.0914,
+      "df_eff": 1.4,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": null,
+      "litert_saved_ms": null,
+      "custom_ms": null,
+      "custom_saved_ms": null,
+      "cpu_ms": null,
+      "cpu_saved_ms": null,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "enc_d1",
+      "kind": "cut",
+      "desc": "Cut encoder DConv to 1 sub-block: dconv_enc=(d1,d1,d1,d1)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "arm_musdb30_mean": 8.4898,
+      "delta_db": -0.2301,
+      "loss_db": 0.2301,
+      "ci95_lo": -0.5579,
+      "ci95_hi": 0.0978,
+      "se_clip": 0.0923,
+      "se_seed": 0.0844,
+      "se_total": 0.1251,
+      "df_eff": 4.7,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": null,
+      "litert_saved_ms": null,
+      "custom_ms": null,
+      "custom_saved_ms": null,
+      "cpu_ms": null,
+      "cpu_saved_ms": null,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "d1",
+          "d1",
+          "d1",
+          "d1"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "fullband_2048",
+      "kind": "putback",
+      "desc": "Put back full band: dim_f=2048 (22.0 kHz)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "arm_musdb30_mean": 8.9227,
+      "delta_db": 0.2028,
+      "loss_db": -0.2028,
+      "ci95_lo": -0.3174,
+      "ci95_hi": 0.7231,
+      "se_clip": 0.0438,
+      "se_seed": 0.0844,
+      "se_total": 0.095,
+      "df_eff": 1.6,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": null,
+      "litert_saved_ms": null,
+      "custom_ms": null,
+      "custom_saved_ms": null,
+      "cpu_ms": null,
+      "cpu_saved_ms": null,
+      "cfg": {
+        "dim_f": 2048,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 2,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "tpool1",
+      "kind": "putback",
+      "desc": "Put back tpool=1 (no temporal pooling before transformer)",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "arm_musdb30_mean": 8.729,
+      "delta_db": 0.0092,
+      "loss_db": -0.0092,
+      "ci95_lo": -0.8991,
+      "ci95_hi": 0.9174,
+      "se_clip": 0.0174,
+      "se_seed": 0.0844,
+      "se_total": 0.0861,
+      "df_eff": 1.1,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": null,
+      "litert_saved_ms": null,
+      "custom_ms": null,
+      "custom_saved_ms": null,
+      "cpu_ms": null,
+      "cpu_saved_ms": null,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 1,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    },
+    {
+      "arm_key": "tpool4",
+      "kind": "cut",
+      "desc": "Cut temporal pooling to tpool=4",
+      "n_seeds": 1,
+      "rounds": [
+        1
+      ],
+      "arm_musdb30_mean": 8.6238,
+      "delta_db": -0.0961,
+      "loss_db": 0.0961,
+      "ci95_lo": -0.5717,
+      "ci95_hi": 0.3795,
+      "se_clip": 0.0486,
+      "se_seed": 0.0844,
+      "se_total": 0.0973,
+      "df_eff": 1.8,
+      "verdict": "COULDNT_TELL",
+      "litert_ms": null,
+      "litert_saved_ms": null,
+      "custom_ms": null,
+      "custom_saved_ms": null,
+      "cpu_ms": null,
+      "cpu_saved_ms": null,
+      "cfg": {
+        "dim_f": 1024,
+        "dim_t": 336,
+        "chs": [
+          48,
+          96,
+          192,
+          384
+        ],
+        "chs_enc": null,
+        "chs_dec": null,
+        "dconv_enc": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dconv_dec": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "dec_rw_k": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dconv_act": "gelu",
+        "dconv_comp": 8,
+        "tpool": 4,
+        "keep_layers": [
+          0,
+          2,
+          4
+        ],
+        "bot_dim": 512,
+        "t_hidden_scale": 4.0,
+        "t_heads": 8
+      }
+    }
+  ]
+}

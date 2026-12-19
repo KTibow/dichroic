@@ -37,3 +37,9 @@ node_modules/
 .venv-*/
 .DS_Store
 *.log
+
+# Training and bench scratch (weights, per-run audio scores)
+results/htd_v2/runs_*/
+results/htd_v2/_speed_work/
+results/htd_v2/agy.*
+results/ablation/_bench_*/

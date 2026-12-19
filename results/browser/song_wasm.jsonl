@@ -1,11 +1,20 @@
-# 2026-12-14T19:16:20-08:00 load 1.28 2.39 2.81
-{"name":"HTD_8k_d1","accel":"wasm","pass":0,"load":1.26,"xRT":4.76,"songS":60,"songMs":[12595],"msMedian":12594.65000000596,"compileMs":388,"sdr":null}
-{"name":"Voc_FT_4x_8k","accel":"wasm","pass":0,"load":1.37,"xRT":0.63,"songS":60,"songMs":[94551],"msMedian":94550.96999999881,"compileMs":265,"sdr":null}
-{"name":"HTD_16k_HQ","accel":"wasm","pass":0,"load":1.45,"xRT":1.82,"songS":60,"songMs":[32999],"msMedian":32998.92499999702,"compileMs":409,"sdr":null}
-{"name":"HTD_11k_HQ","accel":"wasm","pass":0,"load":1.53,"xRT":2.66,"songS":60,"songMs":[22572],"msMedian":22571.710000008345,"compileMs":424,"sdr":null}
-{"name":"Voc_FT_2x","accel":"wasm","pass":0,"load":2.05,"xRT":0.3,"songS":60,"songMs":[197204],"msMedian":197204.00999999046,"compileMs":420,"sdr":null}
-{"name":"Voc_FT_4x","accel":"wasm","pass":0,"load":2.08,"xRT":0.54,"songS":60,"songMs":[111166],"msMedian":111166.49000000954,"compileMs":217,"sdr":null}
-{"name":"HTD_8k_Compact","accel":"wasm","pass":0,"load":1.35,"xRT":5.63,"songS":60,"songMs":[10649],"msMedian":10649.379999995232,"compileMs":240,"sdr":null}
-{"name":"HTD_11k_Fast","accel":"wasm","pass":0,"load":1.55,"xRT":3.42,"songS":60,"songMs":[17541],"msMedian":17540.72999998927,"compileMs":442,"sdr":null}
-{"name":"HTD_8k_Fast","accel":"wasm","pass":0,"load":1.5,"xRT":4.56,"songS":60,"songMs":[13164],"msMedian":13163.894999995828,"compileMs":378,"sdr":null}
-# 2026-12-14T19:25:05-08:00 load 1.52 2.00 2.47
+# 2026-12-18T11:17:02-08:00 load 5.04 4.22 3.96
+{"name":"Voc_FT_2x","accel":"wasm","pass":0,"load":5.04,"xRT":0.31,"songS":60,"songMs":[190656],"msMedian":190656.11500000954,"compileMs":438,"sdr":null}
+{"name":"HTD_8k_Fast","accel":"wasm","pass":0,"load":1.58,"xRT":4.52,"songS":60,"songMs":[13267],"msMedian":13267.125,"compileMs":408,"sdr":null}
+{"name":"Voc_FT_4x","accel":"wasm","pass":0,"load":1.52,"xRT":0.57,"songS":60,"songMs":[105928],"msMedian":105927.96000003815,"compileMs":210,"sdr":null}
+{"name":"Voc_FT_4x_8k","accel":"wasm","pass":0,"load":1.18,"xRT":0.64,"songS":60,"songMs":[93337],"msMedian":93336.94499999285,"compileMs":257,"sdr":null}
+{"name":"HTD_11k_Fast_GN","accel":"wasm","pass":0,"load":1.13,"xRT":3.24,"songS":60,"songMs":[18519],"msMedian":18518.969999969006,"compileMs":442,"sdr":null}
+{"name":"HTD_11k_Fast_gn_all","accel":"wasm","pass":0,"load":1.41,"xRT":3.35,"songS":60,"songMs":[17932],"msMedian":17931.50499999523,"compileMs":419,"sdr":null}
+{"name":"HTD_8k_ASR_gn_all","accel":"wasm","pass":0,"load":1.86,"xRT":4.41,"songS":60,"songMs":[13594],"msMedian":13593.67000001669,"compileMs":426,"sdr":null}
+{"name":"HTD_16k_HQ","accel":"wasm","pass":0,"load":1.95,"xRT":1.9,"songS":60,"songMs":[31660],"msMedian":31659.99500000477,"compileMs":426,"sdr":null}
+{"name":"HTD_11k_GN","accel":"wasm","pass":0,"load":1.62,"xRT":2.78,"songS":60,"songMs":[21597],"msMedian":21596.80000001192,"compileMs":492,"sdr":null}
+{"name":"HTD_8k_d1","accel":"wasm","pass":0,"load":1.45,"xRT":4.76,"songS":60,"songMs":[12604],"msMedian":12604.355000019073,"compileMs":445,"sdr":null}
+{"name":"HTD_11k_Fast","accel":"wasm","pass":0,"load":2.03,"xRT":3.36,"songS":60,"songMs":[17839],"msMedian":17839.24500000477,"compileMs":416,"sdr":null}
+{"name":"HTD_8k_ASR_GN","accel":"wasm","pass":0,"load":2.06,"xRT":4.36,"songS":60,"songMs":[13763],"msMedian":13762.580000042915,"compileMs":436,"sdr":null}
+{"name":"HTD_11k_Full","accel":"wasm","pass":0,"load":2.04,"xRT":2.09,"songS":60,"songMs":[28767],"msMedian":28767.28499996662,"compileMs":432,"sdr":null}
+{"name":"HTD_16k_Fast_GN","accel":"wasm","pass":0,"load":1.63,"xRT":2.14,"songS":60,"songMs":[28016],"msMedian":28015.524999976158,"compileMs":447,"sdr":null}
+{"name":"HTD_16k_Full","accel":"wasm","pass":0,"load":1.77,"xRT":1.68,"songS":60,"songMs":[35721],"msMedian":35720.689999997616,"compileMs":480,"sdr":null}
+{"name":"HTD_16k_GN","accel":"wasm","pass":0,"load":1.74,"xRT":1.82,"songS":60,"songMs":[32920],"msMedian":32920.314999997616,"compileMs":473,"sdr":null}
+{"name":"HTD_8k_Compact","accel":"wasm","pass":0,"load":1.66,"xRT":5.37,"songS":60,"songMs":[11178],"msMedian":11178.305000007153,"compileMs":283,"sdr":null}
+{"name":"HTD_11k_HQ","accel":"wasm","pass":0,"load":1.86,"xRT":2.88,"songS":60,"songMs":[20815],"msMedian":20814.52000004053,"compileMs":441,"sdr":null}
+# 2026-12-18T11:29:15-08:00 load 2.02 1.97 2.70

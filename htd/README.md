@@ -2,9 +2,9 @@
 
 ![What each HTD model cut from HTDemucs](../results/anatomy_htd.png)
 
-Each `HTD_*` model is HTDemucs's frequency branch alone, vocals only, cut down and then trained to imitate Voc_FT.
+Each HTD model is HTDemucs's frequency branch alone, vocals only, cut down and then trained to imitate Voc_FT.
 The reference definition for using them is [`src/htd_student.py`](../src/htd_student.py); this folder holds the code
-that made them.
+that made them. This is how the first series was made; [the second series](#the-second-series) changed a few things.
 
 1. **Start from HTDemucs.** The weights come from `htdemucs_ft`'s vocals model (Meta, MIT, checkpoint
    `04573f0d`). The time branch is dropped. The frequency branch keeps its four encoder and decoder levels and three
@@ -30,6 +30,31 @@ them scores 9.11 dB on musdb30 to HTD_11k_HQ's 8.66, but it also trained longer,
 0.5 dB lost, for 6 to 9% more speed on a Vega 8.
 
 The scripts are kept as they were run; their paths are the build machine's.
+
+## The second series
+
+The second series fixes that. Before training them, an ablation (`ablation_*.py`, `results/ablation/`) measured each cut
+against an uncut control: the decoder's DConvs were worth 0.37 to 0.39 dB. In LiteRT.js, folding the DConvs' GroupNorm
+saves more time than deleting the decoder's DConvs does, so the second series keeps them and folds that instead.
+
+`arch.py`'s `FixedGroupNorm1` normalizes with a fixed mean and variance, so after training it folds into the convolution
+before it and the graph has no norm left. Folding it everywhere cost 0.2 dB; folding it in the two most detailed levels
+only, where it's slowest, cost half that and kept most of the speed. All four of its models do that.
+
+Gemini (Antigravity) ran it on rented 8× RTX 3090 nodes for about $10, in stages it planned and logged in
+[`results/htd_v2/LOG.md`](../results/htd_v2/LOG.md): a short race between fold variants (`htd_v2_prep_race.py`), 15,000
+steps with live GroupNorm, starting from HTDemucs's weights as before (`htd_v2_prep_s2a.py`), calibrating the fixed statistics on 20
+held-out clips (`htd_v2_calib.py`, `htd_v2_prep_s2b.py`) and 15,000 more steps folded, then for HTD_16k and HTD_11k
+4,500 low-learning-rate steps on songs it hadn't seen. `v2_train.py` is the trainer, `scripts/launch_v2_8gpu.sh` the
+launcher, `htd_v2_export_and_parity.py` the export. Every score, speed and interval is in
+[`results/htd_v2/RESULTS.md`](../results/htd_v2/RESULTS.md), under the training names: HTD_16k is `HTD_16k_Fast_GN`,
+HTD_11k `HTD_11k_GN`, HTD_11k_Fast `HTD_11k_Fast_GN`, HTD_8k `HTD_8k_ASR_GN`. (The first series' HTD_11k_Fast is
+`HTD_11k_Fast_v1` in `src/htd_student.py`.) A second-series HTD_8k_d1 (`htd_v2_prep_d1.py`: one DConv sub-block per
+encoder level, folded on the top two, none in the decoder) reached 7.95 dB on musdb30 to the first's 7.96, so the
+first is the one published.
+
+The best model from that run keeps everything live at 16.5 kHz: 9.12 dB on musdb30, statistically tied with HTDemucs
+(9.20 in the same harness) and 4× its speed, but slower than Voc_FT_5x, which is cleaner. So it isn't published.
 
 ## The fastest engine for them
 

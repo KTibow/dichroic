@@ -1,11 +1,11 @@
-# 2026-12-14T18:50:58-08:00 load 1.27 1.52 2.72
+# 2026-12-18T11:44:04-08:00 load 2.17 3.72 3.82
 [
   {
     "url": "/results/s2_runs/runs/HTD_16k_HQ/core.onnx",
     "f16": true,
     "halfConv": true,
     "halfGemm": false,
-    "liftMs": 90,
+    "liftMs": 87,
     "F": 1536,
     "T": 336,
     "chs": [
@@ -14,22 +14,22 @@
       192,
       384
     ],
-    "createMs": 866,
+    "createMs": 959,
     "gpuMiB": 243,
     "flops": 91.66,
     "nKernels": 74,
     "msAll": [
-      194,
-      189.9,
-      191.6,
-      190.3,
-      190
+      193.3,
+      191.3,
+      192.3,
+      191.2,
+      190.6
     ],
-    "msMedian": 190.3,
-    "msMin": 189.9,
-    "xrt": 40.88,
+    "msMedian": 191.3,
+    "msMin": 190.6,
+    "xrt": 40.66,
     "snr": {
-      "snr": 55.49,
+      "snr": 57.66,
       "bad": 0
     }
   },
@@ -38,7 +38,7 @@
     "f16": true,
     "halfConv": true,
     "halfGemm": false,
-    "liftMs": 76,
+    "liftMs": 67,
     "F": 1536,
     "T": 336,
     "chs": [
@@ -47,22 +47,22 @@
       192,
       384
     ],
-    "createMs": 621,
+    "createMs": 576,
     "gpuMiB": 216.2,
     "flops": 73.9,
     "nKernels": 74,
     "msAll": [
-      153.2,
-      148.1,
-      148.2,
-      147.4,
-      148.6
+      167,
+      143.1,
+      150.2,
+      150.2,
+      148.9
     ],
-    "msMedian": 148.2,
-    "msMin": 147.4,
-    "xrt": 52.49,
+    "msMedian": 150.2,
+    "msMin": 143.1,
+    "xrt": 51.79,
     "snr": {
-      "snr": 55.18,
+      "snr": 57.7,
       "bad": 0
     }
   },
@@ -71,7 +71,7 @@
     "f16": true,
     "halfConv": true,
     "halfGemm": false,
-    "liftMs": 77,
+    "liftMs": 83,
     "F": 1024,
     "T": 336,
     "chs": [
@@ -80,22 +80,22 @@
       192,
       384
     ],
-    "createMs": 1268,
+    "createMs": 1403,
     "gpuMiB": 220.8,
     "flops": 59.72,
     "nKernels": 76,
     "msAll": [
-      129,
-      130.4,
-      127.7,
-      128.8,
-      128.9
+      136.3,
+      132.7,
+      133.2,
+      129.8,
+      128.5
     ],
-    "msMedian": 128.9,
-    "msMin": 127.7,
-    "xrt": 60.35,
+    "msMedian": 132.7,
+    "msMin": 128.5,
+    "xrt": 58.62,
     "snr": {
-      "snr": 55.59,
+      "snr": 57.27,
       "bad": 0
     }
   },
@@ -104,7 +104,7 @@
     "f16": true,
     "halfConv": true,
     "halfGemm": false,
-    "liftMs": 65,
+    "liftMs": 73,
     "F": 1024,
     "T": 336,
     "chs": [
@@ -113,22 +113,22 @@
       192,
       384
     ],
-    "createMs": 628,
+    "createMs": 557,
     "gpuMiB": 198.9,
     "flops": 48.92,
     "nKernels": 76,
     "msAll": [
-      103.7,
-      99.7,
-      99.1,
-      100.1,
-      102.4
+      103.1,
+      104.7,
+      107.2,
+      106.4,
+      110.3
     ],
-    "msMedian": 100.1,
-    "msMin": 99.1,
-    "xrt": 77.71,
+    "msMedian": 106.4,
+    "msMin": 103.1,
+    "xrt": 73.11,
     "snr": {
-      "snr": 54.78,
+      "snr": 57.4,
       "bad": 0
     }
   },
@@ -137,7 +137,7 @@
     "f16": true,
     "halfConv": true,
     "halfGemm": false,
-    "liftMs": 44,
+    "liftMs": 46,
     "F": 1024,
     "T": 336,
     "chs": [
@@ -146,22 +146,22 @@
       192,
       256
     ],
-    "createMs": 431,
+    "createMs": 442,
     "gpuMiB": 170.4,
     "flops": 41.03,
     "nKernels": 76,
     "msAll": [
-      89.9,
-      96,
-      93.2,
+      93.5,
+      95.9,
+      95.1,
       92.6,
-      92.2
+      95
     ],
-    "msMedian": 92.6,
-    "msMin": 89.9,
-    "xrt": 84,
+    "msMedian": 95,
+    "msMin": 92.6,
+    "xrt": 81.88,
     "snr": {
-      "snr": 54.25,
+      "snr": 56.16,
       "bad": 0
     }
   },
@@ -170,7 +170,7 @@
     "f16": true,
     "halfConv": true,
     "halfGemm": false,
-    "liftMs": 66,
+    "liftMs": 79,
     "F": 768,
     "T": 336,
     "chs": [
@@ -179,22 +179,22 @@
       192,
       384
     ],
-    "createMs": 704,
+    "createMs": 712,
     "gpuMiB": 165.2,
     "flops": 36.56,
     "nKernels": 76,
     "msAll": [
-      84.8,
-      84.1,
-      84,
-      85,
-      84.7
+      81.6,
+      80.7,
+      79.8,
+      80.9,
+      84.2
     ],
-    "msMedian": 84.7,
-    "msMin": 84,
-    "xrt": 91.84,
+    "msMedian": 80.9,
+    "msMin": 79.8,
+    "xrt": 96.15,
     "snr": {
-      "snr": 55.2,
+      "snr": 57.03,
       "bad": 0
     }
   },
@@ -203,7 +203,7 @@
     "f16": true,
     "halfConv": true,
     "halfGemm": false,
-    "liftMs": 63,
+    "liftMs": 67,
     "F": 768,
     "T": 336,
     "chs": [
@@ -212,22 +212,22 @@
       192,
       384
     ],
-    "createMs": 474,
+    "createMs": 454,
     "gpuMiB": 158.6,
     "flops": 35.81,
     "nKernels": 64,
     "msAll": [
-      82.8,
-      80,
-      77.9,
-      77.4,
-      80.1
+      87.3,
+      81.2,
+      79.4,
+      78.7,
+      78.9
     ],
-    "msMedian": 80,
-    "msMin": 77.4,
-    "xrt": 97.23,
+    "msMedian": 79.4,
+    "msMin": 78.7,
+    "xrt": 97.97,
     "snr": {
-      "snr": 56.16,
+      "snr": 57.14,
       "bad": 0
     }
   },
@@ -236,7 +236,7 @@
     "f16": true,
     "halfConv": true,
     "halfGemm": false,
-    "liftMs": 36,
+    "liftMs": 34,
     "F": 768,
     "T": 336,
     "chs": [
@@ -250,19 +250,316 @@
     "flops": 28.91,
     "nKernels": 64,
     "msAll": [
-      70,
-      74.8,
-      73.1,
-      66.7,
-      76.7
+      71.1,
+      66.5,
+      62.8,
+      73.4,
+      71.8
     ],
-    "msMedian": 73.1,
-    "msMin": 66.7,
-    "xrt": 106.41,
+    "msMedian": 71.1,
+    "msMin": 62.8,
+    "xrt": 109.41,
     "snr": {
-      "snr": 54.64,
+      "snr": 56.94,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_16k_Full/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 81,
+    "F": 1536,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 731,
+    "gpuMiB": 268.2,
+    "flops": 94.63,
+    "nKernels": 98,
+    "msAll": [
+      206.6,
+      206.8,
+      209,
+      208.3,
+      209.8
+    ],
+    "msMedian": 208.3,
+    "msMin": 206.6,
+    "xrt": 37.34,
+    "snr": {
+      "snr": 57.27,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_16k_GN/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 82,
+    "F": 1536,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 576,
+    "gpuMiB": 237.6,
+    "flops": 94.63,
+    "nKernels": 90,
+    "msAll": [
+      230.4,
+      205.4,
+      204.9,
+      206.7,
+      207.6
+    ],
+    "msMedian": 206.7,
+    "msMin": 204.9,
+    "xrt": 37.63,
+    "snr": {
+      "snr": 57.43,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_16k_Fast_GN/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 74,
+    "F": 1536,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 527,
+    "gpuMiB": 210.8,
+    "flops": 76.87,
+    "nKernels": 90,
+    "msAll": [
+      157.7,
+      158.2,
+      157.1,
+      157.5,
+      161.1
+    ],
+    "msMedian": 157.7,
+    "msMin": 157.1,
+    "xrt": 49.33,
+    "snr": {
+      "snr": 57.29,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_11k_Full/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 84,
+    "F": 1024,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 829,
+    "gpuMiB": 238,
+    "flops": 61.7,
+    "nKernels": 100,
+    "msAll": [
+      146.9,
+      147.2,
+      146.4,
+      147.9,
+      148.7
+    ],
+    "msMedian": 147.2,
+    "msMin": 146.4,
+    "xrt": 52.84,
+    "snr": {
+      "snr": 56.6,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_11k_GN/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 83,
+    "F": 1024,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 593,
+    "gpuMiB": 217.6,
+    "flops": 61.7,
+    "nKernels": 92,
+    "msAll": [
+      138.7,
+      138.9,
+      136.2,
+      139.7,
+      137.4
+    ],
+    "msMedian": 138.7,
+    "msMin": 136.2,
+    "xrt": 56.08,
+    "snr": {
+      "snr": 56.94,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_11k_Fast_GN/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 82,
+    "F": 1024,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 547,
+    "gpuMiB": 195.7,
+    "flops": 50.9,
+    "nKernels": 92,
+    "msAll": [
+      114.1,
+      115.5,
+      115.3,
+      114.3,
+      115.5
+    ],
+    "msMedian": 115.3,
+    "msMin": 114.1,
+    "xrt": 67.46,
+    "snr": {
+      "snr": 56.83,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_11k_Fast_gn_all/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 70,
+    "F": 1024,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 550,
+    "gpuMiB": 190.5,
+    "flops": 50.9,
+    "nKernels": 84,
+    "msAll": [
+      106.9,
+      105.7,
+      118.7,
+      104.2,
+      105.4
+    ],
+    "msMedian": 105.7,
+    "msMin": 104.2,
+    "xrt": 73.59,
+    "snr": {
+      "snr": 56.86,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_8k_ASR_GN/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 73,
+    "F": 768,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 741,
+    "gpuMiB": 163,
+    "flops": 38.04,
+    "nKernels": 92,
+    "msAll": [
+      99.3,
+      96.7,
+      122.7,
+      92.8,
+      92
+    ],
+    "msMedian": 96.7,
+    "msMin": 92,
+    "xrt": 80.44,
+    "snr": {
+      "snr": 56.64,
+      "bad": 0
+    }
+  },
+  {
+    "url": "/results/s2_runs/runs/HTD_8k_ASR_gn_all/core.onnx",
+    "f16": true,
+    "halfConv": true,
+    "halfGemm": false,
+    "liftMs": 71,
+    "F": 768,
+    "T": 336,
+    "chs": [
+      48,
+      96,
+      192,
+      384
+    ],
+    "createMs": 587,
+    "gpuMiB": 158.9,
+    "flops": 38.04,
+    "nKernels": 84,
+    "msAll": [
+      83.8,
+      86.5,
+      84.6,
+      84.5,
+      87.8
+    ],
+    "msMedian": 84.6,
+    "msMin": 83.8,
+    "xrt": 91.95,
+    "snr": {
+      "snr": 56.73,
       "bad": 0
     }
   }
 ]
-# 2026-12-14T18:51:15-08:00 load 2.01 1.68 2.74
+# 2026-12-18T11:44:39-08:00 load 1.28 3.32 3.69

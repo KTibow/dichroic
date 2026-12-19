@@ -35,17 +35,17 @@
    "cc30": 13.486,
    "pub": 11.607
   },
-  "HTD_16k_HQ": {
-   "musdb30": 8.814
+  "HTD_16k": {
+   "musdb30": 8.997
   },
-  "HTD_11k_HQ": {
-   "musdb30": 8.656
+  "HTD_11k": {
+   "musdb30": 8.89
   },
   "HTD_11k_Fast": {
-   "musdb30": 8.481
+   "musdb30": 8.737
   },
-  "HTD_8k_Fast": {
-   "musdb30": 8.208
+  "HTD_8k": {
+   "musdb30": 8.434
   },
   "HTD_8k_d1": {
    "musdb30": 7.96
@@ -53,97 +53,169 @@
   "HTD_11k_Compact": {
    "musdb30": 7.9
   },
+  "HTD_16k_HQ": {
+   "musdb30": 8.814
+  },
+  "HTD_8k_Fast": {
+   "musdb30": 8.208
+  },
   "HTD_16k_Fast": {
    "musdb30": 8.66
   },
   "HTD_8k_Compact": {
    "musdb30": 7.196
+  },
+  "HTD_11k_HQ": {
+   "musdb30": 8.656
+  },
+  "HTD_11k_Fast_v1": {
+   "musdb30": 8.481
+  },
+  "HTD_16k_Full": {
+   "musdb30": 9.121
+  },
+  "HTD_16k_GN": {
+   "musdb30": 9.037
+  },
+  "HTD_11k_Full": {
+   "musdb30": 8.986
+  },
+  "HTD_11k_Fast_gn_all": {
+   "musdb30": 8.698
+  },
+  "HTD_8k_ASR_gn_all": {
+   "musdb30": 8.348
   }
  },
  "cpu": {
   "composer": {
-   "HTDemucs": 0.34,
-   "Voc_FT_5x": 0.81,
+   "HTDemucs": 0.33,
+   "Voc_FT_5x": 0.8,
    "Voc_FT_3x": 0.47,
    "Voc_FT_litert": 0.21
   },
   "song": {
+   "Voc_FT_2x": 0.31,
+   "HTD_8k_Fast": 4.52,
+   "Voc_FT_4x": 0.57,
+   "Voc_FT_4x_8k": 0.64,
+   "HTD_11k_Fast": 3.24,
+   "HTD_11k_Fast_gn_all": 3.35,
+   "HTD_8k_ASR_gn_all": 4.41,
+   "HTD_16k_HQ": 1.9,
+   "HTD_11k": 2.78,
    "HTD_8k_d1": 4.76,
-   "Voc_FT_4x_8k": 0.63,
-   "HTD_16k_HQ": 1.82,
-   "HTD_11k_HQ": 2.66,
-   "Voc_FT_2x": 0.3,
-   "Voc_FT_4x": 0.54,
-   "HTD_8k_Compact": 5.63,
-   "HTD_11k_Fast": 3.42,
-   "HTD_8k_Fast": 4.56
+   "HTD_11k_Fast_v1": 3.36,
+   "HTD_8k": 4.36,
+   "HTD_11k_Full": 2.09,
+   "HTD_16k": 2.14,
+   "HTD_16k_Full": 1.68,
+   "HTD_16k_GN": 1.82,
+   "HTD_8k_Compact": 5.37,
+   "HTD_11k_HQ": 2.88
   },
   "model": {
-   "HTD_11k_HQ": 2.99,
-   "HTD_16k_HQ": 2.04,
+   "HTD_16k_HQ": 1.64,
+   "Voc_FT_litert": 0.24,
+   "HTD_11k_HQ": 2.31,
+   "HTD_8k_d1": 3.54,
+   "HTD_16k": 1.74,
+   "HTD_11k_Full": 2.58,
+   "HTD_11k": 2.39,
+   "HTD_16k_Full": 1.74,
+   "Voc_FT_3x": 0.57,
+   "HTD_8k_Fast": 4.83,
+   "HTD_8k_ASR_gn_all": 4.64,
+   "HTD_11k_Fast": 3.45,
    "Voc_FT_5x": 1.01,
-   "Voc_FT_litert": 0.25,
-   "HTD_11k_Fast": 3.34,
-   "HTD_8k_d1": 4.03,
-   "Voc_FT_3x": 0.6,
-   "HTD_8k_Fast": 4.94
+   "HTD_16k_GN": 1.97,
+   "HTD_8k": 4.8,
+   "HTD_11k_Fast_gn_all": 3.76,
+   "HTD_11k_Fast_v1": 3.69
   }
  },
  "igpu": {
   "composer": {
-   "HTDemucs": 1.88,
-   "Voc_FT_5x": 17.87,
-   "Voc_FT_4x": 12.69,
-   "Voc_FT_3x": 10.81,
-   "Voc_FT_2x": 7.54,
-   "Voc_FT_litert": 4.91
+   "HTDemucs": 1.97,
+   "Voc_FT_5x": 18.14,
+   "Voc_FT_4x": 12.92,
+   "Voc_FT_3x": 10.4,
+   "Voc_FT_2x": 6.8,
+   "Voc_FT_litert": 4.92
   },
   "song": {
-   "HTD_8k_Fast": 37.95,
-   "Voc_FT_4x": 12.86,
-   "Voc_FT_4x_8k": 13.86,
-   "HTD_16k_Fast": 22.46,
-   "Voc_FT_litert": 4.85,
-   "HTD_11k_HQ": 27.23,
-   "HTD_16k_HQ": 19.69,
-   "Voc_FT_2x": 7.47,
-   "Voc_FT_3x": 10.76,
-   "HTD_8k_d1": 41.43,
-   "Voc_FT_5x": 17.43,
-   "HTD_11k_Compact": 33.22,
-   "HTD_11k_Fast": 29.39,
-   "HTD_8k_Compact": 42.1
+   "Voc_FT_4x": 12.79,
+   "HTD_11k": 28.05,
+   "HTD_16k_Fast": 21.67,
+   "HTD_11k_Fast_v1": 30.01,
+   "Voc_FT_2x": 7.21,
+   "Voc_FT_5x": 17.91,
+   "HTD_8k_Fast": 37.68,
+   "HTD_16k_HQ": 19.2,
+   "HTD_11k_HQ": 26.96,
+   "HTD_11k_Compact": 32.39,
+   "HTD_11k_Full": 20.64,
+   "HTD_11k_Fast_gn_all": 34.47,
+   "HTD_16k_Full": 14.67,
+   "HTD_16k_GN": 19.69,
+   "Voc_FT_litert": 4.97,
+   "HTD_16k": 22.22,
+   "HTD_11k_Fast": 31.45,
+   "HTD_8k_Compact": 43.12,
+   "HTD_8k": 38.24,
+   "HTD_8k_ASR_gn_all": 40.8,
+   "Voc_FT_3x": 10.81,
+   "HTD_8k_d1": 41.99,
+   "Voc_FT_4x_8k": 13.79
   },
   "model": {
-   "Voc_FT_3x": 12.32,
-   "HTD_16k_HQ": 24.42,
-   "Voc_FT_litert": 5.22,
-   "HTD_11k_HQ": 36.32,
-   "Voc_FT_4x_8k": 16.07,
-   "Voc_FT_4x": 14.79,
-   "HTD_8k_Compact": 65.59,
-   "Voc_FT_2x": 8.29,
-   "HTD_8k_Fast": 52.07,
-   "HTD_11k_Compact": 43.53,
-   "Voc_FT_5x": 21.42,
-   "HTD_11k_Fast": 39.79,
-   "HTD_8k_d1": 61.64,
-   "HTD_16k_Fast": 27.68,
-   "HTDemucs": 4.34
+   "HTD_8k_ASR_gn_all": 56.57,
+   "Voc_FT_4x": 14.5,
+   "HTD_8k_d1": 61.49,
+   "Voc_FT_5x": 20.67,
+   "HTD_16k_HQ": 23.66,
+   "HTD_16k": 27.42,
+   "Voc_FT_litert": 5.16,
+   "HTD_16k_GN": 23.85,
+   "HTD_11k_Fast_gn_all": 45.15,
+   "Voc_FT_4x_8k": 15.62,
+   "HTD_8k": 51.04,
+   "HTD_11k_Fast_v1": 37.63,
+   "Voc_FT_2x": 8.03,
+   "Voc_FT_3x": 12.1,
+   "HTD_11k_Compact": 42.53,
+   "HTD_8k_Fast": 50.71,
+   "HTD_16k_Full": 16.89,
+   "HTD_11k_Fast": 40.62,
+   "HTD_11k": 34.84,
+   "HTD_11k_Full": 25.36,
+   "HTD_16k_Fast": 26.29,
+   "HTD_11k_HQ": 34,
+   "HTD_8k_Compact": 66.31,
+   "HTDemucs": 4.22
   },
   "htd_engine_model": {
-   "HTD_16k_HQ": 40.88,
-   "HTD_16k_Fast": 52.49,
-   "HTD_11k_HQ": 60.35,
-   "HTD_11k_Fast": 77.71,
-   "HTD_11k_Compact": 84.0,
-   "HTD_8k_Fast": 91.84,
-   "HTD_8k_d1": 97.23,
-   "HTD_8k_Compact": 106.41
+   "HTD_16k_HQ": 40.66,
+   "HTD_16k_Fast": 51.79,
+   "HTD_11k_HQ": 58.62,
+   "HTD_11k_Fast_v1": 73.11,
+   "HTD_11k_Compact": 81.88,
+   "HTD_8k_Fast": 96.15,
+   "HTD_8k_d1": 97.97,
+   "HTD_8k_Compact": 109.4,
+   "HTD_16k_Full": 37.34,
+   "HTD_16k_GN": 37.63,
+   "HTD_16k": 49.33,
+   "HTD_11k_Full": 52.84,
+   "HTD_11k": 56.08,
+   "HTD_11k_Fast": 67.46,
+   "HTD_11k_Fast_gn_all": 73.59,
+   "HTD_8k": 80.44,
+   "HTD_8k_ASR_gn_all": 91.95
   },
   "htdemucs_litert_note": {
    "measured_2026_12_12": 4.04,
-   "session_drift": 1.073
+   "session_drift": 1.045
   }
  },
  "t4": {
@@ -207,7 +279,7 @@
    "compiled": 797.9,
    "ort_fp16": 395.1
   },
-  "HTD_11k_Fast": {
+  "HTD_11k_Fast_v1": {
    "eager_fp32": 297.5,
    "eager_fp16": 429.1,
    "compiled": 864.4,
