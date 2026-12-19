@@ -3,9 +3,10 @@
     uv run --no-project --with matplotlib python src/plot_devices.py --cards hf_staging
     uv run --no-project --with matplotlib python src/plot_anatomy.py --cards hf_staging
     uv run --no-project --with matplotlib python src/plot_anatomy_htd.py --cards hf_staging
+    uv run --no-project --with matplotlib python src/plot_og.py --cards hf_staging
     uv run --no-project --with huggingface_hub python scripts/publish_hf.py [--push] [--cards-only]
 
---cards-only uploads README.md, the two charts and config.json without re-sending the weights.
+--cards-only uploads README.md, the charts, the link preview and config.json without re-sending the weights.
 """
 import json
 import os
@@ -18,7 +19,7 @@ DIST = os.path.join(ROOT, "dist")
 STAGE = os.path.join(ROOT, "hf_staging")
 GITHUB = "https://github.com/KTibow/dichroic"
 WEIGHTS = ("model.tflite", "model_fp16.onnx")
-CHARTS = {"frontier.png": "plot_devices.py", "anatomy.png": "plot_anatomy.py"}
+CHARTS = {"frontier.png": "plot_devices.py", "anatomy.png": "plot_anatomy.py", "og.png": "plot_og.py"}
 FULL_H0 = 384
 
 UNET = ("Voc_FT is a U-Net. It reads a song as a spectrogram, a picture of the sound with time running across and "
@@ -146,6 +147,7 @@ def build_readme(m, htd, out_dir, models):
         tags = "  - htdemucs\n"
     return f"""---
 license: mit
+thumbnail: https://huggingface.co/{m['repo']}/resolve/main/og.png
 pipeline_tag: audio-to-audio
 tags:
   - audio-source-separation
