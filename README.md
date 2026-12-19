@@ -1,7 +1,7 @@
 # Dichroic
 
 Dichroic pulls the vocals out of songs, fast. Six of its models beat HTDemucs on speed and quality at the same time. The
-other five give up a little quality to go absurdly fast: over 1,000× realtime on a T4, or an hour of music in about
+other five give up a little quality to go absurdly fast: up to 1,200× realtime on a T4, or an hour of music in about
 three seconds.
 
 ![Speed against quality: HTDemucs sits far inside the Dichroic frontier](results/frontier.png)
@@ -87,7 +87,8 @@ of rented RTX 3090s, experiments included. [More on that here](htd).
 
 The first series (HTD_16k_HQ, HTD_11k_HQ, an older HTD_11k_Fast and HTD_8k_Fast) cut the decoder's DConvs instead and
 kept the normalization as it was. Each model in the second series is 0.2 to 0.3 dB cleaner than the one it replaced, and
-at least as fast in LiteRT.js on WebGPU, so we didn't release the first. HTD_8k_d1, the fastest, is from it: we tried a
+at least as fast in LiteRT.js on WebGPU, so we didn't release the first. On a T4 under PyTorch it's the other way round:
+the second series is 8 to 18% slower ([T4 numbers](results/t4.md)). HTD_8k_d1, the fastest, is from it: we tried a
 second-series version, which tied it on quality.
 
 ### What we learned

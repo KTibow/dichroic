@@ -6,7 +6,7 @@ Sources (all in this repo):
   quality   results/quality.jsonl (eval/evaluate.py), results/models.json (published Voc_FT scores)
   cpu       results/browser/composer_wasm.jsonl, song_wasm.jsonl, litert_wasm.jsonl
   igpu      results/browser/composer_webgpu.jsonl, song_webgpu.jsonl, litert_webgpu.jsonl, htd_engine.json
-  t4        results/t4/colab_2026-12-14.json
+  t4        results/t4/colab_2026-12-19.json (results/t4/colab_prompt_v2.md)
   HTDemucs in LiteRT.js: results/webgpu_bench.json (2026-12-12)
 Speeds are "× realtime": seconds of audio separated per second. "song" speeds are a whole song through Composer's host
 code (what the README charts); "model" speeds are one chunk through the model alone.
@@ -84,10 +84,13 @@ def htd_engine(path):
 
 
 def t4():
-    d = json.load(open(R("t4", "colab_2026-12-14.json")))["models"]
-    x = lambda m, k: round(m["chunk_s"] * 1000 / m[k], 1) if k in m else None
-    return {n: {"eager_fp32": x(m, "eager_fp32_ms"), "eager_fp16": x(m, "eager_fp16_ms"), "compiled": x(m, "compiled_ms"),
-                "ort_fp16": x(m, "ort_fp16_ms")} for n, m in d.items()}
+    """Speeds from the 2026-12-19 Colab run, which timed every published model. Its HTD_11k_Fast is the first series'
+    (HTD_11k_Fast_v1 after rename()). HTD_8k_d1_GN, a second-series d1 that only tied HTD_8k_d1, is left out, and so are the
+    first-series models only the 2026-12-14 run timed (HTD_16k_Fast, HTD_11k_Compact, HTD_8k_Compact): none is charted."""
+    d = json.load(open(R("t4", "colab_2026-12-19.json")))["models"]
+    modes = {"eager_fp32": "eager_fp32", "eager_fp16": "eager_fp16", "compiled": "compiled_fp16", "ort_fp16": "ort_fp16_e2e"}
+    x = lambda m, k: round(m["chunk_s"] * 1000 / m["modes"][k]["median_ms"], 1) if k in m["modes"] else None
+    return {n: {out: x(m, k) for out, k in modes.items()} for n, m in d.items() if n != "HTD_8k_d1_GN"}
 
 
 def main():

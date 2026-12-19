@@ -1,0 +1,1794 @@
+{
+  "environment": {
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "cudnn_version": 92400,
+    "gpu_name": "Tesla T4",
+    "gpu_memory": "15360 MiB",
+    "driver_version": "580.82.07",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "python_version": "3.13.18",
+    "onnx_version": "1.24.0",
+    "onnxruntime_version": "1.32.0",
+    "onnxruntime_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "demucs_version": "4.1.0"
+  },
+  "protocol": {
+    "cudnn_benchmark": true,
+    "memory_format": "NCHW",
+    "input_scale": 0.1,
+    "timing": "end-to-end GPU waveform to GPU waveform including STFT/iSTFT, torch.cuda.synchronize() around each run",
+    "warmup_runs": ">=10 eager/ORT; >=12 + settling batches (<=2% drift) compiled",
+    "timed_runs": "median of 25 (batch=1) / 15 (batch=4)",
+    "compile_mode": "reduce-overhead (STFT/iSTFT kept eager; HTDemucs _spec/_ispec dynamo-disabled)",
+    "ort_provider": "CUDAExecutionProvider with GPU I/O binding",
+    "ort_student_export": "opset 17, dynamo=False; explicit softmax(QK^T/sqrt(d))*V swap only if direct SDPA export fails; convert_float_to_float16(model, keep_io_types=True)"
+  },
+  "models": {
+    "HTDemucs": {
+      "family": "Reference",
+      "variant": "4-stem",
+      "chunk_samples": 343980,
+      "chunk_s": 7.8,
+      "dim_f": 2048,
+      "dim_t": 336,
+      "params": 41984456,
+      "vocal_sdr_published": 11.41,
+      "compile_speedup": 2.6314,
+      "modes": {
+        "eager_fp32": {
+          "median_ms": 202.2395,
+          "p10_ms": 201.3246,
+          "p90_ms": 204.1265,
+          "xrt_0": 38.5681,
+          "xrt_12_5": 33.7471,
+          "xrt_25": 28.9261,
+          "peak_vram_mb": 547.7,
+          "vs_htdemucs": 1.0
+        },
+        "eager_fp16": {
+          "median_ms": 142.1754,
+          "p10_ms": 141.7726,
+          "p90_ms": 142.9423,
+          "xrt_0": 54.8618,
+          "xrt_12_5": 48.0041,
+          "xrt_25": 41.1464,
+          "peak_vram_mb": 627.2,
+          "vs_htdemucs": 1.0
+        },
+        "compiled_fp16": {
+          "median_ms": 54.0308,
+          "p10_ms": 52.7892,
+          "p90_ms": 54.8739,
+          "xrt_0": 144.3621,
+          "xrt_12_5": 126.3168,
+          "xrt_25": 108.2715,
+          "peak_vram_mb": 337.1,
+          "vs_htdemucs": 1.0
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 264.8278,
+          "p10_ms": 263.1253,
+          "p90_ms": 266.8042,
+          "xrt_0": 117.8124,
+          "xrt_12_5": 103.0858,
+          "xrt_25": 88.3593,
+          "peak_vram_mb": 813.7,
+          "vs_htdemucs": 1.0
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 53.69,
+        "compiled_fp16_vs_fp32": 57.25
+      },
+      "ort_export_note": null,
+      "errors": {}
+    },
+    "Voc_FT_litert": {
+      "family": "Dichroic",
+      "variant": "MDX-Net",
+      "chunk_samples": 523264,
+      "chunk_s": 11.865397,
+      "dim_f": 3072,
+      "dim_t": 512,
+      "params": 10386820,
+      "vocal_sdr_published": 13.54,
+      "compile_speedup": 1.476,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 3.9103,
+          "p10_ms": 3.883,
+          "p90_ms": 3.9657
+        },
+        "eager_fp32": {
+          "median_ms": 420.1982,
+          "p10_ms": 417.6696,
+          "p90_ms": 422.2412,
+          "xrt_0": 28.2376,
+          "xrt_12_5": 24.7079,
+          "xrt_25": 21.1782,
+          "peak_vram_mb": 969.8,
+          "vs_htdemucs": 0.7321
+        },
+        "eager_fp16": {
+          "median_ms": 213.1184,
+          "p10_ms": 211.7287,
+          "p90_ms": 214.5047,
+          "xrt_0": 55.6751,
+          "xrt_12_5": 48.7157,
+          "xrt_25": 41.7564,
+          "peak_vram_mb": 829.6,
+          "vs_htdemucs": 1.0148
+        },
+        "compiled_fp16": {
+          "median_ms": 144.3916,
+          "p10_ms": 143.4368,
+          "p90_ms": 145.915,
+          "xrt_0": 82.1751,
+          "xrt_12_5": 71.9032,
+          "xrt_25": 61.6314,
+          "peak_vram_mb": 193.4,
+          "vs_htdemucs": 0.5692
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 555.2413,
+          "p10_ms": 549.6651,
+          "p90_ms": 558.2871,
+          "xrt_0": 85.4792,
+          "xrt_12_5": 74.7943,
+          "xrt_25": 64.1094,
+          "peak_vram_mb": 560.2,
+          "vs_htdemucs": 0.7256
+        },
+        "ort_fp16_core": {
+          "median_ms": 223.3399,
+          "p10_ms": 222.9039,
+          "p90_ms": 225.0993,
+          "xrt_0": 53.1271,
+          "xrt_12_5": 46.4862,
+          "xrt_25": 39.8453
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 231.0377,
+          "p10_ms": 229.573,
+          "p90_ms": 232.4774,
+          "xrt_0": 51.357,
+          "xrt_12_5": 44.9374,
+          "xrt_25": 38.5177
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 40.28,
+        "compiled_fp16_vs_fp32": 40.57,
+        "ort_fp16_vs_fp32": 40.27
+      },
+      "ort_export_note": null,
+      "errors": {}
+    },
+    "Voc_FT_2x": {
+      "family": "Dichroic",
+      "variant": "MDX-Net",
+      "chunk_samples": 523264,
+      "chunk_s": 11.865397,
+      "dim_f": 2048,
+      "dim_t": 512,
+      "params": 10386820,
+      "vocal_sdr_published": 13.22,
+      "compile_speedup": 1.487,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 3.5483,
+          "p10_ms": 3.54,
+          "p90_ms": 3.5905
+        },
+        "eager_fp32": {
+          "median_ms": 288.3246,
+          "p10_ms": 286.8387,
+          "p90_ms": 289.687,
+          "xrt_0": 41.1529,
+          "xrt_12_5": 36.0088,
+          "xrt_25": 30.8647,
+          "peak_vram_mb": 666.3,
+          "vs_htdemucs": 1.067
+        },
+        "eager_fp16": {
+          "median_ms": 146.1961,
+          "p10_ms": 145.7628,
+          "p90_ms": 146.9776,
+          "xrt_0": 81.1608,
+          "xrt_12_5": 71.0157,
+          "xrt_25": 60.8706,
+          "peak_vram_mb": 574.2,
+          "vs_htdemucs": 1.4794
+        },
+        "compiled_fp16": {
+          "median_ms": 98.3183,
+          "p10_ms": 97.7037,
+          "p90_ms": 99.0014,
+          "xrt_0": 120.6835,
+          "xrt_12_5": 105.5981,
+          "xrt_25": 90.5126,
+          "peak_vram_mb": 185.4,
+          "vs_htdemucs": 0.836
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 374.7261,
+          "p10_ms": 373.7985,
+          "p90_ms": 376.2092,
+          "xrt_0": 126.6568,
+          "xrt_12_5": 110.8247,
+          "xrt_25": 94.9926,
+          "peak_vram_mb": 552.1,
+          "vs_htdemucs": 1.0751
+        },
+        "ort_fp16_core": {
+          "median_ms": 153.8928,
+          "p10_ms": 153.0251,
+          "p90_ms": 154.6553,
+          "xrt_0": 77.1017,
+          "xrt_12_5": 67.464,
+          "xrt_25": 57.8263
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 158.1518,
+          "p10_ms": 157.5904,
+          "p90_ms": 159.1534,
+          "xrt_0": 75.0254,
+          "xrt_12_5": 65.6472,
+          "xrt_25": 56.269
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 39.2,
+        "compiled_fp16_vs_fp32": 39.33,
+        "ort_fp16_vs_fp32": 39.19
+      },
+      "ort_export_note": null,
+      "errors": {}
+    },
+    "Voc_FT_3x": {
+      "family": "Dichroic",
+      "variant": "MDX-Net",
+      "chunk_samples": 523264,
+      "chunk_s": 11.865397,
+      "dim_f": 2048,
+      "dim_t": 512,
+      "params": 3440132,
+      "vocal_sdr_published": 12.7,
+      "compile_speedup": 1.6261,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 3.6129,
+          "p10_ms": 3.5886,
+          "p90_ms": 3.6532
+        },
+        "eager_fp32": {
+          "median_ms": 205.7069,
+          "p10_ms": 204.6417,
+          "p90_ms": 206.5898,
+          "xrt_0": 57.6811,
+          "xrt_12_5": 50.4709,
+          "xrt_25": 43.2608,
+          "peak_vram_mb": 626.8,
+          "vs_htdemucs": 1.4956
+        },
+        "eager_fp16": {
+          "median_ms": 113.2664,
+          "p10_ms": 112.2636,
+          "p90_ms": 114.168,
+          "xrt_0": 104.7566,
+          "xrt_12_5": 91.662,
+          "xrt_25": 78.5674,
+          "peak_vram_mb": 445.4,
+          "vs_htdemucs": 1.9095
+        },
+        "compiled_fp16": {
+          "median_ms": 69.6533,
+          "p10_ms": 68.9354,
+          "p90_ms": 70.1821,
+          "xrt_0": 170.3494,
+          "xrt_12_5": 149.0557,
+          "xrt_25": 127.7621,
+          "peak_vram_mb": 146.7,
+          "vs_htdemucs": 1.18
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 270.0352,
+          "p10_ms": 268.5934,
+          "p90_ms": 271.7141,
+          "xrt_0": 175.7608,
+          "xrt_12_5": 153.7907,
+          "xrt_25": 131.8206,
+          "peak_vram_mb": 514.8,
+          "vs_htdemucs": 1.4919
+        },
+        "ort_fp16_core": {
+          "median_ms": 115.6063,
+          "p10_ms": 114.2388,
+          "p90_ms": 116.315,
+          "xrt_0": 102.6363,
+          "xrt_12_5": 89.8067,
+          "xrt_25": 76.9772
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 119.7983,
+          "p10_ms": 118.6271,
+          "p90_ms": 120.5424,
+          "xrt_0": 99.0448,
+          "xrt_12_5": 86.6642,
+          "xrt_25": 74.2836
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 40.0,
+        "compiled_fp16_vs_fp32": 40.14,
+        "ort_fp16_vs_fp32": 39.99
+      },
+      "ort_export_note": null,
+      "errors": {}
+    },
+    "Voc_FT_4x": {
+      "family": "Dichroic",
+      "variant": "MDX-Net",
+      "chunk_samples": 523264,
+      "chunk_s": 11.865397,
+      "dim_f": 2048,
+      "dim_t": 512,
+      "params": 3416740,
+      "vocal_sdr_published": 12.34,
+      "compile_speedup": 1.7269,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 3.5717,
+          "p10_ms": 3.5487,
+          "p90_ms": 3.6058
+        },
+        "eager_fp32": {
+          "median_ms": 177.7728,
+          "p10_ms": 176.6072,
+          "p90_ms": 178.7199,
+          "xrt_0": 66.7447,
+          "xrt_12_5": 58.4016,
+          "xrt_25": 50.0585,
+          "peak_vram_mb": 625.2,
+          "vs_htdemucs": 1.7306
+        },
+        "eager_fp16": {
+          "median_ms": 98.899,
+          "p10_ms": 98.1193,
+          "p90_ms": 99.4616,
+          "xrt_0": 119.9749,
+          "xrt_12_5": 104.978,
+          "xrt_25": 89.9812,
+          "peak_vram_mb": 443.7,
+          "vs_htdemucs": 2.1869
+        },
+        "compiled_fp16": {
+          "median_ms": 57.2681,
+          "p10_ms": 56.7572,
+          "p90_ms": 57.8118,
+          "xrt_0": 207.1903,
+          "xrt_12_5": 181.2915,
+          "xrt_25": 155.3927,
+          "peak_vram_mb": 145.1,
+          "vs_htdemucs": 1.4352
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 226.0924,
+          "p10_ms": 225.0044,
+          "p90_ms": 226.6896,
+          "xrt_0": 209.9212,
+          "xrt_12_5": 183.681,
+          "xrt_25": 157.4409,
+          "peak_vram_mb": 513.2,
+          "vs_htdemucs": 1.7818
+        },
+        "ort_fp16_core": {
+          "median_ms": 97.2235,
+          "p10_ms": 96.4929,
+          "p90_ms": 97.5946,
+          "xrt_0": 122.0425,
+          "xrt_12_5": 106.7872,
+          "xrt_25": 91.5319
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 101.1565,
+          "p10_ms": 100.4728,
+          "p90_ms": 101.5497,
+          "xrt_0": 117.2974,
+          "xrt_12_5": 102.6353,
+          "xrt_25": 87.9731
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 49.38,
+        "compiled_fp16_vs_fp32": 49.87,
+        "ort_fp16_vs_fp32": 49.24
+      },
+      "ort_export_note": null,
+      "errors": {}
+    },
+    "Voc_FT_4x_8k": {
+      "family": "Dichroic",
+      "variant": "MDX-Net",
+      "chunk_samples": 523264,
+      "chunk_s": 11.865397,
+      "dim_f": 1536,
+      "dim_t": 512,
+      "params": 3440132,
+      "vocal_sdr_published": 11.96,
+      "compile_speedup": 1.6559,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 3.3888,
+          "p10_ms": 3.3661,
+          "p90_ms": 3.4223
+        },
+        "eager_fp32": {
+          "median_ms": 163.3534,
+          "p10_ms": 161.8421,
+          "p90_ms": 164.1915,
+          "xrt_0": 72.6364,
+          "xrt_12_5": 63.5568,
+          "xrt_25": 54.4773,
+          "peak_vram_mb": 478.6,
+          "vs_htdemucs": 1.8833
+        },
+        "eager_fp16": {
+          "median_ms": 88.7589,
+          "p10_ms": 87.6284,
+          "p90_ms": 89.9534,
+          "xrt_0": 133.6812,
+          "xrt_12_5": 116.9711,
+          "xrt_25": 100.2609,
+          "peak_vram_mb": 345.1,
+          "vs_htdemucs": 2.4367
+        },
+        "compiled_fp16": {
+          "median_ms": 53.6023,
+          "p10_ms": 53.2082,
+          "p90_ms": 54.0941,
+          "xrt_0": 221.3599,
+          "xrt_12_5": 193.6899,
+          "xrt_25": 166.0199,
+          "peak_vram_mb": 146.4,
+          "vs_htdemucs": 1.5334
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 218.5492,
+          "p10_ms": 217.0092,
+          "p90_ms": 219.5882,
+          "xrt_0": 217.1666,
+          "xrt_12_5": 190.0208,
+          "xrt_25": 162.875,
+          "peak_vram_mb": 514.5,
+          "vs_htdemucs": 1.8433
+        },
+        "ort_fp16_core": {
+          "median_ms": 88.6579,
+          "p10_ms": 88.2553,
+          "p90_ms": 89.3017,
+          "xrt_0": 133.8335,
+          "xrt_12_5": 117.1043,
+          "xrt_25": 100.3751
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 92.2451,
+          "p10_ms": 91.9337,
+          "p90_ms": 93.2576,
+          "xrt_0": 128.629,
+          "xrt_12_5": 112.5503,
+          "xrt_25": 96.4717
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 47.39,
+        "compiled_fp16_vs_fp32": 48.1,
+        "ort_fp16_vs_fp32": 47.52
+      },
+      "ort_export_note": null,
+      "errors": {}
+    },
+    "Voc_FT_5x": {
+      "family": "Dichroic",
+      "variant": "MDX-Net",
+      "chunk_samples": 523264,
+      "chunk_s": 11.865397,
+      "dim_f": 1536,
+      "dim_t": 512,
+      "params": 3391204,
+      "vocal_sdr_published": 11.61,
+      "compile_speedup": 1.8215,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 3.472,
+          "p10_ms": 3.4212,
+          "p90_ms": 3.5341
+        },
+        "eager_fp32": {
+          "median_ms": 127.0557,
+          "p10_ms": 126.4717,
+          "p90_ms": 127.7704,
+          "xrt_0": 93.3874,
+          "xrt_12_5": 81.7139,
+          "xrt_25": 70.0405,
+          "peak_vram_mb": 476.1,
+          "vs_htdemucs": 2.4214
+        },
+        "eager_fp16": {
+          "median_ms": 70.0443,
+          "p10_ms": 69.6633,
+          "p90_ms": 70.4909,
+          "xrt_0": 169.3985,
+          "xrt_12_5": 148.2237,
+          "xrt_25": 127.0489,
+          "peak_vram_mb": 342.6,
+          "vs_htdemucs": 3.0877
+        },
+        "compiled_fp16": {
+          "median_ms": 38.4549,
+          "p10_ms": 37.9016,
+          "p90_ms": 38.8603,
+          "xrt_0": 308.5534,
+          "xrt_12_5": 269.9842,
+          "xrt_25": 231.415,
+          "peak_vram_mb": 144.0,
+          "vs_htdemucs": 2.1374
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 154.9278,
+          "p10_ms": 154.5245,
+          "p90_ms": 155.3987,
+          "xrt_0": 306.3466,
+          "xrt_12_5": 268.0532,
+          "xrt_25": 229.7599,
+          "peak_vram_mb": 512.1,
+          "vs_htdemucs": 2.6003
+        },
+        "ort_fp16_core": {
+          "median_ms": 69.6294,
+          "p10_ms": 69.2011,
+          "p90_ms": 69.9771,
+          "xrt_0": 170.4079,
+          "xrt_12_5": 149.1069,
+          "xrt_25": 127.8059
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 73.3772,
+          "p10_ms": 72.9511,
+          "p90_ms": 73.7818,
+          "xrt_0": 161.7042,
+          "xrt_12_5": 141.4912,
+          "xrt_25": 121.2781
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 45.67,
+        "compiled_fp16_vs_fp32": 46.24,
+        "ort_fp16_vs_fp32": 45.78
+      },
+      "ort_export_note": null,
+      "errors": {}
+    },
+    "HTD_16k_HQ": {
+      "family": "HTD_Student",
+      "variant": "OLD",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1536,
+      "dim_t": 336,
+      "params": 15604384,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.0823,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.3232,
+          "p10_ms": 1.3011,
+          "p90_ms": 1.4265
+        },
+        "eager_fp32": {
+          "median_ms": 44.7157,
+          "p10_ms": 43.9141,
+          "p90_ms": 45.146,
+          "xrt_0": 173.9586,
+          "xrt_12_5": 152.2138,
+          "xrt_25": 130.4689,
+          "peak_vram_mb": 238.2,
+          "vs_htdemucs": 4.5104
+        },
+        "eager_fp16": {
+          "median_ms": 29.0054,
+          "p10_ms": 28.6116,
+          "p90_ms": 29.3354,
+          "xrt_0": 268.1805,
+          "xrt_12_5": 234.658,
+          "xrt_25": 201.1354,
+          "peak_vram_mb": 251.9,
+          "vs_htdemucs": 4.8883
+        },
+        "compiled_fp16": {
+          "median_ms": 13.9297,
+          "p10_ms": 13.6723,
+          "p90_ms": 14.1613,
+          "xrt_0": 558.4231,
+          "xrt_12_5": 488.6202,
+          "xrt_25": 418.8173,
+          "peak_vram_mb": 105.5,
+          "vs_htdemucs": 3.8682
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 49.5109,
+          "p10_ms": 49.2991,
+          "p90_ms": 49.7594,
+          "xrt_0": 628.4421,
+          "xrt_12_5": 549.8868,
+          "xrt_25": 471.3315,
+          "peak_vram_mb": 221.9,
+          "vs_htdemucs": 5.3343
+        },
+        "ort_fp16_core": {
+          "median_ms": 29.3408,
+          "p10_ms": 29.0083,
+          "p90_ms": 29.4965,
+          "xrt_0": 265.1147,
+          "xrt_12_5": 231.9754,
+          "xrt_25": 198.836
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 30.7775,
+          "p10_ms": 30.1811,
+          "p90_ms": 31.0533,
+          "xrt_0": 252.7394,
+          "xrt_12_5": 221.147,
+          "xrt_25": 189.5546
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 60.58,
+        "compiled_fp16_vs_fp32": 63.72,
+        "ort_fp16_vs_fp32": -3.78
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_16k_HQ_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_11k_HQ": {
+      "family": "HTD_Student",
+      "variant": "OLD",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1024,
+      "dim_t": 336,
+      "params": 15598240,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.0162,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.251,
+          "p10_ms": 1.2338,
+          "p90_ms": 1.2794
+        },
+        "eager_fp32": {
+          "median_ms": 30.6704,
+          "p10_ms": 30.3732,
+          "p90_ms": 30.9226,
+          "xrt_0": 253.622,
+          "xrt_12_5": 221.9193,
+          "xrt_25": 190.2165,
+          "peak_vram_mb": 184.3,
+          "vs_htdemucs": 6.5759
+        },
+        "eager_fp16": {
+          "median_ms": 20.1733,
+          "p10_ms": 19.9679,
+          "p90_ms": 20.2547,
+          "xrt_0": 385.5922,
+          "xrt_12_5": 337.3932,
+          "xrt_25": 289.1942,
+          "peak_vram_mb": 194.6,
+          "vs_htdemucs": 7.0284
+        },
+        "compiled_fp16": {
+          "median_ms": 10.0056,
+          "p10_ms": 9.9086,
+          "p90_ms": 10.1625,
+          "xrt_0": 777.4358,
+          "xrt_12_5": 680.2564,
+          "xrt_25": 583.0769,
+          "peak_vram_mb": 105.9,
+          "vs_htdemucs": 5.3853
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 33.6242,
+          "p10_ms": 33.5996,
+          "p90_ms": 33.8812,
+          "xrt_0": 925.3684,
+          "xrt_12_5": 809.6974,
+          "xrt_25": 694.0263,
+          "peak_vram_mb": 221.8,
+          "vs_htdemucs": 7.8546
+        },
+        "ort_fp16_core": {
+          "median_ms": 19.6747,
+          "p10_ms": 19.5658,
+          "p90_ms": 20.1433,
+          "xrt_0": 395.3644,
+          "xrt_12_5": 345.9438,
+          "xrt_25": 296.5233
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 21.2147,
+          "p10_ms": 20.9371,
+          "p90_ms": 21.5273,
+          "xrt_0": 366.6643,
+          "xrt_12_5": 320.8312,
+          "xrt_25": 274.9982
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 60.6,
+        "compiled_fp16_vs_fp32": 63.73,
+        "ort_fp16_vs_fp32": -3.77
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_11k_HQ_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_11k_Fast": {
+      "family": "HTD_Student",
+      "variant": "OLD",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1024,
+      "dim_t": 336,
+      "params": 12449440,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.0686,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.2551,
+          "p10_ms": 1.2391,
+          "p90_ms": 1.2761
+        },
+        "eager_fp32": {
+          "median_ms": 26.5308,
+          "p10_ms": 26.2697,
+          "p90_ms": 26.8483,
+          "xrt_0": 293.1943,
+          "xrt_12_5": 256.545,
+          "xrt_25": 219.8957,
+          "peak_vram_mb": 169.4,
+          "vs_htdemucs": 7.602
+        },
+        "eager_fp16": {
+          "median_ms": 18.8801,
+          "p10_ms": 18.6463,
+          "p90_ms": 19.158,
+          "xrt_0": 412.0051,
+          "xrt_12_5": 360.5045,
+          "xrt_25": 309.0038,
+          "peak_vram_mb": 179.9,
+          "vs_htdemucs": 7.5099
+        },
+        "compiled_fp16": {
+          "median_ms": 9.1268,
+          "p10_ms": 8.9794,
+          "p90_ms": 9.5238,
+          "xrt_0": 852.293,
+          "xrt_12_5": 745.7564,
+          "xrt_25": 639.2198,
+          "peak_vram_mb": 92.1,
+          "vs_htdemucs": 5.9039
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 30.8088,
+          "p10_ms": 30.5723,
+          "p90_ms": 31.2139,
+          "xrt_0": 1009.929,
+          "xrt_12_5": 883.6879,
+          "xrt_25": 757.4468,
+          "peak_vram_mb": 208.5,
+          "vs_htdemucs": 8.5723
+        },
+        "ort_fp16_core": {
+          "median_ms": 18.2155,
+          "p10_ms": 18.0807,
+          "p90_ms": 18.4155,
+          "xrt_0": 427.036,
+          "xrt_12_5": 373.6565,
+          "xrt_25": 320.277
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 19.55,
+          "p10_ms": 19.2944,
+          "p90_ms": 20.093,
+          "xrt_0": 397.8873,
+          "xrt_12_5": 348.1514,
+          "xrt_25": 298.4155
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 60.61,
+        "compiled_fp16_vs_fp32": 63.73,
+        "ort_fp16_vs_fp32": -3.77
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_11k_Fast_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_8k_Fast": {
+      "family": "HTD_Student",
+      "variant": "OLD",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 768,
+      "dim_t": 336,
+      "params": 12446368,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.5733,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.1736,
+          "p10_ms": 1.1441,
+          "p90_ms": 1.2035
+        },
+        "eager_fp32": {
+          "median_ms": 20.361,
+          "p10_ms": 20.1242,
+          "p90_ms": 20.9171,
+          "xrt_0": 382.0392,
+          "xrt_12_5": 334.2843,
+          "xrt_25": 286.5294,
+          "peak_vram_mb": 142.5,
+          "vs_htdemucs": 9.9056
+        },
+        "eager_fp16": {
+          "median_ms": 18.5766,
+          "p10_ms": 14.2828,
+          "p90_ms": 20.8234,
+          "xrt_0": 418.7346,
+          "xrt_12_5": 366.3927,
+          "xrt_25": 314.0509,
+          "peak_vram_mb": 150.6,
+          "vs_htdemucs": 7.6325
+        },
+        "compiled_fp16": {
+          "median_ms": 7.219,
+          "p10_ms": 7.0355,
+          "p90_ms": 7.3615,
+          "xrt_0": 1077.5333,
+          "xrt_12_5": 942.8416,
+          "xrt_25": 808.15,
+          "peak_vram_mb": 92.2,
+          "vs_htdemucs": 7.4641
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 23.8434,
+          "p10_ms": 23.562,
+          "p90_ms": 24.1785,
+          "xrt_0": 1304.9627,
+          "xrt_12_5": 1141.8423,
+          "xrt_25": 978.722,
+          "peak_vram_mb": 208.4,
+          "vs_htdemucs": 11.0766
+        },
+        "ort_fp16_core": {
+          "median_ms": 14.1769,
+          "p10_ms": 13.8514,
+          "p90_ms": 16.3373,
+          "xrt_0": 548.6869,
+          "xrt_12_5": 480.1011,
+          "xrt_25": 411.5152
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 15.0886,
+          "p10_ms": 14.9538,
+          "p90_ms": 15.2785,
+          "xrt_0": 515.5349,
+          "xrt_12_5": 451.093,
+          "xrt_25": 386.6511
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 60.62,
+        "compiled_fp16_vs_fp32": 63.74,
+        "ort_fp16_vs_fp32": -3.78
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_8k_Fast_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_8k_d1": {
+      "family": "HTD_Student",
+      "variant": "D1",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 768,
+      "dim_t": 336,
+      "params": 12318658,
+      "vocal_sdr_published": null,
+      "compile_speedup": 1.8006,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.1579,
+          "p10_ms": 1.145,
+          "p90_ms": 1.1913
+        },
+        "eager_fp32": {
+          "median_ms": 17.5826,
+          "p10_ms": 17.5328,
+          "p90_ms": 17.7727,
+          "xrt_0": 442.4078,
+          "xrt_12_5": 387.1068,
+          "xrt_25": 331.8058,
+          "peak_vram_mb": 129.8,
+          "vs_htdemucs": 11.4708
+        },
+        "eager_fp16": {
+          "median_ms": 11.7158,
+          "p10_ms": 11.1413,
+          "p90_ms": 13.5617,
+          "xrt_0": 663.948,
+          "xrt_12_5": 580.9545,
+          "xrt_25": 497.961,
+          "peak_vram_mb": 141.8,
+          "vs_htdemucs": 12.1022
+        },
+        "compiled_fp16": {
+          "median_ms": 6.5067,
+          "p10_ms": 6.3545,
+          "p90_ms": 8.5752,
+          "xrt_0": 1195.485,
+          "xrt_12_5": 1046.0494,
+          "xrt_25": 896.6137,
+          "peak_vram_mb": 91.5,
+          "vs_htdemucs": 8.2812
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 20.1454,
+          "p10_ms": 19.9781,
+          "p90_ms": 20.1828,
+          "xrt_0": 1544.5117,
+          "xrt_12_5": 1351.4477,
+          "xrt_25": 1158.3838,
+          "peak_vram_mb": 207.9,
+          "vs_htdemucs": 13.1099
+        },
+        "ort_fp16_core": {
+          "median_ms": 11.6607,
+          "p10_ms": 11.1649,
+          "p90_ms": 11.9507,
+          "xrt_0": 667.0847,
+          "xrt_12_5": 583.6991,
+          "xrt_25": 500.3135
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 12.2886,
+          "p10_ms": 12.1533,
+          "p90_ms": 12.4583,
+          "xrt_0": 633.002,
+          "xrt_12_5": 553.8767,
+          "xrt_25": 474.7515
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 60.13,
+        "compiled_fp16_vs_fp32": 63.46,
+        "ort_fp16_vs_fp32": -3.98
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_8k_d1_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_16k_Full": {
+      "family": "HTD_Student",
+      "variant": "LIVE",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1536,
+      "dim_t": 336,
+      "params": 15859804,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.3925,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.3247,
+          "p10_ms": 1.3068,
+          "p90_ms": 1.3537
+        },
+        "eager_fp32": {
+          "median_ms": 56.8669,
+          "p10_ms": 56.6515,
+          "p90_ms": 57.7722,
+          "xrt_0": 136.7875,
+          "xrt_12_5": 119.6891,
+          "xrt_25": 102.5906,
+          "peak_vram_mb": 280.1,
+          "vs_htdemucs": 3.5466
+        },
+        "eager_fp16": {
+          "median_ms": 41.1147,
+          "p10_ms": 40.6315,
+          "p90_ms": 41.6366,
+          "xrt_0": 189.1946,
+          "xrt_12_5": 165.5453,
+          "xrt_25": 141.896,
+          "peak_vram_mb": 304.0,
+          "vs_htdemucs": 3.4486
+        },
+        "compiled_fp16": {
+          "median_ms": 17.1849,
+          "p10_ms": 16.9885,
+          "p90_ms": 17.4179,
+          "xrt_0": 452.6473,
+          "xrt_12_5": 396.0664,
+          "xrt_25": 339.4854,
+          "peak_vram_mb": 106.5,
+          "vs_htdemucs": 3.1355
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 61.9357,
+          "p10_ms": 61.2306,
+          "p90_ms": 62.0877,
+          "xrt_0": 502.3714,
+          "xrt_12_5": 439.575,
+          "xrt_25": 376.7785,
+          "peak_vram_mb": 222.9,
+          "vs_htdemucs": 4.2642
+        },
+        "ort_fp16_core": {
+          "median_ms": 40.0844,
+          "p10_ms": 39.3941,
+          "p90_ms": 40.3137,
+          "xrt_0": 194.0575,
+          "xrt_12_5": 169.8003,
+          "xrt_25": 145.5431
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 41.2635,
+          "p10_ms": 40.8601,
+          "p90_ms": 41.7284,
+          "xrt_0": 188.5126,
+          "xrt_12_5": 164.9485,
+          "xrt_25": 141.3844
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.46,
+        "compiled_fp16_vs_fp32": 61.09,
+        "ort_fp16_vs_fp32": -6.58
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_16k_Full_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_16k_GN": {
+      "family": "HTD_Student",
+      "variant": "HIRES",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1536,
+      "dim_t": 336,
+      "params": 15857356,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.0769,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.3225,
+          "p10_ms": 1.2981,
+          "p90_ms": 1.4111
+        },
+        "eager_fp32": {
+          "median_ms": 52.6077,
+          "p10_ms": 51.9016,
+          "p90_ms": 53.088,
+          "xrt_0": 147.8621,
+          "xrt_12_5": 129.3793,
+          "xrt_25": 110.8966,
+          "peak_vram_mb": 255.4,
+          "vs_htdemucs": 3.8338
+        },
+        "eager_fp16": {
+          "median_ms": 34.0277,
+          "p10_ms": 33.4892,
+          "p90_ms": 34.4556,
+          "xrt_0": 228.5985,
+          "xrt_12_5": 200.0237,
+          "xrt_25": 171.4489,
+          "peak_vram_mb": 242.7,
+          "vs_htdemucs": 4.1668
+        },
+        "compiled_fp16": {
+          "median_ms": 16.3839,
+          "p10_ms": 16.1693,
+          "p90_ms": 16.5464,
+          "xrt_0": 474.7747,
+          "xrt_12_5": 415.4279,
+          "xrt_25": 356.0811,
+          "peak_vram_mb": 106.5,
+          "vs_htdemucs": 3.2888
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 57.9771,
+          "p10_ms": 57.403,
+          "p90_ms": 58.3013,
+          "xrt_0": 536.6733,
+          "xrt_12_5": 469.5891,
+          "xrt_25": 402.505,
+          "peak_vram_mb": 222.9,
+          "vs_htdemucs": 4.5553
+        },
+        "ort_fp16_core": {
+          "median_ms": 33.1179,
+          "p10_ms": 32.8604,
+          "p90_ms": 33.2773,
+          "xrt_0": 234.8785,
+          "xrt_12_5": 205.5187,
+          "xrt_25": 176.1589
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 34.6509,
+          "p10_ms": 34.4048,
+          "p90_ms": 35.0869,
+          "xrt_0": 224.4874,
+          "xrt_12_5": 196.4264,
+          "xrt_25": 168.3655
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.49,
+        "compiled_fp16_vs_fp32": 61.08,
+        "ort_fp16_vs_fp32": -6.58
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_16k_GN_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_16k_Fast_GN": {
+      "family": "HTD_Student",
+      "variant": "HIRES",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1536,
+      "dim_t": 336,
+      "params": 12708556,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.0994,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.3451,
+          "p10_ms": 1.3287,
+          "p90_ms": 1.3633
+        },
+        "eager_fp32": {
+          "median_ms": 45.5146,
+          "p10_ms": 45.0963,
+          "p90_ms": 45.998,
+          "xrt_0": 170.9053,
+          "xrt_12_5": 149.5422,
+          "xrt_25": 128.179,
+          "peak_vram_mb": 240.9,
+          "vs_htdemucs": 4.4313
+        },
+        "eager_fp16": {
+          "median_ms": 31.7706,
+          "p10_ms": 31.4238,
+          "p90_ms": 32.3251,
+          "xrt_0": 244.8391,
+          "xrt_12_5": 214.2342,
+          "xrt_25": 183.6293,
+          "peak_vram_mb": 220.2,
+          "vs_htdemucs": 4.4628
+        },
+        "compiled_fp16": {
+          "median_ms": 15.1329,
+          "p10_ms": 15.0455,
+          "p90_ms": 15.3329,
+          "xrt_0": 514.0254,
+          "xrt_12_5": 449.7723,
+          "xrt_25": 385.5191,
+          "peak_vram_mb": 93.4,
+          "vs_htdemucs": 3.5607
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 52.8913,
+          "p10_ms": 52.5395,
+          "p90_ms": 53.32,
+          "xrt_0": 588.2773,
+          "xrt_12_5": 514.7427,
+          "xrt_25": 441.208,
+          "peak_vram_mb": 209.8,
+          "vs_htdemucs": 4.9933
+        },
+        "ort_fp16_core": {
+          "median_ms": 30.4641,
+          "p10_ms": 30.3275,
+          "p90_ms": 30.5237,
+          "xrt_0": 255.3393,
+          "xrt_12_5": 223.4219,
+          "xrt_25": 191.5045
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 31.8904,
+          "p10_ms": 31.7107,
+          "p90_ms": 32.2031,
+          "xrt_0": 243.9194,
+          "xrt_12_5": 213.4295,
+          "xrt_25": 182.9396
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.48,
+        "compiled_fp16_vs_fp32": 61.08,
+        "ort_fp16_vs_fp32": -6.58
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_16k_Fast_GN_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_11k_Full": {
+      "family": "HTD_Student",
+      "variant": "LIVE",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1024,
+      "dim_t": 336,
+      "params": 15853660,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.3019,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.2444,
+          "p10_ms": 1.2297,
+          "p90_ms": 1.2657
+        },
+        "eager_fp32": {
+          "median_ms": 38.9772,
+          "p10_ms": 38.7095,
+          "p90_ms": 39.4448,
+          "xrt_0": 199.5701,
+          "xrt_12_5": 174.6238,
+          "xrt_25": 149.6776,
+          "peak_vram_mb": 212.5,
+          "vs_htdemucs": 5.1745
+        },
+        "eager_fp16": {
+          "median_ms": 28.3374,
+          "p10_ms": 27.9739,
+          "p90_ms": 28.7661,
+          "xrt_0": 274.5023,
+          "xrt_12_5": 240.1895,
+          "xrt_25": 205.8767,
+          "peak_vram_mb": 242.2,
+          "vs_htdemucs": 5.0035
+        },
+        "compiled_fp16": {
+          "median_ms": 12.3104,
+          "p10_ms": 12.1245,
+          "p90_ms": 12.5674,
+          "xrt_0": 631.8795,
+          "xrt_12_5": 552.8946,
+          "xrt_25": 473.9096,
+          "peak_vram_mb": 106.9,
+          "vs_htdemucs": 4.377
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 41.883,
+          "p10_ms": 41.6837,
+          "p90_ms": 42.1005,
+          "xrt_0": 742.8972,
+          "xrt_12_5": 650.035,
+          "xrt_25": 557.1729,
+          "peak_vram_mb": 222.7,
+          "vs_htdemucs": 6.3058
+        },
+        "ort_fp16_core": {
+          "median_ms": 26.9472,
+          "p10_ms": 26.7193,
+          "p90_ms": 27.0981,
+          "xrt_0": 288.6642,
+          "xrt_12_5": 252.5812,
+          "xrt_25": 216.4982
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 28.2573,
+          "p10_ms": 27.6846,
+          "p90_ms": 28.7455,
+          "xrt_0": 275.2801,
+          "xrt_12_5": 240.8701,
+          "xrt_25": 206.4601
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.5,
+        "compiled_fp16_vs_fp32": 61.11,
+        "ort_fp16_vs_fp32": -6.59
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_11k_Full_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_11k_GN": {
+      "family": "HTD_Student",
+      "variant": "HIRES",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1024,
+      "dim_t": 336,
+      "params": 15851212,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.0289,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.2086,
+          "p10_ms": 1.1959,
+          "p90_ms": 1.2334
+        },
+        "eager_fp32": {
+          "median_ms": 35.8338,
+          "p10_ms": 35.6814,
+          "p90_ms": 36.277,
+          "xrt_0": 217.0768,
+          "xrt_12_5": 189.9422,
+          "xrt_25": 162.8076,
+          "peak_vram_mb": 196.1,
+          "vs_htdemucs": 5.6284
+        },
+        "eager_fp16": {
+          "median_ms": 23.2665,
+          "p10_ms": 22.7728,
+          "p90_ms": 23.7737,
+          "xrt_0": 334.33,
+          "xrt_12_5": 292.5387,
+          "xrt_25": 250.7475,
+          "peak_vram_mb": 201.6,
+          "vs_htdemucs": 6.094
+        },
+        "compiled_fp16": {
+          "median_ms": 11.4677,
+          "p10_ms": 11.3779,
+          "p90_ms": 11.6171,
+          "xrt_0": 678.3096,
+          "xrt_12_5": 593.5209,
+          "xrt_25": 508.7322,
+          "peak_vram_mb": 106.9,
+          "vs_htdemucs": 4.6987
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 39.4808,
+          "p10_ms": 39.3287,
+          "p90_ms": 40.1278,
+          "xrt_0": 788.0989,
+          "xrt_12_5": 689.5865,
+          "xrt_25": 591.0742,
+          "peak_vram_mb": 222.7,
+          "vs_htdemucs": 6.6894
+        },
+        "ort_fp16_core": {
+          "median_ms": 22.3319,
+          "p10_ms": 22.1414,
+          "p90_ms": 22.7489,
+          "xrt_0": 348.3219,
+          "xrt_12_5": 304.7817,
+          "xrt_25": 261.2414
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 23.6881,
+          "p10_ms": 23.3623,
+          "p90_ms": 24.1197,
+          "xrt_0": 328.3789,
+          "xrt_12_5": 287.3315,
+          "xrt_25": 246.2841
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.5,
+        "compiled_fp16_vs_fp32": 61.12,
+        "ort_fp16_vs_fp32": -6.58
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_11k_GN_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_11k_Fast_GN": {
+      "family": "HTD_Student",
+      "variant": "HIRES",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1024,
+      "dim_t": 336,
+      "params": 12702412,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.0219,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.2629,
+          "p10_ms": 1.2043,
+          "p90_ms": 1.2951
+        },
+        "eager_fp32": {
+          "median_ms": 31.5952,
+          "p10_ms": 31.4096,
+          "p90_ms": 31.6979,
+          "xrt_0": 246.1986,
+          "xrt_12_5": 215.4238,
+          "xrt_25": 184.649,
+          "peak_vram_mb": 181.3,
+          "vs_htdemucs": 6.3835
+        },
+        "eager_fp16": {
+          "median_ms": 22.1671,
+          "p10_ms": 21.8228,
+          "p90_ms": 22.5029,
+          "xrt_0": 350.9116,
+          "xrt_12_5": 307.0476,
+          "xrt_25": 263.1837,
+          "peak_vram_mb": 176.0,
+          "vs_htdemucs": 6.3963
+        },
+        "compiled_fp16": {
+          "median_ms": 10.9635,
+          "p10_ms": 10.8634,
+          "p90_ms": 11.1562,
+          "xrt_0": 709.5093,
+          "xrt_12_5": 620.8206,
+          "xrt_25": 532.1319,
+          "peak_vram_mb": 93.0,
+          "vs_htdemucs": 4.9148
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 36.5572,
+          "p10_ms": 36.2285,
+          "p90_ms": 37.1183,
+          "xrt_0": 851.1236,
+          "xrt_12_5": 744.7332,
+          "xrt_25": 638.3427,
+          "peak_vram_mb": 209.5,
+          "vs_htdemucs": 7.2244
+        },
+        "ort_fp16_core": {
+          "median_ms": 20.7226,
+          "p10_ms": 20.5047,
+          "p90_ms": 21.0067,
+          "xrt_0": 375.3729,
+          "xrt_12_5": 328.4513,
+          "xrt_25": 281.5297
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 22.0604,
+          "p10_ms": 21.8229,
+          "p90_ms": 22.4548,
+          "xrt_0": 352.6085,
+          "xrt_12_5": 308.5324,
+          "xrt_25": 264.4563
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.51,
+        "compiled_fp16_vs_fp32": 61.11,
+        "ort_fp16_vs_fp32": -6.58
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_11k_Fast_GN_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_11k_Fast_gn_all": {
+      "family": "HTD_Student",
+      "variant": "ALL",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 1024,
+      "dim_t": 336,
+      "params": 12692620,
+      "vocal_sdr_published": null,
+      "compile_speedup": 1.8594,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.2125,
+          "p10_ms": 1.1892,
+          "p90_ms": 1.2884
+        },
+        "eager_fp32": {
+          "median_ms": 29.9864,
+          "p10_ms": 29.687,
+          "p90_ms": 30.1396,
+          "xrt_0": 259.407,
+          "xrt_12_5": 226.9812,
+          "xrt_25": 194.5553,
+          "peak_vram_mb": 181.3,
+          "vs_htdemucs": 6.7259
+        },
+        "eager_fp16": {
+          "median_ms": 20.0519,
+          "p10_ms": 19.9812,
+          "p90_ms": 20.1334,
+          "xrt_0": 387.9281,
+          "xrt_12_5": 339.4371,
+          "xrt_25": 290.9461,
+          "peak_vram_mb": 178.0,
+          "vs_htdemucs": 7.071
+        },
+        "compiled_fp16": {
+          "median_ms": 10.7839,
+          "p10_ms": 10.66,
+          "p90_ms": 10.961,
+          "xrt_0": 721.3226,
+          "xrt_12_5": 631.1572,
+          "xrt_25": 540.9919,
+          "peak_vram_mb": 93.3,
+          "vs_htdemucs": 4.9966
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 35.8009,
+          "p10_ms": 35.4725,
+          "p90_ms": 36.0563,
+          "xrt_0": 869.1061,
+          "xrt_12_5": 760.4678,
+          "xrt_25": 651.8295,
+          "peak_vram_mb": 209.5,
+          "vs_htdemucs": 7.377
+        },
+        "ort_fp16_core": {
+          "median_ms": 19.1867,
+          "p10_ms": 19.0154,
+          "p90_ms": 19.4328,
+          "xrt_0": 405.4203,
+          "xrt_12_5": 354.7428,
+          "xrt_25": 304.0652
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 20.5541,
+          "p10_ms": 20.2649,
+          "p90_ms": 20.7592,
+          "xrt_0": 378.4498,
+          "xrt_12_5": 331.1436,
+          "xrt_25": 283.8374
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.5,
+        "compiled_fp16_vs_fp32": 61.11,
+        "ort_fp16_vs_fp32": -6.58
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_11k_Fast_gn_all_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_8k_ASR_GN": {
+      "family": "HTD_Student",
+      "variant": "HIRES",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 768,
+      "dim_t": 336,
+      "params": 12699340,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.0539,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.1607,
+          "p10_ms": 1.1396,
+          "p90_ms": 1.2064
+        },
+        "eager_fp32": {
+          "median_ms": 24.3659,
+          "p10_ms": 24.3123,
+          "p90_ms": 24.6923,
+          "xrt_0": 319.2453,
+          "xrt_12_5": 279.3396,
+          "xrt_25": 239.434,
+          "peak_vram_mb": 151.7,
+          "vs_htdemucs": 8.2774
+        },
+        "eager_fp16": {
+          "median_ms": 17.9769,
+          "p10_ms": 17.5054,
+          "p90_ms": 18.7792,
+          "xrt_0": 432.7039,
+          "xrt_12_5": 378.6159,
+          "xrt_25": 324.5279,
+          "peak_vram_mb": 156.3,
+          "vs_htdemucs": 7.8872
+        },
+        "compiled_fp16": {
+          "median_ms": 8.7527,
+          "p10_ms": 8.6904,
+          "p90_ms": 8.8797,
+          "xrt_0": 888.7152,
+          "xrt_12_5": 777.6258,
+          "xrt_25": 666.5364,
+          "peak_vram_mb": 93.2,
+          "vs_htdemucs": 6.1562
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 28.2922,
+          "p10_ms": 28.0012,
+          "p90_ms": 28.3419,
+          "xrt_0": 1099.7622,
+          "xrt_12_5": 962.2919,
+          "xrt_25": 824.8216,
+          "peak_vram_mb": 209.3,
+          "vs_htdemucs": 9.3349
+        },
+        "ort_fp16_core": {
+          "median_ms": 16.0343,
+          "p10_ms": 15.9987,
+          "p90_ms": 16.906,
+          "xrt_0": 485.1266,
+          "xrt_12_5": 424.4858,
+          "xrt_25": 363.8449
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 17.2725,
+          "p10_ms": 17.0832,
+          "p90_ms": 17.3477,
+          "xrt_0": 450.3502,
+          "xrt_12_5": 394.0564,
+          "xrt_25": 337.7626
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.52,
+        "compiled_fp16_vs_fp32": 61.13,
+        "ort_fp16_vs_fp32": -6.56
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_8k_ASR_GN_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_8k_ASR_gn_all": {
+      "family": "HTD_Student",
+      "variant": "ALL",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 768,
+      "dim_t": 336,
+      "params": 12689548,
+      "vocal_sdr_published": null,
+      "compile_speedup": 2.1123,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.2547,
+          "p10_ms": 1.2035,
+          "p90_ms": 2.2343
+        },
+        "eager_fp32": {
+          "median_ms": 23.3107,
+          "p10_ms": 23.0598,
+          "p90_ms": 23.3812,
+          "xrt_0": 333.6961,
+          "xrt_12_5": 291.9841,
+          "xrt_25": 250.272,
+          "peak_vram_mb": 151.6,
+          "vs_htdemucs": 8.6521
+        },
+        "eager_fp16": {
+          "median_ms": 18.2028,
+          "p10_ms": 17.7099,
+          "p90_ms": 19.8928,
+          "xrt_0": 427.334,
+          "xrt_12_5": 373.9173,
+          "xrt_25": 320.5005,
+          "peak_vram_mb": 155.5,
+          "vs_htdemucs": 7.7893
+        },
+        "compiled_fp16": {
+          "median_ms": 8.6174,
+          "p10_ms": 8.5094,
+          "p90_ms": 9.0678,
+          "xrt_0": 902.668,
+          "xrt_12_5": 789.8345,
+          "xrt_25": 677.001,
+          "peak_vram_mb": 92.8,
+          "vs_htdemucs": 6.2528
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 27.7713,
+          "p10_ms": 27.6941,
+          "p90_ms": 28.0302,
+          "xrt_0": 1120.3925,
+          "xrt_12_5": 980.3434,
+          "xrt_25": 840.2944,
+          "peak_vram_mb": 209.3,
+          "vs_htdemucs": 9.51
+        },
+        "ort_fp16_core": {
+          "median_ms": 14.9214,
+          "p10_ms": 14.5888,
+          "p90_ms": 15.8082,
+          "xrt_0": 521.3114,
+          "xrt_12_5": 456.1475,
+          "xrt_25": 390.9835
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 15.9341,
+          "p10_ms": 15.7821,
+          "p90_ms": 16.0614,
+          "xrt_0": 488.1777,
+          "xrt_12_5": 427.1555,
+          "xrt_25": 366.1332
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 57.51,
+        "compiled_fp16_vs_fp32": 61.12,
+        "ort_fp16_vs_fp32": -6.56
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_8k_ASR_gn_all_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    },
+    "HTD_8k_d1_GN": {
+      "family": "HTD_Student",
+      "variant": "D1_GN",
+      "chunk_samples": 343040,
+      "chunk_s": 7.778685,
+      "dim_f": 768,
+      "dim_t": 336,
+      "params": 12318046,
+      "vocal_sdr_published": null,
+      "compile_speedup": 1.9927,
+      "modes": {
+        "stft_istft": {
+          "median_ms": 1.2265,
+          "p10_ms": 1.1852,
+          "p90_ms": 1.5872
+        },
+        "eager_fp32": {
+          "median_ms": 17.0112,
+          "p10_ms": 16.5486,
+          "p90_ms": 17.8578,
+          "xrt_0": 457.2673,
+          "xrt_12_5": 400.1088,
+          "xrt_25": 342.9504,
+          "peak_vram_mb": 126.8,
+          "vs_htdemucs": 11.8561
+        },
+        "eager_fp16": {
+          "median_ms": 12.1287,
+          "p10_ms": 11.9812,
+          "p90_ms": 12.5235,
+          "xrt_0": 641.3468,
+          "xrt_12_5": 561.1785,
+          "xrt_25": 481.0101,
+          "peak_vram_mb": 143.0,
+          "vs_htdemucs": 11.6902
+        },
+        "compiled_fp16": {
+          "median_ms": 6.0866,
+          "p10_ms": 6.0325,
+          "p90_ms": 7.2575,
+          "xrt_0": 1278.0071,
+          "xrt_12_5": 1118.2562,
+          "xrt_25": 958.5053,
+          "peak_vram_mb": 91.5,
+          "vs_htdemucs": 8.8528
+        },
+        "compiled_fp16_b4": {
+          "median_ms": 19.8426,
+          "p10_ms": 19.8132,
+          "p90_ms": 20.1111,
+          "xrt_0": 1568.0777,
+          "xrt_12_5": 1372.0679,
+          "xrt_25": 1176.0582,
+          "peak_vram_mb": 207.9,
+          "vs_htdemucs": 13.31
+        },
+        "ort_fp16_core": {
+          "median_ms": 10.2852,
+          "p10_ms": 10.0038,
+          "p90_ms": 15.2923,
+          "xrt_0": 756.3014,
+          "xrt_12_5": 661.7637,
+          "xrt_25": 567.2261
+        },
+        "ort_fp16_e2e": {
+          "median_ms": 11.4836,
+          "p10_ms": 11.2956,
+          "p90_ms": 11.6292,
+          "xrt_0": 677.3738,
+          "xrt_12_5": 592.7021,
+          "xrt_25": 508.0304
+        }
+      },
+      "snr_db": {
+        "eager_fp16_vs_fp32": 60.19,
+        "compiled_fp16_vs_fp32": 63.52,
+        "ort_fp16_vs_fp32": -3.98
+      },
+      "ort_export_note": "explicit SDPA swap used after direct opset17+fp16 load failed: Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /content/onnx_exports/HTD_8k_d1_GN_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/bot_layers.0/Cast_output_0) of node (/bot_layers.0/Cast) does not match expected type (tensor(float)).",
+      "errors": {}
+    }
+  }
+}
