@@ -31,8 +31,7 @@ Start with Voc_FT_3x. Go up the table for cleaner vocals, down for speed.
 
 \* On a Vega 8 iGPU with WebGPU. [How we measured](bench/README.md).
 
-The 8k models ignore everything above about 8 kHz. Speech recognizers do too, but you'd miss it in music. The HTD models
-are a second try; the [first series](#the-first-htd-series) was slower for its quality, and only HTD_8k_d1 made the cut.
+The 8k models ignore everything above about 8 kHz. Speech recognizers do too, but you'd miss it in music.
 
 ## Run one
 
@@ -80,25 +79,17 @@ nothing to compare, so they went too.
 
 Then we cut the treble and gave the transformer coarser time steps. In the two most detailed levels, the DConvs (small
 filters that run along time) normalize with fixed statistics instead of measuring each song, so that step folds into
-the convolution before it. What's left does 11 to 23% of HTDemucs's math. The second series took about eight hours and $10
-of rented RTX 3090s, experiments included. [More on that here](htd).
-
-#### The first HTD series
-
-The first series (HTD_16k_HQ, HTD_11k_HQ, an older HTD_11k_Fast and HTD_8k_Fast) cut the decoder's DConvs instead and
-kept the normalization as it was. Each model in the second series is 0.2 to 0.3 dB cleaner than the one it replaced, and
-at least as fast in LiteRT.js on WebGPU, so we didn't release the first. On a T4 under PyTorch it's the other way round:
-the second series is 8 to 18% slower ([T4 numbers](results/t4.md)). HTD_8k_d1, the fastest, is from it: we tried a
-second-series version, which tied it on quality.
+the convolution before it. What's left does 11 to 23% of HTDemucs's math. Training took about eight hours and $10 of
+rented RTX 3090s, experiments included. [More on that here](htd).
 
 ### What we learned
 
 - **Removing a whole block can beat shrinking everything.** Voc_FT_4x lost its top TDFs but kept more treble, and it's
   cleaner than Voc_FT_4x_8k at nearly the same speed.
 - **Some blocks you can't touch.** Removing the second level's TDFs as well cost another 0.4 dB.
-- **Check what a pilot run calls free.** One said the decoder's DConvs were, so the first HTD series cut them. They
-  were worth 0.4 dB. The second series keeps them and gets its speed back by folding the normalization, which costs LiteRT.js on
-  WebGPU far more time than its arithmetic suggests.
+- **Check what a pilot run calls free.** One said HTDemucs's decoder DConvs were, but they were worth 0.4 dB. HTD_16k
+  through HTD_8k keep them and get the speed back by folding the normalization, which costs LiteRT.js on WebGPU far more time
+  than its arithmetic suggests.
 - **Avoid layers 40 channels wide.** They break WebGPU on Snapdragon X1 Elite laptops.
 
 ## Going even faster
